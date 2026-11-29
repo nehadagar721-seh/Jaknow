@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_gk_indian_geography.dart';
+import 'hi_gk_modern_india.dart';
 import 'hi_gk_polity.dart';
 
 /// HINDI LESSON CONTENT.
@@ -18,6 +19,10 @@ const Map<String, (String, String)> hindiCourseText = {
     'भारत का भूगोल',
     'भारत के पर्वत, नदियाँ, जलवायु, मिट्टियाँ, वन और संसाधन।',
   ),
+  'gk-modern-india': (
+    'आधुनिक भारत',
+    'पहले यूरोपीय व्यापारियों से लेकर स्वतंत्रता संग्राम और 1947 तक।',
+  ),
   'gk-polity': (
     'भारतीय राजव्यवस्था',
     'संविधान, हमारे अधिकार और कर्तव्य, और भारत का शासन कैसे चलता है।',
@@ -26,7 +31,12 @@ const Map<String, (String, String)> hindiCourseText = {
 
 /// Every Hindi lesson, by lesson id.
 final Map<String, Lesson> hindiLessons = {
-  for (final l in [...polityLessonsHi, ...indianGeographyLessonsHi]) l.id: l,
+  for (final l in [
+    ...polityLessonsHi,
+    ...indianGeographyLessonsHi,
+    ...modernIndiaLessonsHi,
+  ])
+    l.id: l,
 };
 
 /// [lesson] in the app's language: the Hindi copy when the app is in

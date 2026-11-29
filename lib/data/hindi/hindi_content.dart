@@ -1,6 +1,7 @@
 import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
+import 'hi_gk_indian_economy.dart';
 import 'hi_gk_indian_geography.dart';
 import 'hi_gk_medieval_india.dart';
 import 'hi_gk_modern_india.dart';
@@ -16,6 +17,10 @@ import 'hi_gk_polity.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'gk-indian-economy': (
+    'भारतीय अर्थव्यवस्था',
+    'योजना, बैंकिंग, महँगाई, बजट, जीएसटी और कल्याण योजनाएँ।',
+  ),
   'gk-indian-geography': (
     'भारत का भूगोल',
     'भारत के पर्वत, नदियाँ, जलवायु, मिट्टियाँ, वन और संसाधन।',
@@ -41,6 +46,7 @@ final Map<String, Lesson> hindiLessons = {
     ...indianGeographyLessonsHi,
     ...modernIndiaLessonsHi,
     ...medievalIndiaLessonsHi,
+    ...indianEconomyLessonsHi,
   ])
     l.id: l,
 };

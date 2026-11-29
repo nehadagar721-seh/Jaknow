@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/badges.dart';
+import '../data/hindi/hindi_content.dart';
 import '../data/library.dart';
 import '../data/lessons.dart';
 import '../data/study_levels.dart';
@@ -38,7 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// All courses (for badges and the lessons count).
   late final Future<List<Course>> _courses = LibraryService.instance
       .courses()
-      .catchError((_) => builtInCourses);
+      .catchError((_) => coursesInLanguage(builtInCourses));
 
   /// Only the news admin sees "Approve news" (the server checks it).
   late final Future<bool> _newsAdmin = _backend.isNewsAdmin().catchError(

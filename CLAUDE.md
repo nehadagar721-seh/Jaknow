@@ -262,6 +262,19 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   chat replies; lesson/quiz/news CONTENT stays English (a test checks every tr() phrase in those files
   has Hindi with the same {blanks}). Tests that start JaKnowApp with the
   splash set `Language.chosen = true` so it doesn't ask.
+- HINDI LESSON CONTENT (the user asked to translate the content; done course
+  by course). `lib/data/hindi/hi_<course>.dart` = the same lessons in Hindi
+  (SAME ids, same number of sections/key points/questions, SAME right answers,
+  English `topic` key kept), registered in `lib/data/hindi/hindi_content.dart`
+  (`hindiLessons`, `hindiCourseText` id → (title, description)).
+  `coursesInLanguage()` swaps them in when the app is Hindi; LibraryService.
+  courses() returns that (and Home/Profile fallbacks use it), so lessons, lesson
+  quiz, daily quiz, speed round, fun fact all follow. Untranslated courses stay
+  English. Hindi lives only in the app (Supabase stays English; ids match).
+  Workflow: `dart run tool/_export_course.dart <course-id> out.json` (exact
+  English), translate into a Python list of dicts, generate the Dart file,
+  check against the English. `test/hindi_content_test.dart` checks every
+  Hindi lesson against its English one. DONE: gk-polity (भारतीय राजव्यवस्था).
 - OPENING (`splash_screen.dart`, no design): every app start first shows
   "जाKnow" written left to right (amber pen sparkle), an amber swoosh,
   Boojho popping up and the TAGLINE "जानो आज, जीतो कल" / "Know today.

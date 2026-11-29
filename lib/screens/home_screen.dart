@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/daily_quiz.dart';
 import '../data/fun_fact.dart';
+import '../data/hindi/hindi_content.dart';
 import '../data/library.dart';
 import '../data/study_levels.dart';
 import '../services/backend.dart';
@@ -224,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       courses = await LibraryService.instance.courses();
     } catch (_) {
-      courses = builtInCourses;
+      courses = coursesInLanguage(builtInCourses);
     }
     if (!mounted) return;
     final questions = dailyQuiz(
@@ -344,7 +345,7 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       courses = await LibraryService.instance.courses();
     } catch (_) {
-      courses = builtInCourses;
+      courses = coursesInLanguage(builtInCourses);
     }
     if (!mounted) return;
     final questions = speedRoundQuestions(
@@ -369,7 +370,7 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       courses = await LibraryService.instance.courses();
     } catch (_) {
-      courses = builtInCourses;
+      courses = coursesInLanguage(builtInCourses);
     }
     return funFactFor(courses: courses);
   }

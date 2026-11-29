@@ -1,0 +1,50 @@
+import '../../l10n/language.dart';
+import '../lessons.dart';
+import '../library.dart';
+import 'hi_gk_polity.dart';
+
+/// HINDI LESSON CONTENT.
+///
+/// Each translated course has a file here (e.g. hi_gk_polity.dart) with
+/// the same lessons in Hindi: the SAME lesson ids, the same number of quiz
+/// questions and the same right answers, so scores and progress don't
+/// change. When the app is in Hindi, [coursesInLanguage] swaps in the
+/// Hindi lessons; lessons without a translation stay in English.
+
+/// Hindi titles and descriptions of translated courses, by course id.
+const Map<String, (String, String)> hindiCourseText = {
+  'gk-polity': (
+    'भारतीय राजव्यवस्था',
+    'संविधान, हमारे अधिकार और कर्तव्य, और भारत का शासन कैसे चलता है।',
+  ),
+};
+
+/// Every Hindi lesson, by lesson id.
+final Map<String, Lesson> hindiLessons = {
+  for (final l in [...polityLessonsHi]) l.id: l,
+};
+
+/// [lesson] in the app's language: the Hindi copy when the app is in
+/// Hindi and one exists, otherwise the lesson as it is.
+Lesson lessonInLanguage(Lesson lesson) =>
+    Language.isHindi ? (hindiLessons[lesson.id] ?? lesson) : lesson;
+
+/// [course] in the app's language (title, description and lessons).
+Course courseInLanguage(Course course) {
+  if (!Language.isHindi) return course;
+  final text = hindiCourseText[course.id];
+  return Course(
+    id: course.id,
+    title: text?.$1 ?? course.title,
+    subject: course.subject,
+    section: course.section,
+    studentClass: course.studentClass,
+    collection: course.collection,
+    description: text?.$2 ?? course.description,
+    lessons: [for (final l in course.lessons) lessonInLanguage(l)],
+  );
+}
+
+/// All [courses] in the app's language.
+List<Course> coursesInLanguage(List<Course> courses) =>
+    Language.isHindi ? [for (final c in courses) courseInLanguage(c)] : courses;

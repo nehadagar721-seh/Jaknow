@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_gk_indian_geography.dart';
+import 'hi_gk_medieval_india.dart';
 import 'hi_gk_modern_india.dart';
 import 'hi_gk_polity.dart';
 
@@ -19,6 +20,10 @@ const Map<String, (String, String)> hindiCourseText = {
     'भारत का भूगोल',
     'भारत के पर्वत, नदियाँ, जलवायु, मिट्टियाँ, वन और संसाधन।',
   ),
+  'gk-medieval-india': (
+    'मध्यकालीन भारत',
+    'राजपूत, चोल, दिल्ली सल्तनत, मुग़ल और मराठा।',
+  ),
   'gk-modern-india': (
     'आधुनिक भारत',
     'पहले यूरोपीय व्यापारियों से लेकर स्वतंत्रता संग्राम और 1947 तक।',
@@ -35,6 +40,7 @@ final Map<String, Lesson> hindiLessons = {
     ...polityLessonsHi,
     ...indianGeographyLessonsHi,
     ...modernIndiaLessonsHi,
+    ...medievalIndiaLessonsHi,
   ])
     l.id: l,
 };

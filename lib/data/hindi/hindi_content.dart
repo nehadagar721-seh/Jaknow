@@ -6,6 +6,7 @@ import 'hi_gk_indian_geography.dart';
 import 'hi_gk_medieval_india.dart';
 import 'hi_gk_modern_india.dart';
 import 'hi_gk_polity.dart';
+import 'hi_gk_world_geography.dart';
 
 /// HINDI LESSON CONTENT.
 ///
@@ -37,6 +38,10 @@ const Map<String, (String, String)> hindiCourseText = {
     'भारतीय राजव्यवस्था',
     'संविधान, हमारे अधिकार और कर्तव्य, और भारत का शासन कैसे चलता है।',
   ),
+  'gk-world-geography': (
+    'विश्व भूगोल',
+    'सौरमंडल, अशांत पृथ्वी, हवा, महासागर और दुनिया का नक़्शा।',
+  ),
 };
 
 /// Every Hindi lesson, by lesson id.
@@ -47,6 +52,7 @@ final Map<String, Lesson> hindiLessons = {
     ...modernIndiaLessonsHi,
     ...medievalIndiaLessonsHi,
     ...indianEconomyLessonsHi,
+    ...worldGeographyLessonsHi,
   ])
     l.id: l,
 };

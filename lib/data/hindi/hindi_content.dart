@@ -7,6 +7,7 @@ import 'hi_gk_medieval_india.dart';
 import 'hi_gk_modern_india.dart';
 import 'hi_gk_polity.dart';
 import 'hi_gk_world_geography.dart';
+import 'hi_gk_world_sports.dart';
 
 /// HINDI LESSON CONTENT.
 ///
@@ -42,6 +43,10 @@ const Map<String, (String, String)> hindiCourseText = {
     'विश्व भूगोल',
     'सौरमंडल, अशांत पृथ्वी, हवा, महासागर और दुनिया का नक़्शा।',
   ),
+  'gk-world-sports': (
+    'विश्व खेल',
+    'ओलंपिक, फ़ुटबॉल और क्रिकेट विश्व कप, टेनिस, शतरंज और बहुत कुछ: ट्रॉफ़ियाँ, शब्द, मैदान और विश्व खेल संस्थाएँ।',
+  ),
 };
 
 /// Every Hindi lesson, by lesson id.
@@ -53,6 +58,7 @@ final Map<String, Lesson> hindiLessons = {
     ...medievalIndiaLessonsHi,
     ...indianEconomyLessonsHi,
     ...worldGeographyLessonsHi,
+    ...worldSportsLessonsHi,
   ])
     l.id: l,
 };

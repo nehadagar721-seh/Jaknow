@@ -4,6 +4,7 @@ import '../services/backend.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
+import '../l10n/language.dart';
 
 /// Who has earned the most XP: this week, or all time.
 /// Only first name + last initial, class, streak and XP are shown.
@@ -61,7 +62,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Leaderboard',
+                      tr('Leaderboard'),
                       style: AppTextStyles.display.copyWith(fontSize: 26),
                     ),
                   ),
@@ -74,13 +75,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               child: Row(
                 children: [
                   _Tab(
-                    label: 'This week',
+                    label: tr('This week'),
                     selected: _thisWeek,
                     onTap: () => _switchTo(true),
                   ),
                   const SizedBox(width: 9),
                   _Tab(
-                    label: 'All time',
+                    label: tr('All time'),
                     selected: !_thisWeek,
                     onTap: () => _switchTo(false),
                   ),
@@ -90,10 +91,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             const SizedBox(height: 14),
             Expanded(
               child: _backend.currentProfile == null
-                  ? const _Message(
-                      text:
-                          'Sign up to join the leaderboard and see how you '
-                          'rank against other learners.',
+                  ? _Message(
+                      text: tr(
+                        'Sign up to join the leaderboard and see how you '
+                        'rank against other learners.',
+                      ),
                     )
                   : FutureBuilder<List<LeaderboardEntry>>(
                       future: _rows,
@@ -110,7 +112,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                           return _Message(
                             text: error is BackendException
                                 ? error.message
-                                : 'Couldn’t load the leaderboard.',
+                                : tr('Couldn’t load the leaderboard.'),
                           );
                         }
                         final rows = snapshot.data ?? [];
@@ -194,8 +196,11 @@ class _List extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
               thisWeek
-                  ? 'No XP yet this week. Finish today’s quiz to get on the board!'
-                  : 'No XP yet. Finish a quiz to get on the board!',
+                  ? tr(
+                      'No XP yet this week. Finish today’s quiz to get on the '
+                      'board!',
+                    )
+                  : tr('No XP yet. Finish a quiz to get on the board!'),
               style: AppTextStyles.subtitle,
             ),
           ),
@@ -266,7 +271,7 @@ class LeaderboardRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  me ? '${entry.name} (you)' : entry.name,
+                  me ? tr('{name} (you)', {'name': entry.name}) : entry.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.cardTitle.copyWith(
@@ -305,7 +310,7 @@ class LeaderboardRow extends StatelessWidget {
           ],
           // XP
           Text(
-            '${entry.xp} XP',
+            tr('{n} XP', {'n': entry.xp}),
             style: AppTextStyles.cardTitle.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w800,

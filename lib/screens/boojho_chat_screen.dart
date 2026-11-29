@@ -8,6 +8,7 @@ import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho.dart';
 import '../widgets/coming_soon.dart';
+import '../l10n/language.dart';
 
 /// One message in the chat.
 class _Message {
@@ -55,8 +56,10 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
 
   final List<_Message> _messages = [
     _Message.boojho(
-      'Namaste! Ask me anything: history, geography, current affairs. '
-      'What are you curious about?',
+      tr(
+        'Namaste! Ask me anything: history, geography, current affairs. '
+        'What are you curious about?',
+      ),
     ),
   ];
 
@@ -123,28 +126,26 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
   // ---------- The three quick buttons ----------
 
   void _quizMe() {
-    setState(() => _messages.add(_Message.user('Quiz me on this')));
+    setState(() => _messages.add(_Message.user(tr('Quiz me on this'))));
     _reply(_Message.quiz(_topic?.quiz ?? _brain.randomQuiz()));
   }
 
   void _explainSimply() {
-    setState(() => _messages.add(_Message.user('Explain simply')));
+    setState(() => _messages.add(_Message.user(tr('Explain simply'))));
     _reply(
       _Message.boojho(
         _topic?.simple ??
-            'Ask me a question first, then '
-                'I can explain it simply!',
+            tr('Ask me a question first, then I can explain it simply!'),
       ),
     );
   }
 
   void _tellMeMore() {
-    setState(() => _messages.add(_Message.user('Tell me more')));
+    setState(() => _messages.add(_Message.user(tr('Tell me more'))));
     _reply(
       _Message.boojho(
         _topic?.more ??
-            'Ask me a question first, then '
-                'I can tell you more!',
+            tr('Ask me a question first, then I can tell you more!'),
       ),
     );
   }
@@ -154,8 +155,9 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
     final q = message.quiz!;
     setState(() => message.picked = option);
     final verdict = option == q.correctIndex
-        ? 'Correct! ${q.explanation}'
-        : 'Not quite. The answer is ${q.correctAnswer}. ${q.explanation}';
+        ? '${tr('Correct!')} ${q.explanation}'
+        : '${tr('Not quite. The answer is {answer}.', {'answer': q.correctAnswer})} '
+              '${q.explanation}';
     _reply(_Message.boojho(verdict));
   }
 
@@ -226,14 +228,20 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       children: [
-                        _QuickButton(label: 'Quiz me on this', onTap: _quizMe),
+                        _QuickButton(
+                          label: tr('Quiz me on this'),
+                          onTap: _quizMe,
+                        ),
                         const SizedBox(width: 9),
                         _QuickButton(
-                          label: 'Explain simply',
+                          label: tr('Explain simply'),
                           onTap: _explainSimply,
                         ),
                         const SizedBox(width: 9),
-                        _QuickButton(label: 'Tell me more', onTap: _tellMeMore),
+                        _QuickButton(
+                          label: tr('Tell me more'),
+                          onTap: _tellMeMore,
+                        ),
                       ],
                     ),
                   ),
@@ -243,7 +251,8 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
                     child: _InputRow(
                       controller: _input,
                       onSend: () => _ask(_input.text),
-                      onMic: () => showComingSoon(context, 'Talking to Boojho'),
+                      onMic: () =>
+                          showComingSoon(context, tr('Talking to Boojho')),
                     ),
                   ),
                 ],
@@ -294,14 +303,14 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Boojho',
+                      tr('Boojho'),
                       style: AppTextStyles.cardTitle.copyWith(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     Text(
-                      'Your AI guide',
+                      tr('Your AI guide'),
                       style: AppTextStyles.subtitle.copyWith(fontSize: 13.5),
                     ),
                   ],
@@ -322,7 +331,7 @@ class _Header extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     iconSize: 22,
                     color: AppColors.indigo,
-                    tooltip: muted ? 'Unmute Boojho' : 'Mute Boojho',
+                    tooltip: muted ? tr('Unmute Boojho') : tr('Mute Boojho'),
                     icon: Icon(
                       muted
                           ? Icons.volume_off_outlined
@@ -409,7 +418,7 @@ class _AnswerText extends StatelessWidget {
             onPressed: onListen,
             icon: const Icon(Icons.volume_up_outlined, size: 20),
             label: Text(
-              'Listen',
+              tr('Listen'),
               style: AppTextStyles.link.copyWith(fontSize: 14),
             ),
           ),
@@ -433,7 +442,7 @@ class _QuizInChat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'QUICK QUESTION',
+          tr('QUICK QUESTION'),
           style: AppTextStyles.label.copyWith(letterSpacing: 1),
         ),
         const SizedBox(height: 6),
@@ -624,7 +633,7 @@ class _InputRow extends StatelessWidget {
             textInputAction: TextInputAction.send,
             onSubmitted: (_) => onSend(),
             decoration: InputDecoration(
-              hintText: 'Ask Boojho anything',
+              hintText: tr('Ask Boojho anything'),
               contentPadding: const EdgeInsets.fromLTRB(18, 15, 4, 15),
               suffixIcon: Padding(
                 padding: const EdgeInsets.all(5),
@@ -634,8 +643,8 @@ class _InputRow extends StatelessWidget {
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: onMic,
-                    child: const Tooltip(
-                      message: 'Speak to Boojho',
+                    child: Tooltip(
+                      message: tr('Speak to Boojho'),
                       child: SizedBox.square(
                         dimension: 40,
                         child: Icon(
@@ -658,8 +667,8 @@ class _InputRow extends StatelessWidget {
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onSend,
-            child: const Tooltip(
-              message: 'Send',
+            child: Tooltip(
+              message: tr('Send'),
               child: SizedBox.square(
                 dimension: 52,
                 child: Icon(

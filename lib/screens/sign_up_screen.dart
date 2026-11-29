@@ -11,6 +11,7 @@ import '../services/backend.dart';
 import 'home_screen.dart';
 import 'class_screen.dart';
 import 'log_in_screen.dart';
+import '../l10n/language.dart';
 
 /// Third screen: create an account with name, mobile number and a
 /// 6-digit password.
@@ -43,7 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   String? _serverError; // e.g. "This mobile number already has an account"
   bool _showAgreeError = false;
 
-  static const String _message = 'Namaste! Let’s start your first streak.';
+  static String get _message => tr('Namaste! Let’s start your first streak.');
 
   @override
   void initState() {
@@ -82,20 +83,22 @@ class _SignUpScreenState extends State<SignUpScreen>
   // ---------- Checks for each box (null means "looks fine") ----------
 
   String? _checkName(String? value) {
-    if ((value ?? '').trim().length < 2) return 'Please enter your name';
+    if ((value ?? '').trim().length < 2) return tr('Please enter your name');
     return null;
   }
 
   String? _checkMobile(String? value) {
     // Indian mobile numbers have 10 digits and start with 6, 7, 8 or 9.
     if (!RegExp(r'^[6-9]\d{9}$').hasMatch(value ?? '')) {
-      return 'Enter a valid 10-digit mobile number';
+      return tr('Enter a valid 10-digit mobile number');
     }
     return null;
   }
 
   String? _checkPassword(String? value) {
-    if ((value ?? '').length != 6) return 'Password must be exactly 6 digits';
+    if ((value ?? '').length != 6) {
+      return tr('Password must be exactly 6 digits');
+    }
     return null;
   }
 
@@ -154,7 +157,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       TextButton(
                         onPressed: () => openHome(context),
                         child: Text(
-                          'Skip',
+                          tr('Skip'),
                           style: AppTextStyles.link.copyWith(fontSize: 16),
                         ),
                       ),
@@ -171,16 +174,18 @@ class _SignUpScreenState extends State<SignUpScreen>
                     ),
                   ),
                   const SizedBox(height: 22),
-                  Text('Create your account', style: AppTextStyles.display),
+                  Text(tr('Create your account'), style: AppTextStyles.display),
                   const SizedBox(height: 8),
                   Text(
-                    'Quizzes, current affairs and lessons, all in one daily habit.',
+                    tr(
+                      'Quizzes, current affairs and lessons, all in one daily habit.',
+                    ),
                     style: AppTextStyles.subtitle,
                   ),
                   const SizedBox(height: 22),
 
                   // Full name
-                  Text('Full name', style: AppTextStyles.fieldLabel),
+                  Text(tr('Full name'), style: AppTextStyles.fieldLabel),
                   const SizedBox(height: 8),
                   TextFormField(
                     controller: _nameController,
@@ -188,13 +193,13 @@ class _SignUpScreenState extends State<SignUpScreen>
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.name],
-                    decoration: const InputDecoration(hintText: 'Your name'),
+                    decoration: InputDecoration(hintText: tr('Your name')),
                     validator: _checkName,
                   ),
                   const SizedBox(height: 18),
 
                   // Mobile number: fixed "+91" box, then the number
-                  Text('Mobile number', style: AppTextStyles.fieldLabel),
+                  Text(tr('Mobile number'), style: AppTextStyles.fieldLabel),
                   const SizedBox(height: 8),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,8 +220,8 @@ class _SignUpScreenState extends State<SignUpScreen>
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(10),
                           ],
-                          decoration: const InputDecoration(
-                            hintText: '10-digit number',
+                          decoration: InputDecoration(
+                            hintText: tr('10-digit number'),
                           ),
                           validator: _checkMobile,
                         ),
@@ -226,7 +231,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                   const SizedBox(height: 18),
 
                   // Password: exactly 6 digits, hidden as dots
-                  Text('Password', style: AppTextStyles.fieldLabel),
+                  Text(tr('Password'), style: AppTextStyles.fieldLabel),
                   const SizedBox(height: 8),
                   TextFormField(
                     controller: _passwordController,
@@ -240,12 +245,12 @@ class _SignUpScreenState extends State<SignUpScreen>
                       LengthLimitingTextInputFormatter(6),
                     ],
                     decoration: InputDecoration(
-                      hintText: '6-digit password',
+                      hintText: tr('6-digit password'),
                       // Eye button: show or hide the digits.
                       suffixIcon: IconButton(
                         tooltip: _showPassword
-                            ? 'Hide password'
-                            : 'Show password',
+                            ? tr('Hide password')
+                            : tr('Show password'),
                         color: AppColors.muted,
                         icon: Icon(
                           _showPassword
@@ -272,7 +277,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        'Please agree to the Terms and Privacy Policy',
+                        tr('Please agree to the Terms and Privacy Policy'),
                         style: AppTextStyles.bodyMuted.copyWith(
                           color: AppColors.error,
                           fontSize: 13,
@@ -294,7 +299,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       ),
                     ),
                   _PillButton(
-                    label: 'Sign up',
+                    label: tr('Sign up'),
                     dark: true,
                     busy: _busy,
                     onPressed: _signUp,
@@ -303,7 +308,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                   const _OrDivider(),
                   const SizedBox(height: 14),
                   _PillButton(
-                    label: 'Continue with Google',
+                    label: tr('Continue with Google'),
                     dark: false,
                     onPressed: _google,
                   ),
@@ -318,7 +323,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'Already have an account?',
+                          tr('Already have an account?'),
                           style: AppTextStyles.subtitle,
                         ),
                         TextButton(
@@ -328,7 +333,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                             ),
                           ),
                           child: Text(
-                            'Log in',
+                            tr('Log in'),
                             style: AppTextStyles.link.copyWith(fontSize: 16),
                           ),
                         ),
@@ -403,21 +408,22 @@ class _AgreeRow extends StatelessWidget {
               GestureDetector(
                 onTap: () => onChanged(!agreed),
                 child: Text(
-                  'I agree to the ',
+                  tr('I agree to the '),
                   style: AppTextStyles.subtitle.copyWith(fontSize: 14),
                 ),
               ),
               GestureDetector(
-                onTap: () => showComingSoon(context, 'The Terms page'),
-                child: Text('Terms', style: linkStyle),
+                onTap: () => showComingSoon(context, tr('The Terms page')),
+                child: Text(tr('Terms'), style: linkStyle),
               ),
               Text(
-                ' and ',
+                tr(' and '),
                 style: AppTextStyles.subtitle.copyWith(fontSize: 14),
               ),
               GestureDetector(
-                onTap: () => showComingSoon(context, 'The Privacy Policy page'),
-                child: Text('Privacy Policy', style: linkStyle),
+                onTap: () =>
+                    showComingSoon(context, tr('The Privacy Policy page')),
+                child: Text(tr('Privacy Policy'), style: linkStyle),
               ),
             ],
           ),
@@ -439,7 +445,7 @@ class _OrDivider extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
-            'or',
+            tr('or'),
             style: AppTextStyles.subtitle.copyWith(fontSize: 14),
           ),
         ),

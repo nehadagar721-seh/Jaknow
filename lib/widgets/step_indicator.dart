@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../l10n/language.dart';
 
 /// "Step 1 of 2" with little bars: the current step long and indigo.
 class StepIndicator extends StatelessWidget {
@@ -15,7 +16,7 @@ class StepIndicator extends StatelessWidget {
     return Row(
       children: [
         Text(
-          'Step $step of $of',
+          tr('Step {n} of {total}', {'n': step, 'total': of}),
           style: AppTextStyles.subtitle.copyWith(
             fontSize: 13.5,
             fontWeight: FontWeight.w700,

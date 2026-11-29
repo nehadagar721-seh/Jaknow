@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../l10n/language.dart';
 
 /// White pill with a flame and the streak number, e.g. "🔥 7".
 class StreakPill extends StatelessWidget {
@@ -13,7 +14,7 @@ class StreakPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: '$days-day streak',
+      message: tr('{n}-day streak', {'n': days}),
       child: InkWell(
         onTap: onTap,
         customBorder: const StadiumBorder(),

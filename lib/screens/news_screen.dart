@@ -11,6 +11,7 @@ import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_bar.dart';
 import '../widgets/boojho.dart';
 import '../widgets/coming_soon.dart';
+import '../l10n/language.dart';
 
 /// Current affairs: today's 5 stories, explained simply by Boojho.
 ///
@@ -139,10 +140,18 @@ class _NewsScreenState extends State<NewsScreen>
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final which = _todayIsOlder == null ? 'today’s' : 'the latest';
       _voice.say(
-        'Here are $which ${_today.length} stories. Tap one to read '
-        'it, or tap the speaker and I’ll read the headlines.',
+        _todayIsOlder == null
+            ? tr(
+                'Here are today’s {n} stories. Tap one to read it, or tap '
+                'the speaker and I’ll read the headlines.',
+                {'n': _today.length},
+              )
+            : tr(
+                'Here are the latest {n} stories. Tap one to read it, or tap '
+                'the speaker and I’ll read the headlines.',
+                {'n': _today.length},
+              ),
       );
     });
   }
@@ -165,7 +174,7 @@ class _NewsScreenState extends State<NewsScreen>
     _voice.setMuted(false);
     final lines = [
       for (var i = 0; i < stories.length; i++)
-        'Story ${i + 1}, ${stories[i].category}. ${stories[i].headline}.',
+        '${tr('Story {n}, {category}.', {'n': i + 1, 'category': tr(stories[i].category)})} ${stories[i].headline}.',
     ];
     _voice.say(lines.join(' '));
   }
@@ -238,7 +247,7 @@ class _NewsScreenState extends State<NewsScreen>
               children: [
                 Expanded(
                   child: Text(
-                    'Current affairs',
+                    tr('Current affairs'),
                     style: AppTextStyles.display.copyWith(fontSize: 30),
                   ),
                 ),
@@ -284,8 +293,11 @@ class _NewsScreenState extends State<NewsScreen>
         const SizedBox(height: 12),
       ] else if (older != null) ...[
         _Note(
-          'Today’s stories aren’t ready yet. Here are the latest, from '
-          '${_dayLabel(older)}.',
+          tr(
+            'Today’s stories aren’t ready yet. Here are the latest, from '
+            '{day}.',
+            {'day': _dayLabel(older)},
+          ),
         ),
         const SizedBox(height: 12),
       ],
@@ -335,9 +347,10 @@ class _NewsScreenState extends State<NewsScreen>
         _EmptyTab(
           tab: _tab,
           animation: _clock,
-          message:
-              'No stories were picked for yesterday. Have a look at '
-              'This week.',
+          message: tr(
+            'No stories were picked for yesterday. Have a look at '
+            'This week.',
+          ),
         ),
       ];
     }
@@ -350,7 +363,7 @@ class _NewsScreenState extends State<NewsScreen>
         _EmptyTab(
           tab: _tab,
           animation: _clock,
-          message: 'Sign up or log in to save stories and find them here.',
+          message: tr('Sign up or log in to save stories and find them here.'),
         ),
       ];
     }
@@ -374,9 +387,9 @@ class _NewsScreenState extends State<NewsScreen>
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             _sameDay(day, today)
-                ? 'Today'
+                ? tr('Today')
                 : _sameDay(day, yesterday)
-                ? 'Yesterday · ${_dayLabel(day)}'
+                ? '${tr('Yesterday')} · ${_dayLabel(day)}'
                 : _dayLabel(day),
             style: AppTextStyles.cardTitle.copyWith(fontSize: 17),
           ),
@@ -404,7 +417,7 @@ const _months = [
 ];
 
 /// e.g. "20 Nov".
-String _dayLabel(DateTime d) => '${d.day} ${_months[d.month - 1]}';
+String _dayLabel(DateTime d) => '${d.day} ${tr(_months[d.month - 1])}';
 
 // ---------- Top: speaker, tabs, progress ----------
 
@@ -428,7 +441,7 @@ class _SpeakerButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         iconSize: 22,
         color: AppColors.indigo,
-        tooltip: speaking ? 'Stop Boojho' : 'Hear the headlines',
+        tooltip: speaking ? tr('Stop Boojho') : tr('Hear the headlines'),
         icon: Icon(speaking ? Icons.stop_rounded : Icons.volume_up_outlined),
         onPressed: onPressed,
       ),
@@ -475,7 +488,7 @@ class _Tabs extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  tab,
+                  tr(tab),
                   style: AppTextStyles.cardTitle.copyWith(
                     fontSize: 15,
                     fontWeight: on ? FontWeight.w800 : FontWeight.w700,
@@ -518,7 +531,7 @@ class _ReadProgress extends StatelessWidget {
         ),
         const SizedBox(width: 18),
         Text(
-          '$read of $total read',
+          tr('{n} of {total} read', {'n': read, 'total': total}),
           style: AppTextStyles.subtitle.copyWith(
             fontSize: 14,
             fontWeight: FontWeight.w700,
@@ -589,10 +602,10 @@ class _TopStoryCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              _CategoryChip(label: story.category, amber: true),
+              _CategoryChip(label: tr(story.category), amber: true),
               const Spacer(),
               Text(
-                story.source ?? '${story.minutes} min read',
+                story.source ?? tr('{n} min read', {'n': story.minutes}),
                 style: AppTextStyles.subtitle.copyWith(
                   fontSize: 13,
                   color: white.withValues(alpha: 0.7),
@@ -625,7 +638,7 @@ class _TopStoryCard extends StatelessWidget {
                     children: [
                       if (story.simpleWords != null)
                         TextSpan(
-                          text: 'In simple words: ',
+                          text: '${tr('In simple words:')} ',
                           style: TextStyle(
                             color: AppColors.amber,
                             fontWeight: FontWeight.w700,
@@ -651,7 +664,7 @@ class _TopStoryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _CardButton(
-                  label: 'Read story',
+                  label: tr('Read story'),
                   filled: true,
                   onPressed: onRead,
                 ),
@@ -660,7 +673,7 @@ class _TopStoryCard extends StatelessWidget {
                 const SizedBox(width: 9),
                 Expanded(
                   child: _CardButton(
-                    label: 'Quiz me on this',
+                    label: tr('Quiz me on this'),
                     filled: false,
                     onPressed: quiz,
                   ),
@@ -808,10 +821,15 @@ class _EmptyTab extends StatelessWidget {
     final message =
         this.message ??
         (tab == 'Saved'
-            ? 'Stories you save will show up here. Open a story and tap 🔖 to '
-                  'save it.'
-            : 'Stories from ${tab.toLowerCase()} will show up here once JaKnow '
-                  'gets its daily news.');
+            ? tr(
+                'Stories you save will show up here. Open a story and tap 🔖 '
+                'to save it.',
+              )
+            : tr(
+                'Stories from {tab} will show up here once JaKnow gets its '
+                'daily news.',
+                {'tab': tr(tab).toLowerCase()},
+              ));
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -877,7 +895,7 @@ class _StorySheet extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              _CategoryChip(label: story.category, amber: true),
+              _CategoryChip(label: tr(story.category), amber: true),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -919,7 +937,7 @@ class _StorySheet extends StatelessWidget {
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: 'In simple words: ',
+                            text: '${tr('In simple words:')} ',
                             style: TextStyle(
                               color: AppColors.indigo,
                               fontWeight: FontWeight.w800,
@@ -955,7 +973,7 @@ class _StorySheet extends StatelessWidget {
             children: [
               Expanded(
                 child: _SheetButton(
-                  label: 'Listen',
+                  label: tr('Listen'),
                   icon: Icons.volume_up_outlined,
                   dark: false,
                   onPressed: () {
@@ -970,7 +988,7 @@ class _StorySheet extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _SheetButton(
-                    label: 'Quiz me',
+                    label: tr('Quiz me'),
                     icon: Icons.help_outline_rounded,
                     dark: true,
                     onPressed: quiz,
@@ -988,7 +1006,7 @@ class _StorySheet extends StatelessWidget {
 /// "1 min read" for samples; "PIB · 20 Nov 2026" for real stories.
 String _sourceLine(NewsStory story) {
   final source = story.source;
-  if (source == null) return '${story.minutes} min read';
+  if (source == null) return tr('{n} min read', {'n': story.minutes});
   final date = story.date;
   if (date == null) return source;
   return '$source · ${_dayLabel(date)} ${date.year}';
@@ -1024,7 +1042,7 @@ class _SaveButtonState extends State<_SaveButton> {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: _saved ? 'Remove from Saved' : 'Save story',
+      tooltip: _saved ? tr('Remove from Saved') : tr('Save story'),
       color: AppColors.indigo,
       onPressed: _tap,
       icon: Icon(
@@ -1051,8 +1069,8 @@ class _FullStoryLink extends StatelessWidget {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(
-          content: Text('Couldn’t open the story. Try again later.'),
+        SnackBar(
+          content: Text(tr('Couldn’t open the story. Try again later.')),
         ),
       );
     }
@@ -1074,7 +1092,9 @@ class _FullStoryLink extends StatelessWidget {
         onPressed: () => _open(context),
         icon: const Icon(Icons.open_in_new_rounded, size: 19),
         label: Text(
-          source == null ? 'Read full story' : 'Read full story on $source',
+          source == null
+              ? tr('Read full story')
+              : tr('Read full story on {source}', {'source': source!}),
         ),
       ),
     );
@@ -1086,9 +1106,11 @@ class _SampleNote extends StatelessWidget {
   const _SampleNote();
 
   @override
-  Widget build(BuildContext context) => const _Note(
-    'Sample stories from 2023–24. Real daily news will show here once '
-    'it’s approved.',
+  Widget build(BuildContext context) => _Note(
+    tr(
+      'Sample stories from 2023–24. Real daily news will show here once '
+      'it’s approved.',
+    ),
   );
 }
 
@@ -1210,8 +1232,8 @@ class _StoryQuizSheetState extends State<_StoryQuizSheet> {
     setState(() => _picked = i);
     final q = widget.question;
     final verdict = i == q.correctIndex
-        ? 'Correct!'
-        : 'Not quite. The answer is ${q.correctAnswer}.';
+        ? tr('Correct!')
+        : tr('Not quite. The answer is {answer}.', {'answer': q.correctAnswer});
     _voice.say('$verdict ${q.explanation}');
   }
 
@@ -1229,7 +1251,7 @@ class _StoryQuizSheetState extends State<_StoryQuizSheet> {
             const _SheetHandle(),
             const SizedBox(height: 16),
             Text(
-              'QUICK QUESTION',
+              tr('QUICK QUESTION'),
               style: AppTextStyles.label.copyWith(letterSpacing: 1),
             ),
             const SizedBox(height: 8),
@@ -1271,7 +1293,7 @@ class _StoryQuizSheetState extends State<_StoryQuizSheet> {
                     textStyle: AppTextStyles.button.copyWith(fontSize: 16),
                   ),
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Done'),
+                  child: Text(tr('Done')),
                 ),
               ),
             ],

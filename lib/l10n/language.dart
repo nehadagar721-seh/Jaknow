@@ -3,9 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'hindi.dart';
 
-/// The languages the app can show. More (Marathi, Bengali, Tamil…) can be
-/// added later: give each a code, its own name, and a word list like
-/// hindi.dart.
+/// The languages the app can show: English and Hindi only.
 class AppLanguage {
   const AppLanguage(
     this.code,
@@ -26,13 +24,8 @@ class AppLanguage {
 
   static const english = AppLanguage('en', 'English', 'English');
   static const hindi = AppLanguage('hi', 'हिन्दी', 'Hindi');
-  static const all = [
-    english,
-    hindi,
-    AppLanguage('mr', 'मराठी', 'Marathi', ready: false),
-    AppLanguage('bn', 'বাংলা', 'Bengali', ready: false),
-    AppLanguage('ta', 'தமிழ்', 'Tamil', ready: false),
-  ];
+  // Only English and Hindi (the user's choice: no other languages).
+  static const all = [english, hindi];
 }
 
 /// The chosen language, saved on the phone.

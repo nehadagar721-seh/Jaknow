@@ -8,6 +8,7 @@ import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho_says.dart';
 import 'home_screen.dart';
+import '../l10n/language.dart';
 
 /// Log in with mobile number and 6-digit password.
 /// (No design yet: it follows the Sign-up screen's style.)
@@ -33,8 +34,8 @@ class _LogInScreenState extends State<LogInScreen>
   bool _busy = false;
   String? _serverError;
 
-  static const String _message =
-      'Welcome back! Log in to keep your streak going.';
+  static String get _message =>
+      tr('Welcome back! Log in to keep your streak going.');
 
   @override
   void initState() {
@@ -117,14 +118,16 @@ class _LogInScreenState extends State<LogInScreen>
                     ),
                   ),
                   const SizedBox(height: 22),
-                  Text('Log in', style: AppTextStyles.display),
+                  Text(tr('Log in'), style: AppTextStyles.display),
                   const SizedBox(height: 8),
                   Text(
-                    'Use the mobile number and password you signed up with.',
+                    tr(
+                      'Use the mobile number and password you signed up with.',
+                    ),
                     style: AppTextStyles.subtitle,
                   ),
                   const SizedBox(height: 22),
-                  Text('Mobile number', style: AppTextStyles.fieldLabel),
+                  Text(tr('Mobile number'), style: AppTextStyles.fieldLabel),
                   const SizedBox(height: 8),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,18 +162,18 @@ class _LogInScreenState extends State<LogInScreen>
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(10),
                           ],
-                          decoration: const InputDecoration(
-                            hintText: '10-digit number',
+                          decoration: InputDecoration(
+                            hintText: tr('10-digit number'),
                           ),
                           validator: (v) => (v ?? '').length == 10
                               ? null
-                              : 'Enter your 10-digit mobile number',
+                              : tr('Enter your 10-digit mobile number'),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 18),
-                  Text('Password', style: AppTextStyles.fieldLabel),
+                  Text(tr('Password'), style: AppTextStyles.fieldLabel),
                   const SizedBox(height: 8),
                   TextFormField(
                     controller: _passwordController,
@@ -184,11 +187,11 @@ class _LogInScreenState extends State<LogInScreen>
                       LengthLimitingTextInputFormatter(6),
                     ],
                     decoration: InputDecoration(
-                      hintText: '6-digit password',
+                      hintText: tr('6-digit password'),
                       suffixIcon: IconButton(
                         tooltip: _showPassword
-                            ? 'Hide password'
-                            : 'Show password',
+                            ? tr('Hide password')
+                            : tr('Show password'),
                         color: AppColors.muted,
                         icon: Icon(
                           _showPassword
@@ -201,7 +204,7 @@ class _LogInScreenState extends State<LogInScreen>
                     ),
                     validator: (v) => (v ?? '').length == 6
                         ? null
-                        : 'Password must be exactly 6 digits',
+                        : tr('Password must be exactly 6 digits'),
                     onFieldSubmitted: (_) => _logIn(),
                   ),
                   const SizedBox(height: 20),
@@ -237,7 +240,7 @@ class _LogInScreenState extends State<LogInScreen>
                                 color: AppColors.white,
                               ),
                             )
-                          : const Text('Log in'),
+                          : Text(tr('Log in')),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -256,7 +259,7 @@ class _LogInScreenState extends State<LogInScreen>
                         textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                       ),
                       onPressed: _google,
-                      child: const Text('Continue with Google'),
+                      child: Text(tr('Continue with Google')),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -265,12 +268,15 @@ class _LogInScreenState extends State<LogInScreen>
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text('New to JaKnow?', style: AppTextStyles.subtitle),
+                        Text(
+                          tr('New to JaKnow?'),
+                          style: AppTextStyles.subtitle,
+                        ),
                         TextButton(
                           // Sign-up is the screen we came from.
                           onPressed: () => Navigator.of(context).pop(),
                           child: Text(
-                            'Sign up',
+                            tr('Sign up'),
                             style: AppTextStyles.link.copyWith(fontSize: 16),
                           ),
                         ),

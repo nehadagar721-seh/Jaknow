@@ -9,6 +9,7 @@ import '../widgets/boojho.dart';
 import '../widgets/jaknow_logo.dart';
 import 'home_screen.dart';
 import 'sign_up_screen.dart';
+import '../l10n/language.dart';
 
 /// Second screen: Boojho explains the five reasons to use JaKnow.
 class FeaturesScreen extends StatefulWidget {
@@ -28,8 +29,8 @@ class _FeaturesScreenState extends State<FeaturesScreen>
 
   final BoojhoVoice _voice = BoojhoVoice.instance;
 
-  static const String _message =
-      'Let me show you around. Here are five reasons to open JaKnow today.';
+  static String get _message =>
+      tr('Let me show you around. Here are five reasons to open JaKnow today.');
 
   @override
   void initState() {
@@ -84,7 +85,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                       TextButton(
                         onPressed: () => openHome(context),
                         child: Text(
-                          'Skip',
+                          tr('Skip'),
                           style: AppTextStyles.link.copyWith(fontSize: 16),
                         ),
                       ),
@@ -92,7 +93,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Everything you need to know, every day',
+                    tr('Everything you need to know, every day'),
                     style: AppTextStyles.display,
                   ),
                   const SizedBox(height: 18),
@@ -132,7 +133,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                     textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                   ),
                   onPressed: _getStarted,
-                  child: const Text('Get started'),
+                  child: Text(tr('Get started')),
                 ),
               ),
             ),
@@ -147,7 +148,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
 
 /// What one feature card shows.
 class _Feature {
-  const _Feature({
+  _Feature({
     required this.title,
     required this.description,
     this.icon,
@@ -164,34 +165,36 @@ class _Feature {
   final Color iconColor;
 }
 
-const List<_Feature> _features = [
+List<_Feature> _features = [
   _Feature(
     icon: Icons.local_fire_department_rounded,
-    title: 'Daily streaks',
-    description: 'Answer a few questions each day and watch your flame grow.',
+    title: tr('Daily streaks'),
+    description: tr(
+      'Answer a few questions each day and watch your flame grow.',
+    ),
   ),
   _Feature(
     icon: Icons.align_vertical_bottom_rounded,
     tileColor: AppColors.indigo,
     iconColor: AppColors.white,
-    title: 'Quizzes that level up',
-    description: 'Questions start easy and rise to a standard exam level.',
+    title: tr('Quizzes that level up'),
+    description: tr('Questions start easy and rise to a standard exam level.'),
   ),
   _Feature(
     icon: Icons.feed_outlined,
     tileColor: AppColors.ink,
     iconColor: AppColors.amber,
-    title: 'Current affairs',
-    description: 'Five key updates a day, explained in simple words.',
+    title: tr('Current affairs'),
+    description: tr('Five key updates a day, explained in simple words.'),
   ),
   _Feature(
     icon: Icons.school_outlined,
-    title: 'Learn by topic',
-    description: 'History, geography, politics and more in short lessons.',
+    title: tr('Learn by topic'),
+    description: tr('History, geography, politics and more in short lessons.'),
   ),
   _Feature(
-    title: 'Boojho, your AI guide',
-    description: 'Ask anything, get hints and clear explanations.',
+    title: tr('Boojho, your AI guide'),
+    description: tr('Ask anything, get hints and clear explanations.'),
   ),
 ];
 
@@ -276,7 +279,7 @@ class _BoojhoCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'BOOJHO IS EXPLAINING',
+                  tr('BOOJHO IS EXPLAINING'),
                   style: AppTextStyles.label.copyWith(
                     color: AppColors.amber,
                     fontSize: 11.5,
@@ -329,7 +332,7 @@ class _PlayButton extends StatelessWidget {
         customBorder: const CircleBorder(),
         onTap: onPressed,
         child: Tooltip(
-          message: isSpeaking ? 'Stop Boojho' : 'Hear Boojho',
+          message: isSpeaking ? tr('Stop Boojho') : tr('Hear Boojho'),
           child: SizedBox.square(
             dimension: 44,
             child: Center(

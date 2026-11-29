@@ -311,4 +311,197 @@ const Map<String, String> hindiWords = {
   'Next up: {title}.': 'अगला पाठ: {title}।',
   'You finished all {n} lessons.': 'तुमने सारे {n} पाठ पूरे कर लिए।',
   'Amazing work!': 'शानदार काम!',
+
+  // ---------- Features ----------
+  'Let me show you around. Here are five reasons to open JaKnow today.': 'चलो, मैं तुम्हें सब दिखाता हूँ। JaKnow रोज़ खोलने की ये रहीं पाँच वजहें।',
+  'Everything you need to know, every day': 'जो जानना ज़रूरी है, रोज़',
+  'BOOJHO IS EXPLAINING': 'बूझो समझा रहा है',
+  'Daily streaks': 'रोज़ की स्ट्रीक',
+  'Answer a few questions each day and watch your flame grow.':
+      'रोज़ कुछ सवालों के जवाब दो और अपनी लौ बढ़ती देखो।',
+  'Quizzes that level up': 'लेवल बढ़ाते क्विज़',
+  'Questions start easy and rise to a standard exam level.':
+      'सवाल आसान से शुरू होकर परीक्षा के स्तर तक पहुँचते हैं।',
+  'Five key updates a day, explained in simple words.':
+      'रोज़ पाँच ज़रूरी ख़बरें, आसान शब्दों में।',
+  'Learn by topic': 'विषय से सीखें',
+  'History, geography, politics and more in short lessons.':
+      'इतिहास, भूगोल, राजनीति और बहुत कुछ, छोटे-छोटे पाठों में।',
+  'Boojho, your AI guide': 'बूझो, तुम्हारा AI साथी',
+  'Ask anything, get hints and clear explanations.':
+      'कुछ भी पूछो, संकेत और साफ़ समझ पाओ।',
+  'Hear Boojho': 'बूझो को सुनें',
+  'Stop Boojho': 'बूझो को रोकें',
+  'Get started': 'शुरू करें',
+  'Skip': 'छोड़ें',
+  'Back': 'वापस',
+
+  // ---------- Sign up and log in ----------
+  'Namaste! Let’s start your first streak.':
+      'नमस्ते! चलो तुम्हारी पहली स्ट्रीक शुरू करें।',
+  'Create your account': 'अपना खाता बनाएँ',
+  'Quizzes, current affairs and lessons, all in one daily habit.':
+      'क्विज़, करंट अफ़ेयर्स और पाठ, सब एक रोज़ की आदत में।',
+  'Your name': 'तुम्हारा नाम',
+  'Full name': 'पूरा नाम',
+  'Mobile number': 'मोबाइल नंबर',
+  '10-digit number': '10 अंकों का नंबर',
+  'Password': 'पासवर्ड',
+  '6-digit password': '6 अंकों का पासवर्ड',
+  'Show password': 'पासवर्ड दिखाएँ',
+  'Hide password': 'पासवर्ड छिपाएँ',
+  'Please enter your name': 'कृपया अपना नाम लिखें',
+  'Enter a valid 10-digit mobile number': 'सही 10 अंकों का मोबाइल नंबर लिखें',
+  'Enter your 10-digit mobile number': 'अपना 10 अंकों का मोबाइल नंबर लिखें',
+  'Password must be exactly 6 digits': 'पासवर्ड ठीक 6 अंकों का होना चाहिए',
+  'I agree to the ': 'मैं इनसे सहमत हूँ: ',
+  'Terms': 'शर्तें',
+  ' and ': ' और ',
+  'Privacy Policy': 'गोपनीयता नीति',
+  'Please agree to the Terms and Privacy Policy':
+      'कृपया शर्तों और गोपनीयता नीति से सहमति दें',
+  'The Terms page': 'शर्तों वाला पेज',
+  'The Privacy Policy page': 'गोपनीयता नीति वाला पेज',
+  '{what} is coming soon!': '{what} जल्द आ रहा है!',
+  'Sign up': 'साइन अप',
+  'Continue with Google': 'Google से जारी रखें',
+  'or': 'या',
+  'Already have an account?': 'पहले से खाता है?',
+  'Log in': 'लॉग इन',
+  'Welcome back! Log in to keep your streak going.':
+      'फिर से स्वागत है! अपनी स्ट्रीक जारी रखने के लिए लॉग इन करें।',
+  'Use the mobile number and password you signed up with.':
+      'वही मोबाइल नंबर और पासवर्ड डालें जिनसे साइन अप किया था।',
+  'New to JaKnow?': 'JaKnow पर नए हो?',
+
+  // ---------- Class and level ----------
+  'Step {n} of {total}': 'चरण {n} / {total}',
+  'Which class are you in?': 'तुम किस कक्षा में हो?',
+  'Which class are you in? I’ll pick questions that suit you.':
+      'तुम किस कक्षा में हो? मैं तुम्हारे लिए सही सवाल चुनूँगा।',
+  'Learning for fun is the best! I suggest {level}.':
+      'मज़े के लिए सीखना सबसे अच्छा है! मेरी सलाह है {level}।',
+  'Exam time! I suggest the {level} level.':
+      'परीक्षा का समय! मेरी सलाह है {level} लेवल।',
+  '{cls}! I suggest the {level} level for you.':
+      '{cls}! तुम्हारे लिए मेरी सलाह है {level} लेवल।',
+  'Pick your starting level': 'अपना शुरुआती लेवल चुनें',
+  'Where shall we start? I’ll raise the level as you improve.':
+      'कहाँ से शुरू करें? जैसे-जैसे तुम सुधरोगे, मैं लेवल बढ़ाता जाऊँगा।',
+  'For {cls}, I suggest {level}. I’ll raise the level as you improve.':
+      '{cls} के लिए मेरी सलाह है {level}। जैसे-जैसे तुम सुधरोगे, मैं लेवल '
+      'बढ़ाता जाऊँगा।',
+  'For you': 'तुम्हारे लिए',
+  'Basic GK and simple facts. Class 6 to 8 level.':
+      'बुनियादी सामान्य ज्ञान और आसान तथ्य। कक्षा 6 से 8 का स्तर।',
+  'General awareness. Class 9 to 12 level.':
+      'सामान्य जानकारी। कक्षा 9 से 12 का स्तर।',
+  'Competitive-exam style questions.': 'प्रतियोगी परीक्षा जैसे सवाल।',
+  'Great choice! We’ll start with the basics and build up.':
+      'बढ़िया चुनाव! हम बुनियाद से शुरू करके आगे बढ़ेंगे।',
+  'Nice! Class 9 to 12 questions coming up.':
+      'बढ़िया! कक्षा 9 से 12 के सवाल आ रहे हैं।',
+  'Ambitious! Let’s get you ready for competitive exams.':
+      'बड़ा लक्ष्य! चलो तुम्हें प्रतियोगी परीक्षाओं के लिए तैयार करें।',
+  'DAILY GOAL': 'रोज़ का लक्ष्य',
+  '5 questions a day. Nice and easy!': 'रोज़ 5 सवाल। आसान और बढ़िया!',
+  '10 a day. That’s a great pace!': 'रोज़ 10। बहुत अच्छी रफ़्तार!',
+  '15 a day? Wow, you really mean business!':
+      'रोज़ 15? वाह, तुम तो सच में मेहनती हो!',
+
+  // ---------- News ----------
+  'Yesterday': 'कल',
+  'This week': 'इस हफ़्ते',
+  'Saved': 'सेव किए',
+  'National': 'राष्ट्रीय',
+  'World': 'दुनिया',
+  'Here are today’s {n} stories. Tap one to read it, or tap the speaker and '
+          'I’ll read the headlines.':
+      'ये रहीं आज की {n} ख़बरें। किसी एक को छूकर पढ़ो, या स्पीकर छुओ और मैं '
+      'सुर्ख़ियाँ पढ़ूँगा।',
+  'Here are the latest {n} stories. Tap one to read it, or tap the speaker '
+          'and I’ll read the headlines.':
+      'ये रहीं ताज़ा {n} ख़बरें। किसी एक को छूकर पढ़ो, या स्पीकर छुओ और मैं '
+      'सुर्ख़ियाँ पढ़ूँगा।',
+  'Story {n}, {category}.': 'ख़बर {n}, {category}।',
+  'Today’s stories aren’t ready yet. Here are the latest, from {day}.':
+      'आज की ख़बरें अभी तैयार नहीं हैं। ये रहीं {day} की ताज़ा ख़बरें।',
+  'No stories were picked for yesterday. Have a look at This week.':
+      'कल के लिए कोई ख़बर नहीं चुनी गई। “इस हफ़्ते” देखें।',
+  'Hear the headlines': 'सुर्ख़ियाँ सुनें',
+  '{n} of {total} read': '{total} में से {n} पढ़ीं',
+  '{n} min read': '{n} मिनट में पढ़ें',
+  'In simple words:': 'आसान शब्दों में:',
+  'Stories you save will show up here. Open a story and tap 🔖 to save it.':
+      'जो ख़बरें तुम सेव करोगे, वे यहाँ दिखेंगी। कोई ख़बर खोलो और सेव करने '
+      'के लिए 🔖 छुओ।',
+  'Stories from {tab} will show up here once JaKnow gets its daily news.':
+      'जैसे ही JaKnow को रोज़ की ख़बरें मिलेंगी, {tab} की ख़बरें यहाँ दिखेंगी।',
+  'Sign up or log in to save stories and find them here.':
+      'ख़बरें सेव करके यहाँ पाने के लिए साइन अप या लॉग इन करें।',
+  'Read story': 'ख़बर पढ़ें',
+  'Listen': 'सुनें',
+  'Quiz me': 'मुझसे पूछो',
+  'Quiz me on this': 'इस पर मुझसे सवाल पूछो',
+  'Save story': 'ख़बर सेव करें',
+  'Remove from Saved': 'सेव से हटाएँ',
+  'Read full story': 'पूरी ख़बर पढ़ें',
+  'Read full story on {source}': '{source} पर पूरी ख़बर पढ़ें',
+  'Couldn’t open the story.': 'ख़बर नहीं खुल सकी।',
+  'Couldn’t open the story. Try again later.':
+      'ख़बर नहीं खुल सकी। थोड़ी देर बाद फिर कोशिश करें।',
+  'QUICK QUESTION': 'छोटा सा सवाल',
+  'Read it first': 'पहले इसे पढ़ें',
+  'Sample stories from 2023–24. Real daily news will show here once it’s '
+          'approved.':
+      '2023–24 की नमूना ख़बरें। रोज़ की असली ख़बरें यहाँ जल्द दिखेंगी।',
+  'Try again': 'फिर कोशिश करें',
+
+  // ---------- Boojho chat ----------
+  'Your AI guide': 'तुम्हारा AI साथी',
+  'Namaste! Ask me anything: history, geography, current affairs. What are '
+          'you curious about?':
+      'नमस्ते! मुझसे कुछ भी पूछो: इतिहास, भूगोल, करंट अफ़ेयर्स। तुम क्या '
+      'जानना चाहते हो?',
+  'Explain simply': 'आसान भाषा में समझाओ',
+  'Tell me more': 'और बताओ',
+  'Ask me a question first, then I can explain it simply!':
+      'पहले मुझसे कोई सवाल पूछो, फिर मैं उसे आसान भाषा में समझाऊँगा!',
+  'Ask me a question first, then I can tell you more!':
+      'पहले मुझसे कोई सवाल पूछो, फिर मैं और बताऊँगा!',
+  'Talking to Boojho': 'बूझो से बोलकर बात करना',
+  'Speak to Boojho': 'बूझो से बोलें',
+  'Send': 'भेजें',
+
+  // ---------- Leaderboard and Approve news ----------
+  'All time': 'अब तक',
+  'Sign up to join the leaderboard and see how you rank against other '
+          'learners.':
+      'लीडरबोर्ड में शामिल होने और दूसरों के मुक़ाबले अपनी रैंक देखने के लिए '
+      'साइन अप करें।',
+  'Couldn’t load the leaderboard.': 'लीडरबोर्ड लोड नहीं हो सका।',
+  'No XP yet this week. Finish today’s quiz to get on the board!':
+      'इस हफ़्ते अभी कोई XP नहीं। बोर्ड पर आने के लिए आज का क्विज़ पूरा करो!',
+  'No XP yet. Finish a quiz to get on the board!':
+      'अभी कोई XP नहीं। बोर्ड पर आने के लिए एक क्विज़ पूरा करो!',
+  '{name} (you)': '{name} (तुम)',
+  '{n} XP': '{n} XP',
+  'No stories collected yet today. New ones come in every morning at 6:37 am.':
+      'आज अभी कोई ख़बर नहीं आई। नई ख़बरें हर सुबह 6:37 बजे आती हैं।',
+  'Tap a story to show it in the app. The first one you pick is the top '
+          'story. About {n} a day is best.':
+      'किसी ख़बर को ऐप में दिखाने के लिए उसे छुओ। पहली चुनी गई ख़बर सबसे ऊपर '
+      'दिखेगी। रोज़ लगभग {n} ख़बरें सबसे अच्छी हैं।',
+  '{n} of {total} picked': '{total} में से {n} चुनीं',
+
+  // ---------- Boojho's chat replies ----------
+  'Hmm, I don’t know that one yet. Right now I can answer questions about '
+          'our lessons, today’s quiz, the news stories and some famous GK '
+          'facts. Soon I’ll be able to answer much more!':
+      'हम्म, यह मुझे अभी नहीं पता। अभी मैं हमारे पाठों, आज के क्विज़, ख़बरों '
+      'और कुछ मशहूर सामान्य ज्ञान की बातों के बारे में बता सकता हूँ। जल्द ही '
+      'मैं और भी बहुत कुछ बता पाऊँगा!',
+  'Namaste! What would you like to learn today?':
+      'नमस्ते! आज तुम क्या सीखना चाहोगे?',
+  'You’re welcome! Ask me anything else.': 'कोई बात नहीं! कुछ और पूछो।',
 };

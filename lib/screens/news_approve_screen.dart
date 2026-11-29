@@ -6,6 +6,7 @@ import '../services/backend.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
+import '../l10n/language.dart';
 
 /// For the news admin only: pick which collected stories show in the app.
 ///
@@ -112,7 +113,7 @@ class _NewsApproveScreenState extends State<NewsApproveScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(
-                      'Approve news',
+                      tr('Approve news'),
                       style: AppTextStyles.display.copyWith(fontSize: 26),
                     ),
                   ),
@@ -143,9 +144,10 @@ class _NewsApproveScreenState extends State<NewsApproveScreen> {
     }
     if (items.isEmpty) {
       return _Message(
-        text:
-            'No stories collected yet today. New ones come in every morning '
-            'at 6:37 am.',
+        text: tr(
+          'No stories collected yet today. New ones come in every morning '
+          'at 6:37 am.',
+        ),
         onRetry: _load,
       );
     }
@@ -162,14 +164,17 @@ class _NewsApproveScreenState extends State<NewsApproveScreen> {
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
         children: [
           Text(
-            'Tap a story to show it in the app. The first one you pick is the '
-            'top story. About ${NewsApproveScreen.perDay} a day is best.',
+            tr(
+              'Tap a story to show it in the app. The first one you pick is '
+              'the top story. About {n} a day is best.',
+              {'n': NewsApproveScreen.perDay},
+            ),
             style: AppTextStyles.subtitle.copyWith(fontSize: 14.5),
           ),
           for (final day in days) ...[
             const SizedBox(height: 18),
             _DayHeader(
-              label: day == days.first ? 'Today' : 'Yesterday',
+              label: day == days.first ? tr('Today') : tr('Yesterday'),
               picked: _pickedOn(day).length,
             ),
             const SizedBox(height: 10),
@@ -210,7 +215,10 @@ class _DayHeader extends StatelessWidget {
             ),
           ),
           child: Text(
-            '$picked of ${NewsApproveScreen.perDay} picked',
+            tr('{n} of {total} picked', {
+              'n': picked,
+              'total': NewsApproveScreen.perDay,
+            }),
             style: AppTextStyles.cardTitle.copyWith(fontSize: 13),
           ),
         ),
@@ -240,7 +248,7 @@ class _NewsCard extends StatelessWidget {
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Couldn’t open the story.')));
+      ).showSnackBar(SnackBar(content: Text(tr('Couldn’t open the story.'))));
     }
   }
 
@@ -300,7 +308,7 @@ class _NewsCard extends StatelessWidget {
                       ),
                       onPressed: () => _openLink(context),
                       icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                      label: const Text('Read it first'),
+                      label: Text(tr('Read it first')),
                     ),
                   ],
                 ),
@@ -360,7 +368,7 @@ class _Message extends StatelessWidget {
               style: AppTextStyles.subtitle.copyWith(fontSize: 15),
             ),
             const SizedBox(height: 14),
-            OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+            OutlinedButton(onPressed: onRetry, child: Text(tr('Try again'))),
           ],
         ),
       ),

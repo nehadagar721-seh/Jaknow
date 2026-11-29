@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../data/lessons.dart';
 import '../data/news_stories.dart';
 import '../data/quiz_questions.dart';
+import '../l10n/language.dart';
 
 /// One thing Boojho knows about.
 class KnowledgeItem {
@@ -45,10 +46,11 @@ class BoojhoBrain {
   final List<KnowledgeItem> knowledge;
   final _random = math.Random();
 
-  static const String dontKnow =
-      'Hmm, I don’t know that one yet. Right now I can answer questions '
-      'about our lessons, today’s quiz, the news stories and some famous '
-      'GK facts. Soon I’ll be able to answer much more!';
+  static String get dontKnow => tr(
+    'Hmm, I don’t know that one yet. Right now I can answer questions '
+    'about our lessons, today’s quiz, the news stories and some famous '
+    'GK facts. Soon I’ll be able to answer much more!',
+  );
 
   /// Words too common to tell questions apart.
   static const _ignore = {
@@ -145,7 +147,7 @@ class BoojhoBrain {
     final w = words(text).toSet();
     if (w.intersection({'hi', 'hello', 'hey', 'namaste'}).isNotEmpty &&
         w.length <= 3) {
-      return 'Namaste! What would you like to learn today?';
+      return tr('Namaste! What would you like to learn today?');
     }
     if (w.intersection({
       'thanks',
@@ -153,7 +155,7 @@ class BoojhoBrain {
       'thankyou',
       'dhanyavaad',
     }).isNotEmpty) {
-      return 'You’re welcome! Ask me anything else.';
+      return tr('You’re welcome! Ask me anything else.');
     }
     return null;
   }

@@ -49,6 +49,19 @@ void main() {
       'lib/screens/library_screen.dart',
       'lib/screens/course_screen.dart',
       'lib/screens/lesson_screen.dart',
+      'lib/screens/news_screen.dart',
+      'lib/screens/boojho_chat_screen.dart',
+      'lib/screens/sign_up_screen.dart',
+      'lib/screens/log_in_screen.dart',
+      'lib/screens/class_screen.dart',
+      'lib/screens/level_screen.dart',
+      'lib/screens/features_screen.dart',
+      'lib/screens/leaderboard_screen.dart',
+      'lib/screens/news_approve_screen.dart',
+      'lib/widgets/coming_soon.dart',
+      'lib/widgets/step_indicator.dart',
+      'lib/widgets/streak_pill.dart',
+      'lib/services/boojho_brain.dart',
     ];
     for (final file in files) {
       for (final phrase in phrasesIn(file)) {
@@ -80,7 +93,8 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Choose your language'), findsOneWidget);
-    expect(find.text('Coming soon'), findsNWidgets(3));
+    expect(find.text('Coming soon'), findsNothing);
+    expect(find.text('हिन्दी'), findsOneWidget);
 
     // Picking Hindi opens Welcome in Hindi.
     await tester.tap(find.text('हिन्दी'));

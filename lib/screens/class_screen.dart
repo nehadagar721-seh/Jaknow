@@ -8,6 +8,7 @@ import '../widgets/back_circle_button.dart';
 import '../widgets/boojho_says.dart';
 import '../widgets/step_indicator.dart';
 import 'level_screen.dart';
+import '../l10n/language.dart';
 
 /// Onboarding step 1 of 2: which class is the student in?
 /// The answer picks the suggested level on the next step.
@@ -31,8 +32,8 @@ class _ClassScreenState extends State<ClassScreen>
 
   final BoojhoVoice _voice = BoojhoVoice.instance;
 
-  static const String _firstLine =
-      'Which class are you in? I’ll pick questions that suit you.';
+  static String get _firstLine =>
+      tr('Which class are you in? I’ll pick questions that suit you.');
 
   String _boojhoLine = _firstLine;
   String? _picked;
@@ -53,9 +54,17 @@ class _ClassScreenState extends State<ClassScreen>
   void _pick(String studentClass) {
     final level = suggestedLevel(studentClass);
     final line = switch (studentClass) {
-      'Not a student' => 'Learning for fun is the best! I suggest $level.',
-      'Preparing for exams' => 'Exam time! I suggest the $level level.',
-      _ => '$studentClass! I suggest the $level level for you.',
+      'Not a student' => tr(
+        'Learning for fun is the best! I suggest {level}.',
+        {'level': tr(level)},
+      ),
+      'Preparing for exams' => tr('Exam time! I suggest the {level} level.', {
+        'level': tr(level),
+      }),
+      _ => tr('{cls}! I suggest the {level} level for you.', {
+        'cls': tr(studentClass),
+        'level': tr(level),
+      }),
     };
     setState(() {
       _picked = studentClass;
@@ -113,7 +122,7 @@ class _ClassScreenState extends State<ClassScreen>
                       ),
                       const SizedBox(height: 22),
                       Text(
-                        'Which class are you in?',
+                        tr('Which class are you in?'),
                         style: AppTextStyles.display.copyWith(fontSize: 29),
                       ),
                       const SizedBox(height: 16),
@@ -167,7 +176,7 @@ class _ClassScreenState extends State<ClassScreen>
                   ),
                   // Greyed out until a class is picked.
                   onPressed: _picked == null ? null : _continue,
-                  child: const Text('Continue'),
+                  child: Text(tr('Continue')),
                 ),
               ),
             ],

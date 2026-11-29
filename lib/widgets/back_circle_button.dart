@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../l10n/language.dart';
 
 /// Round outlined back button (chevron).
 class BackCircleButton extends StatelessWidget {
@@ -31,7 +32,7 @@ class BackCircleButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         iconSize: 22,
         color: AppColors.ink,
-        tooltip: tooltip,
+        tooltip: tr(tooltip),
         icon: Icon(icon),
         onPressed: onPressed,
       ),

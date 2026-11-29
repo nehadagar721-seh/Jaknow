@@ -9,6 +9,7 @@ import '../widgets/back_circle_button.dart';
 import '../widgets/boojho_says.dart';
 import '../widgets/step_indicator.dart';
 import 'home_screen.dart';
+import '../l10n/language.dart';
 
 /// Onboarding step 1 of 2: pick a starting level and a daily goal.
 ///
@@ -36,14 +37,16 @@ class _LevelScreenState extends State<LevelScreen>
 
   final BoojhoVoice _voice = BoojhoVoice.instance;
 
-  static const String _firstLine =
-      'Where shall we start? I’ll raise the level as you improve.';
+  static String get _firstLine =>
+      tr('Where shall we start? I’ll raise the level as you improve.');
 
   /// First words: with a suggestion when we know the class.
   late final String _openingLine = widget.studentClass.isEmpty
       ? _firstLine
-      : 'For ${widget.studentClass}, I suggest ${_suggested.title}. '
-            'I’ll raise the level as you improve.';
+      : tr(
+          'For {cls}, I suggest {level}. I’ll raise the level as you improve.',
+          {'cls': tr(widget.studentClass), 'level': tr(_suggested.title)},
+        );
   late String _boojhoLine = _openingLine;
 
   /// The level that suits the student's class (Intermediate if unknown).
@@ -75,15 +78,15 @@ class _LevelScreenState extends State<LevelScreen>
 
   void _pickLevel(_Level level) {
     setState(() => _level = level);
-    _boojhoSays(level.boojhoLine);
+    _boojhoSays(tr(level.boojhoLine));
   }
 
   void _pickGoal(int goal) {
     setState(() => _goal = goal);
     _boojhoSays(switch (goal) {
-      5 => '5 questions a day. Nice and easy!',
-      10 => '10 a day. That’s a great pace!',
-      _ => '15 a day? Wow, you really mean business!',
+      5 => tr('5 questions a day. Nice and easy!'),
+      10 => tr('10 a day. That’s a great pace!'),
+      _ => tr('15 a day? Wow, you really mean business!'),
     });
   }
 
@@ -151,7 +154,7 @@ class _LevelScreenState extends State<LevelScreen>
                       ),
                       const SizedBox(height: 22),
                       Text(
-                        'Pick your starting level',
+                        tr('Pick your starting level'),
                         style: AppTextStyles.display.copyWith(fontSize: 29),
                       ),
                       const SizedBox(height: 16),
@@ -169,7 +172,7 @@ class _LevelScreenState extends State<LevelScreen>
                       ],
                       const SizedBox(height: 14),
                       Text(
-                        'DAILY GOAL',
+                        tr('DAILY GOAL'),
                         style: AppTextStyles.label.copyWith(
                           color: AppColors.muted,
                           fontSize: 13,
@@ -186,7 +189,7 @@ class _LevelScreenState extends State<LevelScreen>
                                 // The selected pill says "5 questions",
                                 // the others just the number, like the design.
                                 label: goal == _goal
-                                    ? '$goal questions'
+                                    ? tr('{n} questions', {'n': goal})
                                     : '$goal',
                                 selected: goal == _goal,
                                 onTap: () => _pickGoal(goal),
@@ -212,7 +215,7 @@ class _LevelScreenState extends State<LevelScreen>
                     textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                   ),
                   onPressed: _continue,
-                  child: const Text('Continue'),
+                  child: Text(tr('Continue')),
                 ),
               ),
             ],
@@ -313,7 +316,7 @@ class _LevelCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          level.title,
+                          tr(level.title),
                           style: AppTextStyles.cardTitle.copyWith(
                             fontSize: 17.5,
                             fontWeight: FontWeight.w800,
@@ -330,7 +333,7 @@ class _LevelCard extends StatelessWidget {
                               shape: StadiumBorder(),
                             ),
                             child: Text(
-                              'For you',
+                              tr('For you'),
                               style: AppTextStyles.cardTitle.copyWith(
                                 fontSize: 11.5,
                               ),
@@ -340,7 +343,7 @@ class _LevelCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      level.description,
+                      tr(level.description),
                       style: AppTextStyles.cardBody.copyWith(fontSize: 13.5),
                     ),
                   ],

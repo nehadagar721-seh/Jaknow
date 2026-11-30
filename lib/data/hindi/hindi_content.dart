@@ -4,6 +4,7 @@ import '../library.dart';
 import 'hi_bkj_culture.dart';
 import 'hi_bkj_democracy.dart';
 import 'hi_bkj_economy_agriculture.dart';
+import 'hi_bkj_environment.dart';
 import 'hi_bkj_great_indians.dart';
 import 'hi_bkj_india_world.dart';
 import 'hi_bkj_knowledge_science.dart';
@@ -27,6 +28,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-environment': (
+    'भारत का पर्यावरण और वन्यजीव',
+    'वन और जानवर, राष्ट्रीय उद्यान, प्रोजेक्ट टाइगर, आर्द्रभूमियाँ, हरित नायक, क़ानून, स्वच्छ हवा और पानी, और स्वच्छ ऊर्जा।',
+  ),
   'bkj-democracy': (
     'संविधान और लोकतंत्र',
     'चुनाव, संसद का कामकाज, मुख्य अनुच्छेद और संशोधन, ऐतिहासिक मामले, निगरानी संस्थाएँ, नागरिकों के क़ानून और कर्तव्य।',
@@ -107,6 +112,7 @@ final Map<String, Lesson> hindiLessons = {
     ...sportsIndiaLessonsHi,
     ...economyAgricultureLessonsHi,
     ...democracyLessonsHi,
+    ...environmentLessonsHi,
   ])
     l.id: l,
 };

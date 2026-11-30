@@ -3,6 +3,7 @@ import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
 import 'hi_bkj_great_indians.dart';
+import 'hi_bkj_knowledge_science.dart';
 import 'hi_bkj_states_symbols.dart';
 import 'hi_gk_indian_economy.dart';
 import 'hi_gk_indian_geography.dart';
@@ -22,6 +23,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-knowledge-science': (
+    'भारत का ज्ञान और विज्ञान',
+    'प्राचीन गणित और खगोलशास्त्र, आयुर्वेद, पुरानी अभियांत्रिकी, इसरो और अंतरिक्ष मिशन, रक्षा, परमाणु ऊर्जा और डिजिटल इंडिया।',
+  ),
   'bkj-states-symbols': (
     'हमारे राज्य और प्रतीक',
     'राष्ट्रीय प्रतीक, दिवस और सम्मान, राज्य और उनकी राजधानियाँ, भाषाएँ, शहरों के उपनाम और प्रसिद्ध स्थान।',
@@ -77,6 +82,7 @@ final Map<String, Lesson> hindiLessons = {
     ...cultureLessonsHi,
     ...greatIndiansLessonsHi,
     ...statesSymbolsLessonsHi,
+    ...knowledgeScienceLessonsHi,
   ])
     l.id: l,
 };

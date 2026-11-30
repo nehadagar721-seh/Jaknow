@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_bkj_great_indians.dart';
 import 'hi_gk_indian_economy.dart';
 import 'hi_gk_indian_geography.dart';
 import 'hi_gk_medieval_india.dart';
@@ -20,6 +21,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-great-indians': (
+    'महान भारतीय',
+    'विचारक, संत, सुधारक, स्वतंत्रता सेनानी, वैज्ञानिक, लेखक और खेल दिग्गज।',
+  ),
   'bkj-culture-heritage': (
     'संस्कृति और विरासत',
     'भारत के नृत्य, संगीत, कला, शिल्प, मंदिर, स्मारक, विश्व धरोहर स्थल और त्योहार।',
@@ -65,6 +70,7 @@ final Map<String, Lesson> hindiLessons = {
     ...worldGeographyLessonsHi,
     ...worldSportsLessonsHi,
     ...cultureLessonsHi,
+    ...greatIndiansLessonsHi,
   ])
     l.id: l,
 };

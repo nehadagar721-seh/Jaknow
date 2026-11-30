@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_bkj_economy_agriculture.dart';
 import 'hi_bkj_great_indians.dart';
 import 'hi_bkj_india_world.dart';
 import 'hi_bkj_knowledge_science.dart';
@@ -25,6 +26,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-economy-agriculture': (
+    'भारतीय अर्थव्यवस्था और कृषि',
+    'खेती और फ़सलें, खाद्य सुरक्षा, उद्योग और स्टार्ट-अप, परिवहन, व्यापार, पैसा और काम।',
+  ),
   'bkj-sports-india': (
     'भारत के खेल',
     'पारंपरिक खेल, कुश्ती और शतरंज, क्रिकेट, हॉकी, फ़ुटबॉल, ओलंपिक और पैरालंपिक, और भारत के खेल पुरस्कार।',
@@ -95,6 +100,7 @@ final Map<String, Lesson> hindiLessons = {
     ...knowledgeScienceLessonsHi,
     ...indiaWorldLessonsHi,
     ...sportsIndiaLessonsHi,
+    ...economyAgricultureLessonsHi,
   ])
     l.id: l,
 };

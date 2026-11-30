@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_bkj_democracy.dart';
 import 'hi_bkj_economy_agriculture.dart';
 import 'hi_bkj_great_indians.dart';
 import 'hi_bkj_india_world.dart';
@@ -26,6 +27,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-democracy': (
+    'संविधान और लोकतंत्र',
+    'चुनाव, संसद का कामकाज, मुख्य अनुच्छेद और संशोधन, ऐतिहासिक मामले, निगरानी संस्थाएँ, नागरिकों के क़ानून और कर्तव्य।',
+  ),
   'bkj-economy-agriculture': (
     'भारतीय अर्थव्यवस्था और कृषि',
     'खेती और फ़सलें, खाद्य सुरक्षा, उद्योग और स्टार्ट-अप, परिवहन, व्यापार, पैसा और काम।',
@@ -101,6 +106,7 @@ final Map<String, Lesson> hindiLessons = {
     ...indiaWorldLessonsHi,
     ...sportsIndiaLessonsHi,
     ...economyAgricultureLessonsHi,
+    ...democracyLessonsHi,
   ])
     l.id: l,
 };

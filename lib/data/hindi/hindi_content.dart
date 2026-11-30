@@ -3,6 +3,7 @@ import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
 import 'hi_bkj_great_indians.dart';
+import 'hi_bkj_states_symbols.dart';
 import 'hi_gk_indian_economy.dart';
 import 'hi_gk_indian_geography.dart';
 import 'hi_gk_medieval_india.dart';
@@ -21,6 +22,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-states-symbols': (
+    'हमारे राज्य और प्रतीक',
+    'राष्ट्रीय प्रतीक, दिवस और सम्मान, राज्य और उनकी राजधानियाँ, भाषाएँ, शहरों के उपनाम और प्रसिद्ध स्थान।',
+  ),
   'bkj-great-indians': (
     'महान भारतीय',
     'विचारक, संत, सुधारक, स्वतंत्रता सेनानी, वैज्ञानिक, लेखक और खेल दिग्गज।',
@@ -71,6 +76,7 @@ final Map<String, Lesson> hindiLessons = {
     ...worldSportsLessonsHi,
     ...cultureLessonsHi,
     ...greatIndiansLessonsHi,
+    ...statesSymbolsLessonsHi,
   ])
     l.id: l,
 };

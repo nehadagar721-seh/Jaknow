@@ -5,6 +5,7 @@ import 'hi_bkj_culture.dart';
 import 'hi_bkj_great_indians.dart';
 import 'hi_bkj_india_world.dart';
 import 'hi_bkj_knowledge_science.dart';
+import 'hi_bkj_sports_india.dart';
 import 'hi_bkj_states_symbols.dart';
 import 'hi_gk_indian_economy.dart';
 import 'hi_gk_indian_geography.dart';
@@ -24,6 +25,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-sports-india': (
+    'भारत के खेल',
+    'पारंपरिक खेल, कुश्ती और शतरंज, क्रिकेट, हॉकी, फ़ुटबॉल, ओलंपिक और पैरालंपिक, और भारत के खेल पुरस्कार।',
+  ),
   'bkj-india-world': (
     'भारत और विश्व',
     'पड़ोसी, विदेश नीति, संयुक्त राष्ट्र और विश्व समूह, दुनिया को भारत के उपहार, प्रवासी भारतीय, जलवायु कार्रवाई और सॉफ़्ट पावर।',
@@ -89,6 +94,7 @@ final Map<String, Lesson> hindiLessons = {
     ...statesSymbolsLessonsHi,
     ...knowledgeScienceLessonsHi,
     ...indiaWorldLessonsHi,
+    ...sportsIndiaLessonsHi,
   ])
     l.id: l,
 };

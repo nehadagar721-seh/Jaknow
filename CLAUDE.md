@@ -275,6 +275,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   English), translate into a Python list of dicts, generate the Dart file,
   check against the English. `test/hindi_content_test.dart` checks every
   Hindi lesson against its English one. DONE: gk-polity (भारतीय राजव्यवस्था), gk-indian-geography (भारत का भूगोल), gk-modern-india (आधुनिक भारत), gk-medieval-india (मध्यकालीन भारत), gk-indian-economy (भारतीय अर्थव्यवस्था), gk-world-geography (विश्व भूगोल), gk-world-sports (विश्व खेल). All 7 GK courses are done. Bharat Ko Jano: bkj-culture-heritage (संस्कृति और विरासत), bkj-great-indians (महान भारतीय).
+- APP ICON (the user's choice: open book + rising gold star + "जाKnow"
+  name, on deep indigo #1A1D6E with a soft glow; premium, not Hindi-only).
+  Source pictures in `assets/icon/` (`app_icon.png` 1024 full,
+  `app_icon_foreground.png` + `app_icon_background.png` for Android
+  adaptive icons, content at 60% so round masks don't cut it). Written
+  straight into `android/app/src/main/res/mipmap-*` (`ic_launcher`, plus
+  `mipmap-anydpi-v26/ic_launcher.xml`) and the iOS `AppIcon.appiconset`
+  (no new package).
 - OPENING (`splash_screen.dart`, no design): every app start first shows
   "जाKnow" written left to right (amber pen sparkle), an amber swoosh,
   Boojho popping up and the TAGLINE "जानो आज, जीतो कल" / "Know today.

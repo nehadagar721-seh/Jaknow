@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_class5_environment.dart';
 import 'hi_bkj_defence_security.dart';
 import 'hi_bkj_democracy.dart';
 import 'hi_bkj_economy_agriculture.dart';
@@ -30,6 +31,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class5-evs': (
+    'हमारा पर्यावरण',
+    'हमारा शरीर, पौधे और जानवर, पानी, ईंधन, नक्शे और हमारा देश।',
+  ),
   'bkj-defence-security': (
     'भारत की रक्षा और सुरक्षा',
     'थल सेना, नौसेना और वायु सेना, 1947 से युद्ध, वीरता पुरस्कार, सेनाओं में महिलाएँ, सीमा बल, पुलिस, आपदा में बचाव और रक्षा दिवस।',
@@ -125,6 +130,7 @@ final Map<String, Lesson> hindiLessons = {
     ...environmentLessonsHi,
     ...languagesLiteratureLessonsHi,
     ...defenceSecurityLessonsHi,
+    ...class5EnvironmentLessonsHi,
   ])
     l.id: l,
 };

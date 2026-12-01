@@ -9,6 +9,7 @@ import 'hi_class6_history.dart';
 import 'hi_class7_civics.dart';
 import 'hi_class7_geography.dart';
 import 'hi_class7_history.dart';
+import 'hi_class8_history.dart';
 import 'hi_bkj_defence_security.dart';
 import 'hi_bkj_democracy.dart';
 import 'hi_bkj_economy_agriculture.dart';
@@ -37,6 +38,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class8-history': (
+    'व्यापार से आज़ादी तक',
+    'कंपनी का शासन, विद्रोह, सुधार और 1947 तक की राह।',
+  ),
   'class7-civics': (
     'लोकतंत्र और हम',
     'समानता, स्वास्थ्य, राज्य सरकार, मीडिया और बाज़ार।',
@@ -167,6 +172,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class7HistoryLessonsHi,
     ...class7GeographyLessonsHi,
     ...class7CivicsLessonsHi,
+    ...class8HistoryLessonsHi,
   ])
     l.id: l,
 };

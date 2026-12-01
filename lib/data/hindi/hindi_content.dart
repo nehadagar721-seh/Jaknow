@@ -3,6 +3,7 @@ import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
 import 'hi_class5_environment.dart';
+import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
 import 'hi_class6_history.dart';
 import 'hi_bkj_defence_security.dart';
@@ -33,6 +34,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class6-civics': (
+    'साथ मिलकर रहना',
+    'विविधता, समानता, सरकार और रोज़ी-रोटी कमाना।',
+  ),
   'class6-geography': (
     'पृथ्वी और हम',
     'अंतरिक्ष में पृथ्वी, ग्लोब, नक्शे और भू-आकृतियाँ।',
@@ -143,6 +148,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class5EnvironmentLessonsHi,
     ...class6HistoryLessonsHi,
     ...class6GeographyLessonsHi,
+    ...class6CivicsLessonsHi,
   ])
     l.id: l,
 };

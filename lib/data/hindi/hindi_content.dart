@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_bkj_defence_security.dart';
 import 'hi_bkj_democracy.dart';
 import 'hi_bkj_economy_agriculture.dart';
 import 'hi_bkj_environment.dart';
@@ -29,6 +30,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'bkj-defence-security': (
+    'भारत की रक्षा और सुरक्षा',
+    'थल सेना, नौसेना और वायु सेना, 1947 से युद्ध, वीरता पुरस्कार, सेनाओं में महिलाएँ, सीमा बल, पुलिस, आपदा में बचाव और रक्षा दिवस।',
+  ),
   'bkj-languages-literature': (
     'भाषाएँ, साहित्य और मीडिया',
     'भाषाएँ और लिपियाँ, वेद और महाकाव्य, भक्ति और आधुनिक लेखक, प्रसिद्ध किताबें, साहित्य पुरस्कार, अख़बार, रेडियो, टीवी और सिनेमा।',
@@ -119,6 +124,7 @@ final Map<String, Lesson> hindiLessons = {
     ...democracyLessonsHi,
     ...environmentLessonsHi,
     ...languagesLiteratureLessonsHi,
+    ...defenceSecurityLessonsHi,
   ])
     l.id: l,
 };

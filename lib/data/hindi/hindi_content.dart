@@ -6,6 +6,7 @@ import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
 import 'hi_class6_history.dart';
+import 'hi_class7_geography.dart';
 import 'hi_class7_history.dart';
 import 'hi_bkj_defence_security.dart';
 import 'hi_bkj_democracy.dart';
@@ -35,6 +36,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class7-geography': (
+    'हमारा पर्यावरण',
+    'पृथ्वी अंदर और बाहर, हवा, पानी और वनस्पति।',
+  ),
   'class7-history': (
     'राजा और राज्य',
     'नए राज्य, दिल्ली के सुल्तान, मुग़ल और उसके बाद।',
@@ -155,6 +160,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class6GeographyLessonsHi,
     ...class6CivicsLessonsHi,
     ...class7HistoryLessonsHi,
+    ...class7GeographyLessonsHi,
   ])
     l.id: l,
 };

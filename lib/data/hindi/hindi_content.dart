@@ -9,6 +9,7 @@ import 'hi_class6_history.dart';
 import 'hi_class7_civics.dart';
 import 'hi_class7_geography.dart';
 import 'hi_class7_history.dart';
+import 'hi_class8_civics.dart';
 import 'hi_class8_geography.dart';
 import 'hi_class8_history.dart';
 import 'hi_bkj_defence_security.dart';
@@ -39,6 +40,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class8-civics': (
+    'संविधान और हम',
+    'संविधान, संसद, अदालतें और सामाजिक न्याय।',
+  ),
   'class8-geography': (
     'संसाधन और विकास',
     'ज़मीन, पानी, जंगल, खनिज, खेती और उद्योग।',
@@ -179,6 +184,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class7CivicsLessonsHi,
     ...class8HistoryLessonsHi,
     ...class8GeographyLessonsHi,
+    ...class8CivicsLessonsHi,
   ])
     l.id: l,
 };

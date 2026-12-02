@@ -13,6 +13,7 @@ import 'hi_class8_civics.dart';
 import 'hi_class8_geography.dart';
 import 'hi_class8_history.dart';
 import 'hi_class9_civics.dart';
+import 'hi_class9_economics.dart';
 import 'hi_class9_geography.dart';
 import 'hi_class9_history.dart';
 import 'hi_bkj_defence_security.dart';
@@ -43,6 +44,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class9-economics': (
+    'अर्थशास्त्र: पहले क़दम',
+    'दुर्लभता, चुनाव, उत्पादन, माँग और दाम।',
+  ),
   'class9-civics': (
     'लोकतंत्र और चुनाव',
     'लोकतंत्र का अर्थ और भारत कैसे वोट देता है।',
@@ -203,6 +208,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class9HistoryLessonsHi,
     ...class9GeographyLessonsHi,
     ...class9CivicsLessonsHi,
+    ...class9EconomicsLessonsHi,
   ])
     l.id: l,
 };

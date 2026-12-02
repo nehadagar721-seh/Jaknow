@@ -3,6 +3,7 @@ import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
 import 'hi_class10_civics.dart';
+import 'hi_class10_geography.dart';
 import 'hi_class10_history.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
@@ -46,6 +47,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class10-geography': (
+    'भारत के संसाधन',
+    'भूमि, वन, पानी, खेती, खनिज, उद्योग और परिवहन।',
+  ),
   'class10-civics': (
     'लोकतंत्र कैसे काम करता है',
     'सत्ता की साझेदारी, संघवाद, विविधता, दल और परिणाम।',
@@ -221,6 +226,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class9EconomicsLessonsHi,
     ...class10HistoryLessonsHi,
     ...class10CivicsLessonsHi,
+    ...class10GeographyLessonsHi,
   ])
     l.id: l,
 };

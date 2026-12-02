@@ -6,6 +6,7 @@ import 'hi_class10_civics.dart';
 import 'hi_class10_economics.dart';
 import 'hi_class10_geography.dart';
 import 'hi_class10_history.dart';
+import 'hi_class11_history.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
@@ -48,6 +49,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class11-history': (
+    'विश्व इतिहास',
+    'मेसोपोटामिया, रोम, मंगोल, मध्यकालीन यूरोप, पुनर्जागरण, मूल निवासी, और आधुनिक जापान और चीन।',
+  ),
   'class10-economics': (
     'विकास को समझना',
     'विकास, क्षेत्रक, मुद्रा और साख, वैश्वीकरण, उपभोक्ता।',
@@ -233,6 +238,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class10CivicsLessonsHi,
     ...class10GeographyLessonsHi,
     ...class10EconomicsLessonsHi,
+    ...class11HistoryLessonsHi,
   ])
     l.id: l,
 };

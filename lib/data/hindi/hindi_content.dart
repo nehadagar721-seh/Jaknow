@@ -12,6 +12,7 @@ import 'hi_class7_history.dart';
 import 'hi_class8_civics.dart';
 import 'hi_class8_geography.dart';
 import 'hi_class8_history.dart';
+import 'hi_class9_geography.dart';
 import 'hi_class9_history.dart';
 import 'hi_bkj_defence_security.dart';
 import 'hi_bkj_democracy.dart';
@@ -41,6 +42,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class9-geography': (
+    'पृथ्वी और जलवायु',
+    'पृथ्वी की सतह कैसे बनती है, हवा और जलवायु।',
+  ),
   'class9-history': (
     'प्रारंभिक भारत और विश्व',
     'सामाजिक विज्ञान, शुरुआती मनुष्य, सभ्यताएँ और राज्य।',
@@ -191,6 +196,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class8GeographyLessonsHi,
     ...class8CivicsLessonsHi,
     ...class9HistoryLessonsHi,
+    ...class9GeographyLessonsHi,
   ])
     l.id: l,
 };

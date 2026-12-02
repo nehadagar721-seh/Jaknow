@@ -2,6 +2,7 @@ import '../../l10n/language.dart';
 import '../lessons.dart';
 import '../library.dart';
 import 'hi_bkj_culture.dart';
+import 'hi_class10_civics.dart';
 import 'hi_class10_history.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
@@ -45,6 +46,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class10-civics': (
+    'लोकतंत्र कैसे काम करता है',
+    'सत्ता की साझेदारी, संघवाद, विविधता, दल और परिणाम।',
+  ),
   'class10-history': (
     'आधुनिक दुनिया का निर्माण',
     'यूरोप और भारत में राष्ट्रवाद, विश्व अर्थव्यवस्था, उद्योग और छपाई।',
@@ -215,6 +220,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class9CivicsLessonsHi,
     ...class9EconomicsLessonsHi,
     ...class10HistoryLessonsHi,
+    ...class10CivicsLessonsHi,
   ])
     l.id: l,
 };

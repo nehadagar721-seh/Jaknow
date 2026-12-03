@@ -8,6 +8,7 @@ import 'hi_class10_geography.dart';
 import 'hi_class10_history.dart';
 import 'hi_class11_constitution.dart';
 import 'hi_class11_history.dart';
+import 'hi_class11_political_theory.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
@@ -50,6 +51,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class11-political-theory': (
+    'राजनीतिक सिद्धांत',
+    'स्वतंत्रता, समानता, न्याय, अधिकार, नागरिकता, राष्ट्रवाद और धर्मनिरपेक्षता जैसे बड़े विचार।',
+  ),
   'class11-constitution': (
     'संविधान: सिद्धांत और व्यवहार',
     'हमारे पास संविधान क्यों है, अधिकार, चुनाव, तीन अंग, संघवाद, स्थानीय शासन और संविधान कैसे बढ़ता है।',
@@ -245,6 +250,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class10EconomicsLessonsHi,
     ...class11HistoryLessonsHi,
     ...class11ConstitutionLessonsHi,
+    ...class11PoliticalTheoryLessonsHi,
   ])
     l.id: l,
 };

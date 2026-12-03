@@ -81,7 +81,13 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply({ error: "Use POST." }, 405);
 
   const key = Deno.env.get("GEMINI_API_KEY");
-  if (!key) return reply({ error: "Boojho AI is not set up yet." }, 503);
+  if (!key) {
+    // Names only (never values), to spot a misspelt secret name.
+    const similar = Object.keys(Deno.env.toObject()).filter((k) =>
+      /GEMINI|GOOGLE|API_KEY/i.test(k)
+    );
+    return reply({ error: "Boojho AI is not set up yet.", similar }, 503);
+  }
   const model = Deno.env.get("GEMINI_MODEL") || "gemini-flash-latest";
 
   let body: Record<string, unknown>;

@@ -62,6 +62,7 @@ void main() {
       'lib/widgets/step_indicator.dart',
       'lib/widgets/streak_pill.dart',
       'lib/services/boojho_brain.dart',
+      'lib/services/reminders.dart',
     ];
     for (final file in files) {
       for (final phrase in phrasesIn(file)) {

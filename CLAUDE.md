@@ -239,6 +239,16 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     word the device reports (`setProgressHandler`), closes between words,
     else follows `talkingRhythm` (about 4 syllables a second, with pauses). It speaks one sentence at a
     time with short pauses (`sentences`), to sound more natural.
+  - `reminders.dart`: phone notifications (`flutter_local_notifications`
+    + `timezone`, all on the phone, no server). COME-BACK REMINDER (the
+    user's choice): every app open (main) and every return to the app
+    (`AppLifecycleListener` in main.dart) cancels and re-sets one
+    notification for 6:30 pm two days later (`comeBackTime`), so it only
+    shows after 2 days away. Text via tr() (Hindi in `hindi.dart`). Home
+    asks to allow notifications once (`askPermissionOnce`). Small top-bar
+    icon: the white star `res/drawable/ic_notification.xml`. Android needs
+    desugaring + compileSdk 37 + the two receivers in the manifest. Tests
+    never call `setUp`, so it does nothing there.
   - `boojho_brain.dart`: how Boojho answers chat questions. For now it only
     uses the app's own content (lessons, quiz, news) plus hand-written GK
     facts, and says "I don't know" otherwise. Later: swap in a real AI

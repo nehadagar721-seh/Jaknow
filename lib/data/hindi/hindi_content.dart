@@ -8,6 +8,7 @@ import 'hi_class10_geography.dart';
 import 'hi_class10_history.dart';
 import 'hi_class11_constitution.dart';
 import 'hi_class11_history.dart';
+import 'hi_class11_india_geography.dart';
 import 'hi_class11_physical_geography.dart';
 import 'hi_class11_political_theory.dart';
 import 'hi_class5_environment.dart';
@@ -52,6 +53,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class11-india-geography': (
+    'भारत: भौतिक पर्यावरण',
+    'भारत की स्थिति, संरचना, नदियाँ, जलवायु और मानसून, प्राकृतिक वनस्पति और प्राकृतिक आपदाएँ।',
+  ),
   'class11-physical-geography': (
     'भौतिक भूगोल',
     'पृथ्वी का जन्म और भीतरी भाग, भू-आकृतियाँ, वायुमंडल, मौसम और जलवायु, महासागर और जैव विविधता।',
@@ -257,6 +262,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class11ConstitutionLessonsHi,
     ...class11PoliticalTheoryLessonsHi,
     ...class11PhysicalGeographyLessonsHi,
+    ...class11IndiaGeographyLessonsHi,
   ])
     l.id: l,
 };

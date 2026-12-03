@@ -239,10 +239,23 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     word the device reports (`setProgressHandler`), closes between words,
     else follows `talkingRhythm` (about 4 syllables a second, with pauses). It speaks one sentence at a
     time with short pauses (`sentences`), to sound more natural.
-  - `boojho_brain.dart`: how Boojho answers chat questions. For now it only
-    uses the app's own content (lessons, quiz, news) plus hand-written GK
-    facts, and says "I don't know" otherwise. Later: swap in a real AI
-    service via the app's server (never put an API key in the app).
+  - `boojho_brain.dart`: Boojho's hand-written GK facts and small talk.
+  - BOOJHO AI (the user's choice: real AI, FREE tier, answers only from the
+    app's lessons). `lesson_finder.dart` (`LessonFinder.find`) picks the 3
+    best lessons for a question on the phone (English + Hindi; needs a
+    title/key-point/Remember word and most of the question's words).
+    `Backend.askBoojho(question, language, lessonIds, history)` calls Edge
+    Function `ask-boojho` (verify_jwt off; reads the lessons with the
+    service role, asks Google Gemini free tier with secret GEMINI_API_KEY,
+    optional GEMINI_MODEL; answer ONLY from the notes, plain text, 2–5
+    sentences, Hindi if the app is Hindi). Returns null when the AI is
+    unavailable (no key, free limit used up): the chat then uses
+    Boojho's own fact if one matches, else the lesson's first 2 key points.
+    Answers show "From the lesson: …" and "Read the lesson →". Explain
+    simply / Tell me more ask the AI again (offline: Remember / more key
+    points); Quiz me uses the lesson's quiz. No lesson match: old brain,
+    then "I don't know". Tests: `MemoryBackend.boojhoAi`. Setup + keeping
+    it free (never enable billing): `supabase/BOOJHO_AI.md`.
 - LANGUAGES (the user's choice: ONLY English + Hindi, no other languages;
   buttons/menus/Boojho first, lessons stay English for now).
   `lib/l10n/language.dart`: `tr('English text', {'blank': value})` gives the

@@ -1,25 +1,33 @@
 import 'package:flutter/material.dart';
 
 import '../data/quiz_questions.dart';
+import '../services/backend.dart';
 import '../services/boojho_brain.dart';
 import '../services/boojho_voice.dart';
+import '../services/lesson_finder.dart';
+import '../services/library_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho.dart';
 import '../widgets/coming_soon.dart';
 import '../l10n/language.dart';
+import 'lesson_screen.dart';
 
 /// One message in the chat.
 class _Message {
-  _Message.boojho(this.text) : fromBoojho = true, quiz = null;
-  _Message.user(this.text) : fromBoojho = false, quiz = null;
+  _Message.boojho(this.text, {this.lesson}) : fromBoojho = true, quiz = null;
+  _Message.user(this.text) : fromBoojho = false, quiz = null, lesson = null;
   _Message.quiz(QuizQuestion this.quiz)
     : fromBoojho = true,
-      text = quiz.question;
+      text = quiz.question,
+      lesson = null;
 
   final bool fromBoojho;
   final String text;
+
+  /// The lesson Boojho's answer comes from ("Read the lesson" link).
+  final LessonMatch? lesson;
 
   /// Set when Boojho asks a quiz question in the chat.
   final QuizQuestion? quiz;
@@ -63,7 +71,9 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
     ),
   ];
 
-  /// What the last answer was about, for the three quick buttons.
+  /// What the last answer was about, for the three quick buttons:
+  /// lessons from the Library, or one of Boojho's own GK facts.
+  List<LessonMatch> _lessons = const [];
   KnowledgeItem? _topic;
   bool _thinking = false; // shows "…" while Boojho "thinks"
 
@@ -90,10 +100,10 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
   }
 
   /// Adds Boojho's reply after a short pause, so it feels like he thinks.
-  Future<void> _reply(_Message message) async {
+  Future<void> _reply(_Message message, {bool pause = true}) async {
     setState(() => _thinking = true);
     _scrollToEnd();
-    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (pause) await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
     setState(() {
       _thinking = false;
@@ -114,24 +124,101 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
       _reply(_Message.boojho(chat));
       return;
     }
-    final item = _brain.find(text);
-    if (item == null) {
-      _reply(_Message.boojho(BoojhoBrain.dontKnow));
+    _answer(text);
+  }
+
+  /// The chat so far, for the AI (not the greeting or quiz questions).
+  List<(bool, String)> _history() => [
+    for (final m in _messages.skip(1))
+      if (m.quiz == null) (m.fromBoojho, m.text),
+  ];
+
+  /// Answers [question] from the Library's lessons: the AI answers from
+  /// the best matching lessons; without the AI, Boojho reads out the best
+  /// lesson's key points. No matching lesson: his own GK facts, or "I
+  /// don't know".
+  Future<void> _answer(String question) async {
+    setState(() => _thinking = true);
+    _scrollToEnd();
+    var lessons = const <LessonMatch>[];
+    try {
+      lessons = LessonFinder.find(
+        question,
+        await LibraryService.instance.courses(),
+      );
+    } catch (_) {}
+    final fact = _brain.find(question);
+    if (lessons.isEmpty) {
+      _topic = fact;
+      _lessons = const [];
+      _reply(_Message.boojho(fact?.answer ?? BoojhoBrain.dontKnow));
       return;
     }
-    _topic = item;
-    _reply(_Message.boojho(item.answer));
+    final history = _history();
+    final ai = await Backend.instance.askBoojho(
+      question: question,
+      language: Language.current.value,
+      lessonIds: [for (final m in lessons) m.lesson.id],
+      history: history.take(history.length - 1).toList(),
+    );
+    if (!mounted) return;
+    _lessons = lessons;
+    _topic = null;
+    final best = lessons.first;
+    final points = best.lesson.keyPoints;
+    final answer =
+        ai ??
+        // No AI: one of Boojho's own facts if it fits, else the lesson.
+        fact?.answer ??
+        [points.first, if (points.length > 1) points[1]].join(' ');
+    if (ai == null && fact != null) _topic = fact;
+    _reply(_Message.boojho(answer, lesson: best), pause: ai == null);
+  }
+
+  /// A follow-up ("Explain simply", "Tell me more") about the last lesson
+  /// answer, asked to the AI; [offline] is used when the AI can't answer.
+  Future<void> _followUp(String request, String offline) async {
+    setState(() => _thinking = true);
+    _scrollToEnd();
+    final history = _history();
+    final ai = await Backend.instance.askBoojho(
+      question: request,
+      language: Language.current.value,
+      lessonIds: [for (final m in _lessons) m.lesson.id],
+      history: history.take(history.length - 1).toList(),
+    );
+    if (!mounted) return;
+    _reply(
+      _Message.boojho(ai ?? offline, lesson: _lessons.first),
+      pause: ai == null,
+    );
   }
 
   // ---------- The three quick buttons ----------
 
   void _quizMe() {
     setState(() => _messages.add(_Message.user(tr('Quiz me on this'))));
-    _reply(_Message.quiz(_topic?.quiz ?? _brain.randomQuiz()));
+    final lessonQuiz = _topic == null && _lessons.isNotEmpty
+        ? _lessons.first.lesson.quiz
+        : const <QuizQuestion>[];
+    _reply(
+      _Message.quiz(
+        lessonQuiz.isNotEmpty
+            ? (lessonQuiz.toList()..shuffle()).first
+            : _topic?.quiz ?? _brain.randomQuiz(),
+      ),
+    );
   }
 
   void _explainSimply() {
     setState(() => _messages.add(_Message.user(tr('Explain simply'))));
+    if (_topic == null && _lessons.isNotEmpty) {
+      _followUp(
+        'Please explain that more simply, in very easy words.',
+        _lessons.first.lesson.remember,
+      );
+      return;
+    }
     _reply(
       _Message.boojho(
         _topic?.simple ??
@@ -142,6 +229,13 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
 
   void _tellMeMore() {
     setState(() => _messages.add(_Message.user(tr('Tell me more'))));
+    if (_topic == null && _lessons.isNotEmpty) {
+      _followUp(
+        'Please tell me more about that, with other details.',
+        _lessons.first.lesson.keyPoints.skip(2).join(' '),
+      );
+      return;
+    }
     _reply(
       _Message.boojho(
         _topic?.more ??
@@ -159,6 +253,16 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
         : '${tr('Not quite. The answer is {answer}.', {'answer': q.correctAnswer})} '
               '${q.explanation}';
     _reply(_Message.boojho(verdict));
+  }
+
+  void _openLesson(LessonMatch match) {
+    _voice.stop();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            LessonScreen(lessons: match.course.lessons, index: match.index),
+      ),
+    );
   }
 
   void _scrollToEnd() {
@@ -200,6 +304,10 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
                     child: m.quiz == null
                         ? _AnswerText(
                             text: m.text,
+                            lesson: m.lesson,
+                            onRead: m.lesson == null
+                                ? null
+                                : () => _openLesson(m.lesson!),
                             onListen: i == 0
                                 ? null
                                 : () {
@@ -387,9 +495,18 @@ class _BoojhoBubble extends StatelessWidget {
 }
 
 class _AnswerText extends StatelessWidget {
-  const _AnswerText({required this.text, required this.onListen});
+  const _AnswerText({
+    required this.text,
+    required this.onListen,
+    this.lesson,
+    this.onRead,
+  });
 
   final String text;
+
+  /// The lesson the answer comes from, with its "Read the lesson" link.
+  final LessonMatch? lesson;
+  final VoidCallback? onRead;
 
   /// null = no "Listen" link (Boojho's greeting, like the design).
   final VoidCallback? onListen;
@@ -407,20 +524,47 @@ class _AnswerText extends StatelessWidget {
             height: 1.38,
           ),
         ),
-        if (onListen != null) ...[
+        if (lesson != null) ...[
           const SizedBox(height: 6),
-          TextButton.icon(
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              minimumSize: const Size(0, 34),
-              foregroundColor: AppColors.indigo,
-            ),
-            onPressed: onListen,
-            icon: const Icon(Icons.volume_up_outlined, size: 20),
-            label: Text(
-              tr('Listen'),
-              style: AppTextStyles.link.copyWith(fontSize: 14),
-            ),
+          Text(
+            tr('From the lesson: {title}', {'title': lesson!.lesson.title}),
+            style: AppTextStyles.label.copyWith(fontSize: 12),
+          ),
+        ],
+        if (onListen != null || onRead != null) ...[
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 4,
+            children: [
+              if (onListen != null)
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    minimumSize: const Size(0, 34),
+                    foregroundColor: AppColors.indigo,
+                  ),
+                  onPressed: onListen,
+                  icon: const Icon(Icons.volume_up_outlined, size: 20),
+                  label: Text(
+                    tr('Listen'),
+                    style: AppTextStyles.link.copyWith(fontSize: 14),
+                  ),
+                ),
+              if (onRead != null)
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    minimumSize: const Size(0, 34),
+                    foregroundColor: AppColors.indigo,
+                  ),
+                  onPressed: onRead,
+                  icon: const Icon(Icons.menu_book_outlined, size: 20),
+                  label: Text(
+                    tr('Read the lesson →'),
+                    style: AppTextStyles.link.copyWith(fontSize: 14),
+                  ),
+                ),
+            ],
           ),
         ],
       ],

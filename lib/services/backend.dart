@@ -322,6 +322,19 @@ abstract class Backend {
     int sort = 0,
   });
 
+  /// Boojho's AI answer to [question], using only the lessons with
+  /// [lessonIds] (best match first), in [language] ('en' or 'hi').
+  /// [history] is the chat so far: (true if Boojho said it, text).
+  /// Returns null if the AI can't answer right now (no internet, not set
+  /// up, free daily limit used up, or test mode); the chat then answers
+  /// from the lesson itself.
+  Future<String?> askBoojho({
+    required String question,
+    required String language,
+    required List<String> lessonIds,
+    List<(bool, String)> history = const [],
+  });
+
   /// The hidden login address made from a mobile number. Supabase's own
   /// mobile login needs paid SMS, so we use this instead; nothing is ever
   /// sent to it.
@@ -620,6 +633,40 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<String?> askBoojho({
+    required String question,
+    required String language,
+    required List<String> lessonIds,
+    List<(bool, String)> history = const [],
+  }) async {
+    if (lessonIds.isEmpty) return null;
+    try {
+      final res = await _client.functions
+          .invoke(
+            'ask-boojho',
+            body: {
+              'question': question,
+              'language': language,
+              'lessonIds': lessonIds,
+              'history': [
+                for (final (fromBoojho, text) in history)
+                  {'from': fromBoojho ? 'boojho' : 'user', 'text': text},
+              ],
+            },
+          )
+          .timeout(const Duration(seconds: 30));
+      final data = res.data;
+      final answer = data is Map ? data['answer'] : null;
+      return answer is String && answer.trim().isNotEmpty
+          ? answer.trim()
+          : null;
+    } catch (error) {
+      debugPrint('JaKnow: Boojho AI unavailable ($error).');
+      return null;
+    }
+  }
+
+  @override
   Future<bool> isNewsAdmin() async {
     if (_client.auth.currentUser == null) return false;
     try {
@@ -808,6 +855,17 @@ class MemoryBackend implements Backend {
     ids.remove(newsId);
     if (saved) ids.add(newsId);
   }
+
+  /// Tests can set this to play Boojho's AI; null = AI unavailable.
+  String? Function(String question, List<String> lessonIds)? boojhoAi;
+
+  @override
+  Future<String?> askBoojho({
+    required String question,
+    required String language,
+    required List<String> lessonIds,
+    List<(bool, String)> history = const [],
+  }) async => boojhoAi?.call(question, lessonIds);
 
   @override
   Future<bool> isNewsAdmin() async => newsAdmin;

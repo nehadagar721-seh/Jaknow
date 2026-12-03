@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:jaknow/data/hindi/hindi_content.dart';
+import 'package:jaknow/data/library.dart';
+import 'package:jaknow/screens/boojho_chat_screen.dart';
+import 'package:jaknow/services/backend.dart';
+import 'package:jaknow/services/lesson_finder.dart';
+import 'package:jaknow/theme/app_theme.dart';
+
+void main() {
+  setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  group('Lesson finder', () {
+    List<String> titles(String q, List<Course> courses) => [
+      for (final m in LessonFinder.find(q, courses)) m.lesson.title,
+    ];
+
+    test('finds lessons for questions from the chapters', () {
+      final found = LessonFinder.find(
+        'Who founded the Mughal empire?',
+        builtInCourses,
+      );
+      expect(found, isNotEmpty);
+      expect(found.length, lessThanOrEqualTo(3));
+      expect(
+        found.any((m) => m.lesson.title.toLowerCase().contains('mughal')),
+        isTrue,
+        reason: titles(
+          'Who founded the Mughal empire?',
+          builtInCourses,
+        ).join(', '),
+      );
+    });
+
+    test('finds Hindi lessons for Hindi questions', () {
+      final hindi = [
+        for (final c in builtInCourses)
+          Course(
+            id: c.id,
+            title: c.title,
+            subject: c.subject,
+            section: c.section,
+            lessons: [for (final l in c.lessons) hindiLessons[l.id] ?? l],
+          ),
+      ];
+      final found = LessonFinder.find('मुगल साम्राज्य किसने बनाया?', hindi);
+      expect(found, isNotEmpty);
+      expect(found.first.lesson.title, contains('मुग़ल'));
+    });
+
+    test('finds nothing for questions not in the app', () {
+      expect(
+        LessonFinder.find(
+          'What will the weather be on Mars tomorrow?',
+          builtInCourses,
+        ),
+        isEmpty,
+      );
+      expect(LessonFinder.find('hello', builtInCourses), isEmpty);
+    });
+  });
+
+  group('Chat with Boojho AI', () {
+    Future<void> openChat(WidgetTester tester, String question) async {
+      tester.view.physicalSize = const Size(390, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: BoojhoChatScreen(firstQuestion: question),
+        ),
+      );
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+    }
+
+    tearDown(() => Backend.instance = MemoryBackend());
+
+    testWidgets('shows the AI answer with a link to the lesson', (
+      tester,
+    ) async {
+      List<String>? sent;
+      Backend.instance = MemoryBackend()
+        ..boojhoAi = (question, ids) {
+          sent = ids;
+          return 'Babur founded the Mughal empire in 1526.';
+        };
+      await openChat(tester, 'Who founded the Mughal empire?');
+      expect(sent, isNotEmpty);
+      expect(
+        find.text('Babur founded the Mughal empire in 1526.'),
+        findsOneWidget,
+      );
+      expect(find.text('Read the lesson →'), findsOneWidget);
+      expect(find.textContaining('From the lesson:'), findsOneWidget);
+    });
+
+    testWidgets('without the AI, Boojho answers from the lesson', (
+      tester,
+    ) async {
+      Backend.instance = MemoryBackend(); // no AI in test mode
+      await openChat(tester, 'What is inflation?');
+      final best = LessonFinder.find(
+        'What is inflation?',
+        builtInCourses,
+      ).first;
+      expect(find.textContaining(best.lesson.keyPoints.first), findsOneWidget);
+      expect(find.text('Read the lesson →'), findsOneWidget);
+    });
+  });
+}

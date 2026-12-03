@@ -13,6 +13,7 @@ import 'hi_class11_india_geography.dart';
 import 'hi_class11_physical_geography.dart';
 import 'hi_class11_political_theory.dart';
 import 'hi_class12_history.dart';
+import 'hi_class12_world_politics.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
@@ -55,6 +56,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class12-world-politics': (
+    'समकालीन विश्व राजनीति',
+    'शीत युद्ध का अंत, सत्ता के नए केंद्र, दक्षिण एशिया, संयुक्त राष्ट्र, सुरक्षा, पर्यावरण और वैश्वीकरण।',
+  ),
   'class12-history': (
     'भारतीय इतिहास: स्रोत और कहानियाँ',
     'हड़प्पा से संविधान तक: अभिलेख, यात्री, भक्ति और सूफ़ी, विजयनगर, मुग़ल गाँव, 1857, गांधी और संविधान सभा।',
@@ -275,6 +280,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class11IndiaGeographyLessonsHi,
     ...class11EconomicDevelopmentLessonsHi,
     ...class12HistoryLessonsHi,
+    ...class12WorldPoliticsLessonsHi,
   ])
     l.id: l,
 };

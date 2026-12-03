@@ -14,6 +14,7 @@ import 'hi_class11_physical_geography.dart';
 import 'hi_class11_political_theory.dart';
 import 'hi_class12_history.dart';
 import 'hi_class12_human_geography.dart';
+import 'hi_class12_india_people_economy.dart';
 import 'hi_class12_politics_india.dart';
 import 'hi_class12_world_politics.dart';
 import 'hi_class5_environment.dart';
@@ -58,6 +59,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class12-india-people-economy': (
+    'भारत: लोग और अर्थव्यवस्था',
+    'जनसंख्या, बस्तियाँ, भूमि और कृषि, जल, खनिज और ऊर्जा, नियोजन, परिवहन, व्यापार और पर्यावरण के मुद्दे।',
+  ),
   'class12-human-geography': (
     'मानव भूगोल के मूल सिद्धांत',
     'मानव भूगोल, जनसंख्या, मानव विकास, आर्थिक क्रियाएँ, परिवहन, संचार और अंतरराष्ट्रीय व्यापार।',
@@ -293,6 +298,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class12WorldPoliticsLessonsHi,
     ...class12PoliticsIndiaLessonsHi,
     ...class12HumanGeographyLessonsHi,
+    ...class12IndiaPeopleEconomyLessonsHi,
   ])
     l.id: l,
 };

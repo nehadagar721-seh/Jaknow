@@ -13,6 +13,7 @@ import 'hi_class11_india_geography.dart';
 import 'hi_class11_physical_geography.dart';
 import 'hi_class11_political_theory.dart';
 import 'hi_class12_history.dart';
+import 'hi_class12_politics_india.dart';
 import 'hi_class12_world_politics.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
@@ -56,6 +57,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class12-politics-india': (
+    'स्वतंत्र भारत में राजनीति',
+    'राष्ट्र निर्माण, पहले चुनाव, नियोजित विकास, विदेश नीति, आपातकाल, क्षेत्रीय आकांक्षाएँ और हाल के बदलाव।',
+  ),
   'class12-world-politics': (
     'समकालीन विश्व राजनीति',
     'शीत युद्ध का अंत, सत्ता के नए केंद्र, दक्षिण एशिया, संयुक्त राष्ट्र, सुरक्षा, पर्यावरण और वैश्वीकरण।',
@@ -281,6 +286,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class11EconomicDevelopmentLessonsHi,
     ...class12HistoryLessonsHi,
     ...class12WorldPoliticsLessonsHi,
+    ...class12PoliticsIndiaLessonsHi,
   ])
     l.id: l,
 };

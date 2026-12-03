@@ -80,7 +80,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return reply({ error: "Use POST." }, 405);
 
-  const key = Deno.env.get("GEMINI_API_KEY");
+  // Spaces or quote marks pasted in with the key are ignored.
+  const key = (Deno.env.get("GEMINI_API_KEY") ?? "").trim()
+    .replace(/^["']+|["']+$/g, "").trim();
   if (!key) {
     // Names only (never values), to spot a misspelt secret name.
     const similar = Object.keys(Deno.env.toObject()).filter((k) =>
@@ -157,7 +159,13 @@ Deno.serve(async (req) => {
     );
     if (!res.ok) {
       // 429 = the free daily limit is used up.
-      console.log("Gemini error", res.status, (await res.text()).slice(0, 300));
+      // Google keys start with "AIza" and are 39 characters (never log it).
+      console.log(
+        "Gemini error",
+        res.status,
+        `key looks like a Google key: ${key.startsWith("AIza")}, length ${key.length}`,
+        (await res.text()).slice(0, 300),
+      );
       return reply({ error: `AI unavailable (${res.status}).` }, 502);
     }
     const out = await res.json();

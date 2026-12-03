@@ -12,6 +12,7 @@ import 'hi_class11_history.dart';
 import 'hi_class11_india_geography.dart';
 import 'hi_class11_physical_geography.dart';
 import 'hi_class11_political_theory.dart';
+import 'hi_class12_history.dart';
 import 'hi_class5_environment.dart';
 import 'hi_class6_civics.dart';
 import 'hi_class6_geography.dart';
@@ -54,6 +55,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class12-history': (
+    'भारतीय इतिहास: स्रोत और कहानियाँ',
+    'हड़प्पा से संविधान तक: अभिलेख, यात्री, भक्ति और सूफ़ी, विजयनगर, मुग़ल गाँव, 1857, गांधी और संविधान सभा।',
+  ),
   'class11-economic-development': (
     'भारतीय आर्थिक विकास',
     'आज़ादी के समय की अर्थव्यवस्था, योजना, 1991 के सुधार, मानव पूँजी, ग्रामीण विकास, रोज़गार, पर्यावरण और भारत, चीन और पाकिस्तान की तुलना।',
@@ -269,6 +274,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class11PhysicalGeographyLessonsHi,
     ...class11IndiaGeographyLessonsHi,
     ...class11EconomicDevelopmentLessonsHi,
+    ...class12HistoryLessonsHi,
   ])
     l.id: l,
 };

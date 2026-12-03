@@ -15,6 +15,7 @@ import 'hi_class11_political_theory.dart';
 import 'hi_class12_history.dart';
 import 'hi_class12_human_geography.dart';
 import 'hi_class12_india_people_economy.dart';
+import 'hi_class12_macroeconomics.dart';
 import 'hi_class12_politics_india.dart';
 import 'hi_class12_world_politics.dart';
 import 'hi_class5_environment.dart';
@@ -59,6 +60,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class12-macroeconomics': (
+    'समष्टि अर्थशास्त्र: एक परिचय',
+    'राष्ट्रीय आय, मुद्रा और बैंक, रिज़र्व बैंक, आय और रोज़गार, सरकारी बजट और खुली अर्थव्यवस्था।',
+  ),
   'class12-india-people-economy': (
     'भारत: लोग और अर्थव्यवस्था',
     'जनसंख्या, बस्तियाँ, भूमि और कृषि, जल, खनिज और ऊर्जा, नियोजन, परिवहन, व्यापार और पर्यावरण के मुद्दे।',
@@ -299,6 +304,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class12PoliticsIndiaLessonsHi,
     ...class12HumanGeographyLessonsHi,
     ...class12IndiaPeopleEconomyLessonsHi,
+    ...class12MacroeconomicsLessonsHi,
   ])
     l.id: l,
 };

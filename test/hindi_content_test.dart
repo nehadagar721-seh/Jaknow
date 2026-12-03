@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jaknow/data/hindi/hindi_content.dart';
+import 'package:jaknow/data/lessons.dart';
 import 'package:jaknow/data/library.dart';
 import 'package:jaknow/l10n/language.dart';
 
@@ -41,8 +42,26 @@ void main() {
 
   test('in Hindi, translated lessons are swapped in; others stay', () {
     final polity = builtInCourses.firstWhere((c) => c.id == 'gk-polity');
-    final other = builtInCourses.firstWhere(
-      (c) => !hindiCourseText.containsKey(c.id),
+    // Every built-in course is translated now, so make an untranslated one
+    // (a new id, as a future course would have) to check the fallback.
+    final other = Course(
+      id: 'not-translated-yet',
+      title: polity.title,
+      subject: polity.subject,
+      section: polity.section,
+      lessons: [
+        for (final l in polity.lessons.take(1))
+          Lesson(
+            id: 'not-translated-yet-1',
+            topic: l.topic,
+            unit: l.unit,
+            title: l.title,
+            boojhoIntro: l.boojhoIntro,
+            keyPoints: l.keyPoints,
+            remember: l.remember,
+            quiz: l.quiz,
+          ),
+      ],
     );
     expect(courseInLanguage(polity).title, 'Indian Polity');
 

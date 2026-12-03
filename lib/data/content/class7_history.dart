@@ -513,7 +513,8 @@ const List<Lesson> class7HistoryLessons = [
         'sightseeing!',
     keyPoints: [
       'Rulers built temples, mosques, forts, tombs and gardens.',
-      'Arches and domes came into wide use in India from the 13th century.',
+      'Builders in north India began using arches and domes from the 12th '
+          'century.',
       'The Mughals made gardens in the charbagh style, divided into four '
           'parts.',
       'Humayun’s Tomb in Delhi inspired the design of the Taj Mahal.',

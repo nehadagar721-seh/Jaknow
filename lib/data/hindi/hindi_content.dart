@@ -7,6 +7,7 @@ import 'hi_class10_economics.dart';
 import 'hi_class10_geography.dart';
 import 'hi_class10_history.dart';
 import 'hi_class11_constitution.dart';
+import 'hi_class11_economic_development.dart';
 import 'hi_class11_history.dart';
 import 'hi_class11_india_geography.dart';
 import 'hi_class11_physical_geography.dart';
@@ -53,6 +54,10 @@ import 'hi_gk_world_sports.dart';
 
 /// Hindi titles and descriptions of translated courses, by course id.
 const Map<String, (String, String)> hindiCourseText = {
+  'class11-economic-development': (
+    'भारतीय आर्थिक विकास',
+    'आज़ादी के समय की अर्थव्यवस्था, योजना, 1991 के सुधार, मानव पूँजी, ग्रामीण विकास, रोज़गार, पर्यावरण और भारत, चीन और पाकिस्तान की तुलना।',
+  ),
   'class11-india-geography': (
     'भारत: भौतिक पर्यावरण',
     'भारत की स्थिति, संरचना, नदियाँ, जलवायु और मानसून, प्राकृतिक वनस्पति और प्राकृतिक आपदाएँ।',
@@ -263,6 +268,7 @@ final Map<String, Lesson> hindiLessons = {
     ...class11PoliticalTheoryLessonsHi,
     ...class11PhysicalGeographyLessonsHi,
     ...class11IndiaGeographyLessonsHi,
+    ...class11EconomicDevelopmentLessonsHi,
   ])
     l.id: l,
 };

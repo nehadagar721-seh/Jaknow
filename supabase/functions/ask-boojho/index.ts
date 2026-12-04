@@ -144,31 +144,48 @@ Deno.serve(async (req) => {
   ];
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
+    const url =
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: instructions(language) }] },
+      contents,
+      generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
+    });
+    // Google has two kinds of key: the older "AIza..." keys and the newer
+    // "AQ." keys from AI Studio. Try the usual header first, then the
+    // other ways Google accepts a key, in case one isn't supported yet.
+    const ways: [string, string, Record<string, string>][] = [
+      ["header", url, { "x-goog-api-key": key }],
+      ["query", `${url}?key=${encodeURIComponent(key)}`, {}],
+      ["bearer", url, { Authorization: `Bearer ${key}` }],
+    ];
+    let res: Response | null = null;
+    for (const [way, address, headers] of ways) {
+      res = await fetch(address, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: instructions(language) }] },
-          contents,
-          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
-        }),
+        headers: { "Content-Type": "application/json", ...headers },
+        body: payload,
         signal: AbortSignal.timeout(25000),
-      },
-    );
-    if (!res.ok) {
-      // 429 = the free daily limit is used up.
-      // Google keys start with "AIza" and are 39 characters (never log it).
+      });
+      if (res.status !== 401 && res.status !== 400) break;
+      // Google keys: "AIza..." (39) or "AQ." (newer); never log the key.
       console.log(
         "Gemini error",
         res.status,
-        `key looks like a Google key: ${key.startsWith("AIza")}, length ${key.length}`,
+        `way ${way}, key starts AIza: ${key.startsWith("AIza")}, AQ.: ${
+          key.startsWith("AQ.")
+        }, length ${key.length}`,
         (await res.text()).slice(0, 300),
       );
-      return reply({ error: `AI unavailable (${res.status}).` }, 502);
     }
-    const out = await res.json();
+    if (!res!.ok) {
+      // 429 = the free daily limit is used up.
+      if (res!.status !== 401 && res!.status !== 400) {
+        console.log("Gemini error", res!.status, (await res!.text()).slice(0, 300));
+      }
+      return reply({ error: `AI unavailable (${res!.status}).` }, 502);
+    }
+    const out = await res!.json();
     const answer = (out?.candidates?.[0]?.content?.parts ?? [])
       .filter((p: Record<string, unknown>) => !p.thought)
       .map((p: Record<string, unknown>) => String(p.text ?? ""))

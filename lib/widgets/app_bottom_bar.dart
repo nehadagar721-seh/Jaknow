@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../l10n/language.dart';
+import 'boojho.dart';
 
 /// The bar at the bottom: Home, Quiz, News, Learn, Boojho.
 class AppBottomBar extends StatelessWidget {
@@ -73,7 +74,25 @@ class _BarItem extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: color, size: 25),
+          if (label == 'Boojho')
+            // Boojho's own round face instead of an icon (a ring when lit).
+            Container(
+              width: 28,
+              height: 28,
+              padding: const EdgeInsets.all(1.5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected ? AppColors.indigo : AppColors.cardBorder,
+              ),
+              child: ClipOval(
+                child: ColoredBox(
+                  color: AppColors.amber,
+                  child: Image.asset(Boojho.faceImage, fit: BoxFit.cover),
+                ),
+              ),
+            )
+          else
+            Icon(icon, color: color, size: 25),
           const SizedBox(height: 3),
           Text(
             tr(label), // the tab's name in the chosen language

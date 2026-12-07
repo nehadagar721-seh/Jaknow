@@ -247,7 +247,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     `Backend.askBoojho(question, language, lessonIds, history)` calls Edge
     Function `ask-boojho` (verify_jwt off; reads the lessons with the
     service role, asks Google Gemini free tier with secret GEMINI_API_KEY,
-    optional GEMINI_MODEL; answer ONLY from the notes, plain text, 2–5
+    optional GEMINI_MODEL; OR, when secret GROQ_API_KEY is saved, Groq's free
+    plan first (OpenAI-style API, GROQ_MODEL default openai/gpt-oss-120b),
+    because the user's Google account gets new "AQ." keys that Google
+    refuses with 401 ACCESS_TOKEN_TYPE_UNSUPPORTED; answer ONLY from the notes, plain text, 2–5
     sentences, Hindi if the app is Hindi). Returns null when the AI is
     unavailable (no key, free limit used up): the chat then uses
     Boojho's own fact if one matches, else the lesson's first 2 key points.

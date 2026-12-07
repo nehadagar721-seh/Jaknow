@@ -24,6 +24,24 @@ answers: from Boojho's own facts or from the lesson's key points, with a
 Optional secret `GEMINI_MODEL` picks another model (default
 `gemini-flash-latest`, a free-tier model).
 
+## Option B: Groq (free) — use this if the Google key is refused
+
+New Google AI Studio keys start with "AQ." and some Google accounts get
+"API key not valid" (401 ACCESS_TOKEN_TYPE_UNSUPPORTED) with them. Groq
+also has a free plan (no card):
+
+1. Open https://console.groq.com and sign up / log in.
+2. Go to **API Keys** → **Create API Key**, give it a name (e.g. JaKnow),
+   copy it (it starts with `gsk_`). Groq shows it only once.
+3. Supabase → **Edge Functions** → **Secrets** → add `GROQ_API_KEY` with
+   that key → **Save**.
+
+When `GROQ_API_KEY` is saved, Boojho uses Groq (model
+`openai/gpt-oss-120b`; optional secret `GROQ_MODEL` picks another) and
+ignores the Gemini key. Delete `GROQ_API_KEY` to go back to Gemini.
+Free-plan limits are small (about 1,000 questions a day, maybe fewer
+later); when they run out, the app answers from the lesson text.
+
 ## Keeping it free
 
 - **Never turn on billing** for the Google project that owns the key. With
@@ -40,4 +58,5 @@ Optional secret `GEMINI_MODEL` picks another model (default
   JWT, and users who skipped sign-up can chat too). It only accepts short
   questions (300 characters), up to 3 real lesson ids and 6 short chat
   messages, so misuse can only use up the free daily limit.
-- To switch the AI off: delete the `GEMINI_API_KEY` secret.
+- To switch the AI off: delete the `GEMINI_API_KEY` and `GROQ_API_KEY` secrets.
+- Never add a payment card on Groq either.

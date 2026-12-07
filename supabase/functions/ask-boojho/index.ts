@@ -11,6 +11,9 @@
 // on for its Google project, it can never cost money; when the free daily
 // limit is used up, Gemini says no and the app answers from the lesson
 // itself instead. Optional secret GEMINI_MODEL picks the model.
+// Or GROQ_API_KEY: a free Groq key (used first when saved; optional
+// GROQ_MODEL, default openai/gpt-oss-120b), for Google accounts whose new
+// "AQ." Gemini keys are refused.
 // Setup steps: supabase/BOOJHO_AI.md.
 //
 // Request (POST, JSON):
@@ -80,13 +83,14 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return reply({ error: "Use POST." }, 405);
 
-  // Spaces or quote marks pasted in with the key are ignored.
-  const key = (Deno.env.get("GEMINI_API_KEY") ?? "").trim()
-    .replace(/^["']+|["']+$/g, "").trim();
-  if (!key) {
+  // Spaces or quote marks pasted in with a key are ignored.
+  const clean = (v?: string) => (v ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
+  const groqKey = clean(Deno.env.get("GROQ_API_KEY"));
+  const key = clean(Deno.env.get("GEMINI_API_KEY"));
+  if (!groqKey && !key) {
     // Names only (never values), to spot a misspelt secret name.
     const similar = Object.keys(Deno.env.toObject()).filter((k) =>
-      /GEMINI|GOOGLE|API_KEY/i.test(k)
+      /GEMINI|GROQ|GOOGLE|API_KEY/i.test(k)
     );
     return reply({ error: "Boojho AI is not set up yet.", similar }, 503);
   }
@@ -142,6 +146,50 @@ Deno.serve(async (req) => {
       }],
     },
   ];
+
+  // Groq (free plan) when its key is saved: an OpenAI-style chat API.
+  if (groqKey) {
+    try {
+      const res = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqKey}`,
+          },
+          body: JSON.stringify({
+            model: Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-120b",
+            messages: [
+              { role: "system", content: instructions(language) },
+              ...contents.map((c) => ({
+                role: c.role === "model" ? "assistant" : "user",
+                content: c.parts.map((p) => p.text).join(""),
+              })),
+            ],
+            temperature: 0.3,
+            max_completion_tokens: 2048,
+            reasoning_effort: "low",
+          }),
+          signal: AbortSignal.timeout(25000),
+        },
+      );
+      if (!res.ok) {
+        // 429 = the free limit is used up.
+        console.log("Groq error", res.status, (await res.text()).slice(0, 300));
+        return reply({ error: `AI unavailable (${res.status}).` }, 502);
+      }
+      const out = await res.json();
+      const answer = String(out?.choices?.[0]?.message?.content ?? "")
+        .replace(/[*#_`]/g, "")
+        .trim();
+      if (!answer) return reply({ error: "Empty answer." }, 502);
+      return reply({ answer });
+    } catch (e) {
+      console.log("Groq call failed", String(e));
+      return reply({ error: "AI unavailable." }, 502);
+    }
+  }
 
   try {
     const url =

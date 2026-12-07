@@ -101,6 +101,42 @@ class LessonFinder {
     return index;
   }
 
+  /// The 1–[count] sentences of [lesson] that best answer [question]
+  /// (from its key points, "Remember" and Full read), in lesson order.
+  /// Used when the AI can't answer: better than the first key points.
+  static String bestSentences(String question, Lesson lesson, {int count = 2}) {
+    final asked = words(question).toSet().toList();
+    final sentences = <String>[
+      ...lesson.keyPoints,
+      lesson.remember,
+      for (final s in lesson.sections)
+        ...s.text.split(RegExp(r'(?<=[.!?।])\s+')),
+    ].map((t) => t.trim()).where((t) => t.isNotEmpty).toList();
+    int score(String sentence) {
+      final have = words(sentence);
+      var hits = 0;
+      for (final q in asked) {
+        if (have.any((w) => _same(q, w))) hits++;
+      }
+      return hits;
+    }
+
+    final scored = [
+      for (var i = 0; i < sentences.length; i++) (i, score(sentences[i])),
+    ];
+    final best = scored.where((e) => e.$2 > 0).toList()
+      ..sort(
+        (a, b) => b.$2 != a.$2 ? b.$2.compareTo(a.$2) : a.$1.compareTo(b.$1),
+      );
+    final picked =
+        (best.isEmpty ? scored.take(count) : best.take(count))
+            .map((e) => e.$1)
+            .toSet()
+            .toList()
+          ..sort();
+    return [for (final i in picked) sentences[i]].join(' ');
+  }
+
   /// The best [limit] lessons for [question], best first. Empty if no
   /// lesson matches well enough (Boojho then says he doesn't know).
   static List<LessonMatch> find(

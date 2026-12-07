@@ -165,12 +165,12 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
     _lessons = lessons;
     _topic = null;
     final best = lessons.first;
-    final points = best.lesson.keyPoints;
     final answer =
         ai ??
-        // No AI: one of Boojho's own facts if it fits, else the lesson.
+        // No AI: one of Boojho's own facts if it fits, else the lesson's
+        // sentences that best match the question.
         fact?.answer ??
-        [points.first, if (points.length > 1) points[1]].join(' ');
+        LessonFinder.bestSentences(question, best.lesson);
     if (ai == null && fact != null) _topic = fact;
     _reply(_Message.boojho(answer, lesson: best), pause: ai == null);
   }

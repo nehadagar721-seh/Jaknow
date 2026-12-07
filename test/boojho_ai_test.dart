@@ -49,6 +49,15 @@ void main() {
       expect(found.first.lesson.title, contains('मुग़ल'));
     });
 
+    test('without the AI, picks the sentences that answer the question', () {
+      const q = 'Who built the Taj Mahal?';
+      final best = LessonFinder.find(q, builtInCourses).first;
+      expect(
+        LessonFinder.bestSentences(q, best.lesson),
+        contains('Shah Jahan'),
+      );
+    });
+
     test('finds nothing for questions not in the app', () {
       expect(
         LessonFinder.find(
@@ -107,7 +116,12 @@ void main() {
         'What is inflation?',
         builtInCourses,
       ).first;
-      expect(find.textContaining(best.lesson.keyPoints.first), findsOneWidget);
+      expect(
+        find.text(
+          LessonFinder.bestSentences('What is inflation?', best.lesson),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Read the lesson →'), findsOneWidget);
     });
   });

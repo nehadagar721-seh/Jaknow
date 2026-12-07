@@ -5,14 +5,13 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/boojho.dart';
-import '../widgets/jaknow_logo.dart';
 
 /// The very first screen when the app opens (no design file).
 ///
 /// In about 3.5 seconds:
-/// 1. "जाKnow" is written from left to right, with a little amber
-///    "pen" sparkle at the tip;
-/// 2. an amber swoosh is drawn under it;
+/// 1. the app's logo (the same picture as the app icon: open book,
+///    rising star and "जाKnow") pops in with a bounce;
+/// 2. a soft shine sweeps across it;
 /// 3. Boojho pops up with a bounce;
 /// 4. the tagline "जानो आज, जीतो कल" (Know today. Win tomorrow.) fades in;
 /// then it fades into [next] (Welcome, Class or Home).
@@ -106,8 +105,9 @@ class _SplashScreenState extends State<SplashScreen>
         child: AnimatedBuilder(
           animation: Listenable.merge([_intro, _clock]),
           builder: (context, _) {
-            final write = _part(0.05, 0.42, Curves.easeInOut);
-            final swoosh = _part(0.40, 0.55);
+            final logoPop = _part(0.04, 0.30, Curves.easeOutBack);
+            final logoFade = _part(0.04, 0.14);
+            final shine = _part(0.30, 0.48, Curves.easeInOut);
             final pop = _part(0.50, 0.72, Curves.easeOutBack);
             final popFade = _part(0.50, 0.60);
             final tagline = _part(0.74, 0.88);
@@ -125,13 +125,11 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     children: [
                       const Spacer(flex: 3),
-                      _WrittenLogo(progress: write),
-                      const SizedBox(height: 6),
-                      SizedBox(
-                        width: 190,
-                        height: 22,
-                        child: CustomPaint(
-                          painter: _SwooshPainter(progress: swoosh),
+                      Opacity(
+                        opacity: logoFade,
+                        child: Transform.scale(
+                          scale: 0.5 + 0.5 * logoPop,
+                          child: _LogoBadge(shine: shine),
                         ),
                       ),
                       const Spacer(flex: 1),
@@ -195,96 +193,72 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-/// The logo, uncovered from left to right as if it is being written,
-/// with an amber sparkle at the "pen" tip.
-class _WrittenLogo extends StatelessWidget {
-  const _WrittenLogo({required this.progress});
+/// The app's logo (the same picture as the app icon) in a rounded
+/// square, with a soft white shine that sweeps across it once
+/// ([shine] goes from 0 to 1).
+class _LogoBadge extends StatelessWidget {
+  const _LogoBadge({required this.shine});
 
-  final double progress;
+  final double shine;
 
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        ShaderMask(
-          blendMode: BlendMode.dstIn,
-          shaderCallback: (rect) => LinearGradient(
-            colors: const [
-              Colors.black,
-              Colors.black,
-              Colors.transparent,
-              Colors.transparent,
-            ],
-            stops: [0, progress, (progress + 0.04).clamp(0, 1), 1],
-          ).createShader(rect),
-          child: const JaKnowLogo(size: 58),
-        ),
-        // The pen tip: only while writing.
-        if (progress > 0 && progress < 1)
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment(-1 + 2 * progress, 0.2),
-              child: const _Sparkle(),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _Sparkle extends StatelessWidget {
-  const _Sparkle();
+  /// How big the logo is on screen.
+  static const double size = 150;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 12,
-      height: 12,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        color: AppColors.amber,
-        shape: BoxShape.circle,
+        // Same corner shape as an app icon on the phone.
+        borderRadius: BorderRadius.circular(size * 0.225),
         boxShadow: [
           BoxShadow(
-            color: AppColors.amber.withValues(alpha: 0.6),
-            blurRadius: 12,
-            spreadRadius: 3,
+            color: AppColors.indigo.withValues(alpha: 0.28),
+            blurRadius: 28,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.225),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              'assets/icon/app_logo.png',
+              fit: BoxFit.cover,
+              semanticLabel: 'JaKnow',
+            ),
+            // The shine: a see-through white stripe moving from left
+            // to right (hidden before it starts and after it ends).
+            if (shine > 0 && shine < 1)
+              Transform.translate(
+                offset: Offset((shine * 2 - 1) * size * 1.2, 0),
+                child: Transform.rotate(
+                  angle: 0.35,
+                  child: Center(
+                    child: Container(
+                      width: size * 0.22,
+                      height: size * 2,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.white.withValues(alpha: 0),
+                            Colors.white.withValues(alpha: 0.35),
+                            Colors.white.withValues(alpha: 0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
-}
-
-/// An amber swoosh under the logo, drawn from left to right.
-class _SwooshPainter extends CustomPainter {
-  _SwooshPainter({required this.progress});
-
-  final double progress;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (progress <= 0) return;
-    final path = Path()
-      ..moveTo(4, size.height * 0.75)
-      ..quadraticBezierTo(
-        size.width * 0.5,
-        -size.height * 0.1,
-        size.width - 4,
-        size.height * 0.55,
-      );
-    final paint = Paint()
-      ..color = AppColors.amber
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..strokeCap = StrokeCap.round;
-    for (final metric in path.computeMetrics()) {
-      canvas.drawPath(metric.extractPath(0, metric.length * progress), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SwooshPainter old) => old.progress != progress;
 }
 
 /// Small indigo and amber dots that drift slowly up and down.

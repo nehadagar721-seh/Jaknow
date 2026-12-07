@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The small icon in the phone's top bar for JaKnow reminders: the
+     4-point star from the app icon. Android paints it in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,4 C43,30 50,37 76,40 C50,43 43,50 40,76 C37,50 30,43 4,40 C30,37 37,30 40,4 Z" />
+</vector>

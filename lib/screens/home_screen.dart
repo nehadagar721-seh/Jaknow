@@ -27,6 +27,7 @@ import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
 import '../l10n/language.dart';
+import '../services/reminders.dart';
 
 /// Opens Home and removes the intro/sign-up screens behind it, so the
 /// back button doesn't lead back into them.
@@ -138,6 +139,8 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   void initState() {
     super.initState();
+    // The first time Home opens: ask to allow reminders (notifications).
+    Reminders.instance.askPermissionOnce();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Spoken greeting is a little longer than the written one.
       final name = widget.name == null ? '' : ', ${widget.name}';

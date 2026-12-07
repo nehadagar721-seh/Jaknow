@@ -505,4 +505,14 @@ const Map<String, String> hindiWords = {
   'Namaste! What would you like to learn today?':
       'नमस्ते! आज तुम क्या सीखना चाहोगे?',
   'You’re welcome! Ask me anything else.': 'कोई बात नहीं! कुछ और पूछो।',
+
+  // ---------- Reminders (phone notifications) ----------
+  'Boojho misses you! 👋': 'बूझो तुम्हें याद कर रहा है! 👋',
+  'You haven’t opened JaKnow for 2 days. Today’s quiz and 5 fresh '
+          'current affairs are waiting for you.':
+      'तुमने 2 दिन से JaKnow नहीं खोला। आज का क्विज़ और 5 ताज़ा करंट '
+      'अफेयर्स तुम्हारा इंतज़ार कर रहे हैं।',
+  'Reminders': 'रिमाइंडर',
+  'A reminder from Boojho when you miss 2 days':
+      'जब तुम 2 दिन न आओ, तो बूझो की ओर से याद दिलाना',
 };

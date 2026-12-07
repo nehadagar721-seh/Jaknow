@@ -8,6 +8,7 @@ import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/backend.dart';
 import 'services/boojho_voice.dart';
+import 'services/reminders.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -20,6 +21,10 @@ Future<void> main() async {
   Language.current.addListener(
     () => BoojhoVoice.instance.useLanguage(Language.current.value),
   );
+  // Reminders: get notifications ready and move the "come back" reminder
+  // to 2 days from today (it only shows if the app isn't opened by then).
+  await Reminders.instance.setUp();
+  Reminders.instance.appOpened();
   runApp(const JaKnowApp());
 }
 
@@ -37,6 +42,24 @@ class JaKnowApp extends StatefulWidget {
 class _JaKnowAppState extends State<JaKnowApp> {
   // The opening plays once per app start, not again after a language switch.
   bool _openingPlayed = false;
+
+  // Coming back to the app (from another app or the phone's home screen)
+  // also counts as opening it: move the come-back reminder again.
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(
+    onResume: Reminders.instance.appOpened,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle; // starts listening
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

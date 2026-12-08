@@ -94,9 +94,20 @@ class BoojhoVoice {
   /// so an older, half-finished speech knows it should stop.
   int _turn = 0;
 
-  /// Sets up the voice the first time it's needed.
-  Future<FlutterTts?> _voice() async {
-    if (_tts != null) return _tts;
+  /// Gets the voice ready early (called when the app starts, while the
+  /// opening animation plays), so Boojho can talk the moment a screen
+  /// appears instead of first spending a second or two setting up.
+  Future<void> warmUp() async {
+    await _voice();
+  }
+
+  /// The set-up in progress or done, so it only ever runs once.
+  Future<FlutterTts?>? _setup;
+
+  /// Sets up the voice the first time it's needed (or by [warmUp]).
+  Future<FlutterTts?> _voice() => _setup ??= _createVoice();
+
+  Future<FlutterTts?> _createVoice() async {
     try {
       final tts = FlutterTts();
       tts.setStartHandler(() => isSpeaking.value = true);

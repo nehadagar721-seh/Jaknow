@@ -234,7 +234,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     `supabase/SETUP.md`. `env.json` is git-ignored; never commit keys, and
     never put the Supabase secret/service_role key in the app.
   - `boojho_voice.dart`: Boojho's voice (`flutter_tts` text-to-speech).
-    `BoojhoVoice.instance.say(text)`; screens listen to `isSpeaking` so his
+    `BoojhoVoice.instance.say(text)`; main.dart calls `warmUp()` at start
+    (voice set up once, `_setup`, while the opening plays) so he talks
+    as soon as a screen appears; screens listen to `isSpeaking` so his
     mouth only moves while he talks. Stop the voice when leaving a screen.
     It picks the clearest English voice on the device (`voiceScore`,
     small preference for a MALE voice: the user does not want a female

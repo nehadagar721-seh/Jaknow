@@ -21,6 +21,9 @@ Future<void> main() async {
   Language.current.addListener(
     () => BoojhoVoice.instance.useLanguage(Language.current.value),
   );
+  // Get Boojho's voice ready now (not awaited: it finishes while the
+  // opening plays), so he starts talking as soon as the first screen shows.
+  BoojhoVoice.instance.warmUp();
   // Reminders: get notifications ready and move the "come back" reminder
   // to 2 days from today (it only shows if the app isn't opened by then).
   await Reminders.instance.setUp();

@@ -84,6 +84,7 @@ const Map<String, String> hindiWords = {
   'Hear Boojho say it': 'बूझो से सुनें',
   'From {course}': '{course} से',
   'Read the lesson →': 'पाठ पढ़ें →',
+  'Google sign-in didn’t work. Please try again, or use your mobile number.': 'Google से लॉग इन नहीं हो पाया। कृपया फिर से कोशिश करें, या अपने मोबाइल नंबर से लॉग इन करें।',
   'From the lesson: {title}': 'पाठ से: {title}',
   'Current affairs': 'करंट अफ़ेयर्स',
   '5 updates today': 'आज की 5 ख़बरें',

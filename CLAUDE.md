@@ -221,7 +221,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     `signInWithOAuth`; the app comes back via
     `com.example.jaknow://login-callback` (AndroidManifest, Info.plist) or
     the same web page (run Chrome with `--web-port 3000`); setup steps in
-    `supabase/GOOGLE_SIGNIN.md`. After any login, `openAfterLogin` sends
+    `supabase/GOOGLE_SIGNIN.md`. A failed Google login (e.g. "invalid
+    client secret" in Supabase's Google provider: fix it in the dashboard)
+    sets `Backend.googleSignInFailed` (web: error in the address,
+    `urlHasSignInError`; phone: onAuthStateChange error right after
+    "Continue with Google"), and main.dart shows "Google sign-in didn't
+    work…" via `appMessenger`. After any login, `openAfterLogin` sends
     users without a class to the class step, others to Home.
     Supabase project: `khyrwtbjwkwnshrlebht` (Mumbai); the Supabase
     connector can run SQL/migrations but not change Auth settings. Database: `supabase/schema.sql` (profiles

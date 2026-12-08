@@ -221,6 +221,25 @@ abstract class Backend {
   /// The backend the whole app uses. Set by [setUp] when the app starts.
   static Backend instance = MemoryBackend();
 
+  /// Becomes true when a "Continue with Google" login came back with an
+  /// error (e.g. a wrong Google setting in Supabase). The app then shows
+  /// a message instead of silently starting again from the beginning.
+  static final ValueNotifier<bool> googleSignInFailed = ValueNotifier(false);
+
+  /// True if [uri] is a page Supabase sent back to after a failed login
+  /// (it carries `error` and `error_description` or `error_code`, in the
+  /// address itself or after the #).
+  static bool urlHasSignInError(Uri uri) {
+    bool has(Map<String, String> p) =>
+        p.containsKey('error') &&
+        (p.containsKey('error_description') || p.containsKey('error_code'));
+    Map<String, String> fragment = const {};
+    try {
+      fragment = Uri.splitQueryString(uri.fragment);
+    } catch (_) {}
+    return has(uri.queryParameters) || has(fragment);
+  }
+
   /// Connects to Supabase if the app was started with the project's
   /// address and key (`--dart-define-from-file=env.json`), otherwise uses
   /// test mode. Also logs the user back in if they were logged in before.
@@ -232,6 +251,11 @@ abstract class Backend {
       instance = MemoryBackend();
     } else {
       try {
+        // On the web, coming back from a failed Google login reloads the
+        // page with the error in its address.
+        if (kIsWeb && urlHasSignInError(Uri.base)) {
+          googleSignInFailed.value = true;
+        }
         await Supabase.initialize(url: url, publishableKey: key);
         instance = SupabaseBackend(Supabase.instance.client);
       } catch (error) {
@@ -346,22 +370,37 @@ abstract class Backend {
 class SupabaseBackend implements Backend {
   SupabaseBackend(this._client) {
     // Coming back from Google on a phone: load the profile and tell screens.
-    _client.auth.onAuthStateChange.listen((state) async {
-      final user = state.session?.user;
-      if (state.event == AuthChangeEvent.signedIn &&
-          user != null &&
-          _profile?.id != user.id) {
-        try {
-          _profile = await _loadProfile(user.id);
-          profileChanges.value = _profile;
-        } catch (error) {
-          debugPrint('JaKnow: could not load the profile ($error).');
+    _client.auth.onAuthStateChange.listen(
+      (state) async {
+        final user = state.session?.user;
+        if (state.event == AuthChangeEvent.signedIn &&
+            user != null &&
+            _profile?.id != user.id) {
+          try {
+            _profile = await _loadProfile(user.id);
+            profileChanges.value = _profile;
+          } catch (error) {
+            debugPrint('JaKnow: could not load the profile ($error).');
+          }
         }
-      }
-    });
+      },
+      // On a phone, a failed Google login comes back to the app as an
+      // error here. Only counted right after "Continue with Google", so
+      // other problems (e.g. no internet) don't show the Google message.
+      onError: (Object error) {
+        debugPrint('JaKnow: login problem ($error).');
+        if (_googleStarted) {
+          _googleStarted = false;
+          Backend.googleSignInFailed.value = true;
+        }
+      },
+    );
   }
 
   final SupabaseClient _client;
+
+  /// True from "Continue with Google" until the login comes back.
+  bool _googleStarted = false;
   Profile? _profile;
 
   @override
@@ -373,6 +412,7 @@ class SupabaseBackend implements Backend {
 
   @override
   Future<void> startGoogleSignIn() async {
+    _googleStarted = true;
     await _guard(
       () => _client.auth.signInWithOAuth(
         OAuthProvider.google,

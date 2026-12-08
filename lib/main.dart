@@ -39,6 +39,10 @@ class JaKnowApp extends StatefulWidget {
   State<JaKnowApp> createState() => _JaKnowAppState();
 }
 
+/// Shows short messages at the bottom of whichever screen is open.
+final GlobalKey<ScaffoldMessengerState> appMessenger =
+    GlobalKey<ScaffoldMessengerState>();
+
 class _JaKnowAppState extends State<JaKnowApp> {
   // The opening plays once per app start, not again after a language switch.
   bool _openingPlayed = false;
@@ -53,10 +57,33 @@ class _JaKnowAppState extends State<JaKnowApp> {
   void initState() {
     super.initState();
     _lifecycle; // starts listening
+    // A Google login that came back with an error: say so (on whichever
+    // screen is open) instead of silently showing the start again.
+    Backend.googleSignInFailed.addListener(_googleFailed);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _googleFailed());
+  }
+
+  void _googleFailed() {
+    if (!Backend.googleSignInFailed.value) return;
+    Backend.googleSignInFailed.value = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      appMessenger.currentState?.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 8),
+          content: Text(
+            tr(
+              'Google sign-in didn’t work. Please try again, or use your '
+              'mobile number.',
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   @override
   void dispose() {
+    Backend.googleSignInFailed.removeListener(_googleFailed);
     _lifecycle.dispose();
     super.dispose();
   }
@@ -84,6 +111,7 @@ class _JaKnowAppState extends State<JaKnowApp> {
         _openingPlayed = true;
         return MaterialApp(
           key: ValueKey(version),
+          scaffoldMessengerKey: appMessenger,
           title: 'JaKnow',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,

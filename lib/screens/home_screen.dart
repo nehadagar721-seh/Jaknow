@@ -23,6 +23,7 @@ import 'leaderboard_screen.dart';
 import 'lesson_screen.dart';
 import 'library_screen.dart';
 import 'news_screen.dart';
+import 'picture_quiz_screen.dart';
 import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
@@ -319,8 +320,26 @@ class _HomeScreenState extends State<HomeScreen>
     final tab = await Navigator.of(context)
         .push<String>(MaterialPageRoute(builder: (_) => const NewsScreen()));
     if (!mounted) return;
-    if (tab == 'Quiz') _openQuiz();
+    if (tab != null) _onTab(tab); // another tab was tapped there
   }
+
+  Future<void> _openPictures() async {
+    _voice.stop();
+    final tab = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const PictureQuizScreen()),
+    );
+    if (!mounted) return;
+    if (tab != null) _onTab(tab);
+  }
+
+  void _onTab(String label) => switch (label) {
+    'Quiz' => _openQuiz(),
+    'News' => _openNews(),
+    'Pictures' => _openPictures(),
+    'Learn' => _openLessons(),
+    'Boojho' => _openChat(),
+    _ => showComingSoon(context, label),
+  };
 
   /// A topic chip: Boojho says a line, and the Library opens on that topic.
   void _onTopicTapped(_Topic topic) {
@@ -422,16 +441,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.creamLight,
-      bottomNavigationBar: AppBottomBar(
-        selected: 'Home',
-        onTap: (label) => switch (label) {
-          'Quiz' => _openQuiz(),
-          'News' => _openNews(),
-          'Learn' => _openLessons(),
-          'Boojho' => _openChat(),
-          _ => showComingSoon(context, label),
-        },
-      ),
+      bottomNavigationBar: AppBottomBar(selected: 'Home', onTap: _onTab),
       body: SafeArea(
         bottom: false,
         child: GestureDetector(

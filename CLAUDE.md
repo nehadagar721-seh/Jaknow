@@ -344,6 +344,17 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (`boojho_chat_screen.dart`, `design/10-boojho-chat.png`).
   "Skip" buttons and Level's Continue open Home via
   `openHome(context, name: ..., dailyGoal: ...)`, which clears the intro screens behind it.
+- PICTURE QUIZ (the user's idea; audio questions and current-affairs
+  pictures come later). Bottom bar has a 6th tab, Pictures
+  (`picture_quiz_screen.dart`): sets of photo questions (monuments, world
+  landmarks, famous Indians, flags), practice only (QuizScreen
+  `practiceTitle`: score + accuracy, no XP/streak/leaderboard).
+  `lib/data/picture_quiz.dart` (`PictureSet`, `PicturePuzzle`, English +
+  Hindi, right answer first, shuffled each play) is MADE BY A SCRIPT from
+  freely licensed Wikimedia Commons photos in `assets/pictures/<key>.jpg`
+  (640 px); each question keeps its photo credit + licence, shown under the
+  picture. `QuizQuestion.image` / `imageCredit` add a picture to any question.
+  Other screens' tabs pop with the tab name; Home's `_onTab` opens it.
 - SPEED ROUND (`speed_round_screen.dart`, Home's dark "⚡ Speed round" card
   under the quiz card): 3-2-1-Go, 60 s, every question from the student's
   lessons (`speedRoundQuestions` in `daily_quiz.dart`, new order each round,

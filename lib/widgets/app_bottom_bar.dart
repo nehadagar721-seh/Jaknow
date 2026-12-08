@@ -5,11 +5,12 @@ import '../theme/app_text_styles.dart';
 import '../l10n/language.dart';
 import 'boojho.dart';
 
-/// The bar at the bottom: Home, Quiz, News, Learn, Boojho.
+/// The bar at the bottom: Home, Quiz, News, Pictures, Learn, Boojho.
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({super.key, required this.selected, required this.onTap});
 
-  /// The tab that's lit up: 'Home', 'Quiz', 'News', 'Learn' or 'Boojho'.
+  /// The tab that's lit up: 'Home', 'Quiz', 'News', 'Pictures',
+  /// 'Learn' or 'Boojho'.
   final String selected;
 
   /// Called with the tab's name when another tab is tapped.
@@ -19,6 +20,7 @@ class AppBottomBar extends StatelessWidget {
     (Icons.home_outlined, 'Home'),
     (Icons.help_outline_rounded, 'Quiz'),
     (Icons.feed_outlined, 'News'),
+    (Icons.photo_library_outlined, 'Pictures'),
     (Icons.school_outlined, 'Learn'),
     (Icons.person_outline_rounded, 'Boojho'),
   ];

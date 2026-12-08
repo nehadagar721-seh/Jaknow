@@ -8,8 +8,22 @@ const Map<String, String> hindiWords = {
   'Home': 'होम',
   'Quiz': 'क्विज़',
   'News': 'समाचार',
+  'Pictures': 'तस्वीरें',
   'Learn': 'सीखें',
   'Boojho': 'बूझो',
+
+  // ---------- Picture quiz ----------
+  'Picture quiz': 'तस्वीर क्विज़',
+  'Look at the picture and guess. Practice for fun: no XP.':
+      'तस्वीर देखो और पहचानो। यह मज़े के लिए अभ्यास है: इसमें XP नहीं मिलता।',
+  '{n} pictures': '{n} तस्वीरें',
+  'Picture quiz done!': 'तस्वीर क्विज़ पूरा!',
+  'Try another set!': 'अब दूसरा सेट आज़माओ!',
+  'Score': 'स्कोर',
+  'Monuments of India': 'भारत के स्मारक',
+  'World landmarks': 'दुनिया की प्रसिद्ध जगहें',
+  'Famous Indians': 'प्रसिद्ध भारतीय',
+  'Flags of the world': 'दुनिया के झंडे',
 
   // ---------- Welcome ----------
   'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll quiz you, '

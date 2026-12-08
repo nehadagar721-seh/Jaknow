@@ -30,6 +30,7 @@ class QuizResultsView extends StatefulWidget {
     required this.onContinue,
     this.forLesson = false,
     this.xpForScore,
+    this.practiceTitle,
   });
 
   final List<QuizQuestion> questions;
@@ -53,6 +54,10 @@ class QuizResultsView extends StatefulWidget {
   /// The XP this score really earns (e.g. 0 for a practice round). If not
   /// given: 10 per right answer.
   final int Function(int correct)? xpForScore;
+
+  /// Set for a practice round: this title, score + accuracy only.
+  final String? practiceTitle;
+  bool get practice => practiceTitle != null;
 
   @override
   State<QuizResultsView> createState() => _QuizResultsViewState();
@@ -85,13 +90,17 @@ class _QuizResultsViewState extends State<QuizResultsView>
   double get _levelProgress =>
       ((widget.xpBefore + _xpEarned) / xpPerLevel).clamp(0.0, 1.0);
 
-  String get _title => widget.forLesson
+  String get _title => widget.practiceTitle != null
+      ? widget.practiceTitle!
+      : widget.forLesson
       ? tr('Lesson complete!')
       : tr('{n}-day streak!', {'n': widget.streakDays});
 
   /// Boojho's message, depending on how it went.
   String get _boojhoLine {
-    final tomorrow = widget.forLesson
+    final tomorrow = widget.practice
+        ? tr('Try another set!')
+        : widget.forLesson
         ? tr('Ready for the next lesson?')
         : tr('Come back tomorrow to keep the flame burning.');
     if (_score == _total) return '${tr('Perfect score!')} $tomorrow';
@@ -102,7 +111,9 @@ class _QuizResultsViewState extends State<QuizResultsView>
 
   // This week's leaderboard, for the bottom of the page (logged-in only).
   late final Future<List<LeaderboardEntry>>? _board =
-      Backend.instance.currentProfile == null ? null : _loadBoard();
+      Backend.instance.currentProfile == null || widget.practice
+      ? null
+      : _loadBoard();
 
   Future<List<LeaderboardEntry>> _loadBoard() async {
     try {
@@ -214,10 +225,15 @@ class _QuizResultsViewState extends State<QuizResultsView>
                     Row(
                       children: [
                         Expanded(
-                          child: _StatCard(
-                            value: '+$_xpEarned',
-                            label: tr('XP earned'),
-                          ),
+                          child: widget.practice
+                              ? _StatCard(
+                                  value: '$_score/$_total',
+                                  label: tr('Score'),
+                                )
+                              : _StatCard(
+                                  value: '+$_xpEarned',
+                                  label: tr('XP earned'),
+                                ),
                         ),
                         const SizedBox(width: 11),
                         Expanded(
@@ -226,21 +242,25 @@ class _QuizResultsViewState extends State<QuizResultsView>
                             label: tr('Accuracy'),
                           ),
                         ),
-                        const SizedBox(width: 11),
-                        Expanded(
-                          child: _StatCard(
-                            value: tr('Level {n}', {'n': widget.level}),
-                            label: widget.levelName,
+                        if (!widget.practice) ...[
+                          const SizedBox(width: 11),
+                          Expanded(
+                            child: _StatCard(
+                              value: tr('Level {n}', {'n': widget.level}),
+                              label: widget.levelName,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
-                    const SizedBox(height: 18),
-                    _LevelProgress(
-                      nextLevel: widget.level + 1,
-                      progress: _levelProgress,
-                    ),
-                    if (!widget.forLesson) ...[
+                    if (!widget.practice) ...[
+                      const SizedBox(height: 18),
+                      _LevelProgress(
+                        nextLevel: widget.level + 1,
+                        progress: _levelProgress,
+                      ),
+                    ],
+                    if (!widget.forLesson && !widget.practice) ...[
                       const SizedBox(height: 16),
                       _WeekChecks(streakDays: widget.streakDays),
                     ],

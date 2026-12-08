@@ -10,7 +10,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_bar.dart';
 import '../widgets/boojho.dart';
-import '../widgets/coming_soon.dart';
 import '../l10n/language.dart';
 
 /// Current affairs: today's 5 stories, explained simply by Boojho.
@@ -227,10 +226,8 @@ class _NewsScreenState extends State<NewsScreen>
   void _onTab(String label) {
     if (label == 'Home') {
       Navigator.of(context).pop();
-    } else if (label == 'Quiz') {
-      Navigator.of(context).pop('Quiz'); // Home opens the quiz
     } else {
-      showComingSoon(context, label);
+      Navigator.of(context).pop(label); // Home opens that tab
     }
   }
 

@@ -6,10 +6,20 @@ class QuizQuestion {
     required this.options,
     required this.correctIndex,
     required this.explanation,
+    this.image,
+    this.imageCredit,
   });
 
   final String topic;
   final String question;
+
+  /// A picture shown above the question (an asset path), for picture
+  /// questions ("Which monument is this?"). null = a text-only question.
+  final String? image;
+
+  /// Who took the picture and its licence, shown small under it
+  /// (Wikimedia Commons photos must name the photographer).
+  final String? imageCredit;
 
   /// The four answers, shown as A, B, C, D.
   final List<String> options;

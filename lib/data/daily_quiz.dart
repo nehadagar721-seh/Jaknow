@@ -127,6 +127,8 @@ QuizQuestion shuffleAnswers(QuizQuestion q, Random r) {
     options: [for (final i in order) q.options[i]],
     correctIndex: order.indexOf(q.correctIndex),
     explanation: q.explanation,
+    image: q.image,
+    imageCredit: q.imageCredit,
   );
 }
 

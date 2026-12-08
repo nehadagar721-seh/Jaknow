@@ -27,6 +27,7 @@ class QuizScreen extends StatefulWidget {
     this.xpBefore = 20,
     this.forLesson = false,
     this.xpForScore,
+    this.practiceTitle,
   });
 
   final List<QuizQuestion> questions;
@@ -42,6 +43,10 @@ class QuizScreen extends StatefulWidget {
 
   /// The XP a score really earns, shown on the results (see QuizResultsView).
   final int Function(int correct)? xpForScore;
+
+  /// Set for a practice round (e.g. a picture quiz): the results show this
+  /// title, the score and accuracy only (no XP, streak or leaderboard).
+  final String? practiceTitle;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -189,6 +194,7 @@ class _QuizScreenState extends State<QuizScreen>
             onContinue: () => Navigator.of(context).pop(_score),
             forLesson: widget.forLesson,
             xpForScore: widget.xpForScore,
+            practiceTitle: widget.practiceTitle,
           ),
         ),
       );
@@ -233,11 +239,13 @@ class _QuizScreenState extends State<QuizScreen>
                           Row(
                             children: [
                               _Chip(label: tr(q.topic), dark: false),
-                              const SizedBox(width: 9),
-                              _Chip(
-                                label: tr('Level {n}', {'n': widget.level}),
-                                dark: true,
-                              ),
+                              if (widget.practiceTitle == null) ...[
+                                const SizedBox(width: 9),
+                                _Chip(
+                                  label: tr('Level {n}', {'n': widget.level}),
+                                  dark: true,
+                                ),
+                              ],
                             ],
                           ),
                           const SizedBox(height: 13),
@@ -249,13 +257,25 @@ class _QuizScreenState extends State<QuizScreen>
                               color: AppColors.white,
                               borderRadius: BorderRadius.circular(28),
                             ),
-                            child: Text(
-                              q.question,
-                              style: AppTextStyles.display.copyWith(
-                                fontSize: 22.5,
-                                height: 1.2,
-                                letterSpacing: -0.5,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (q.image != null) ...[
+                                  _QuestionPicture(
+                                    image: q.image!,
+                                    credit: q.imageCredit,
+                                  ),
+                                  const SizedBox(height: 14),
+                                ],
+                                Text(
+                                  q.question,
+                                  style: AppTextStyles.display.copyWith(
+                                    fontSize: 22.5,
+                                    height: 1.2,
+                                    letterSpacing: -0.5,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           const SizedBox(height: 13),
@@ -715,6 +735,53 @@ class _CheerPop extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// The picture of a picture question, with the photo credit under it.
+class _QuestionPicture extends StatelessWidget {
+  const _QuestionPicture({required this.image, this.credit});
+
+  final String image;
+  final String? credit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: ColoredBox(
+            color: AppColors.cream,
+            child: SizedBox(
+              width: double.infinity,
+              height: 210,
+              child: Image.asset(
+                image,
+                fit: BoxFit.contain,
+                // A missing picture shows a plain box, not a crash.
+                errorBuilder: (_, _, _) => const Center(
+                  child: Icon(Icons.image_outlined, color: AppColors.muted),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (credit != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            credit!,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.cardBody.copyWith(
+              fontSize: 10.5,
+              color: AppColors.muted,
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

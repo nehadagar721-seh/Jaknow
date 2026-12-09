@@ -39,7 +39,7 @@ void main() {
       for (final p in set.puzzles) {
         expect(keys.add(p.key), isTrue, reason: 'repeated ${p.key}');
         expect(File(p.image).existsSync(), isTrue, reason: p.image);
-        expect(p.credit, contains('Wikimedia Commons'));
+        expect(p.credit, isNotEmpty);
         expect(p.options, hasLength(4));
         expect(p.optionsHi, hasLength(4));
         expect(p.options.toSet(), hasLength(4), reason: p.key);

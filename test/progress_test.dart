@@ -276,6 +276,7 @@ void main() {
         courses: builtInCourses,
         level: profile.level,
         studentClass: profile.studentClass,
+        pictures: picturesForGoal(5),
       );
       for (final q in quiz) {
         await tester.tap(find.text(q.correctAnswer));

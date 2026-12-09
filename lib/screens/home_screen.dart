@@ -237,6 +237,7 @@ class _HomeScreenState extends State<HomeScreen>
       level: _levelName,
       studentClass: _profile?.studentClass ?? '',
       count: _dailyGoal, // 5, 10 or 15, from the student's settings
+      pictures: picturesForGoal(_dailyGoal), // 1 or 2 picture questions
     );
     final score = await Navigator.of(context).push<int>(
       MaterialPageRoute(

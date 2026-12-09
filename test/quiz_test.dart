@@ -126,7 +126,13 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     // Today's questions come from the Library (a guest is Intermediate).
-    final quiz = dailyQuiz(courses: builtInCourses, level: 'Intermediate');
+    // One of them is a picture question.
+    final quiz = dailyQuiz(
+      courses: builtInCourses,
+      level: 'Intermediate',
+      pictures: picturesForGoal(5),
+    );
+    expect(quiz.where((q) => q.image != null), hasLength(1));
 
     // Answer everything correctly except the last question.
     for (var i = 0; i < quiz.length; i++) {

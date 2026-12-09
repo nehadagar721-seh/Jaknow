@@ -355,6 +355,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (640 px); each question keeps its photo credit + licence, shown under the
   picture. `QuizQuestion.image` / `imageCredit` add a picture to any question.
   Other screens' tabs pop with the tab name; Home's `_onTab` opens it.
+  DAILY QUIZ PICTURES: `dailyQuiz(pictures: picturesForGoal(goal))` swaps
+  the last 1 (goal 5) or 2 (goal 10/15) questions for picture questions
+  (same all day, never first, spread out); they count for XP like any
+  question. The quiz's topic chip shrinks with "…" for long set names.
 - SPEED ROUND (`speed_round_screen.dart`, Home's dark "⚡ Speed round" card
   under the quiz card): 3-2-1-Go, 60 s, every question from the student's
   lessons (`speedRoundQuestions` in `daily_quiz.dart`, new order each round,

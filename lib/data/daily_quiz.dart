@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'lessons.dart';
 import 'library.dart';
+import 'picture_quiz.dart';
 import 'quiz_questions.dart';
 
 /// Today's date in India. The server also uses India dates for streaks.
@@ -23,6 +24,10 @@ DateTime indiaToday([DateTime? now]) {
 ///   only if there are fewer lessons than [count], a second (different)
 ///   question from the same lessons.
 ///
+/// - [pictures] of the questions are picture questions ("Which monument
+///   is this?", from the Pictures tab), also the same all day. They take
+///   the place of text questions, so the quiz still has [count] questions.
+///
 /// Falls back to the sample questions in quiz_questions.dart if the
 /// Library has no lessons for the student.
 List<QuizQuestion> dailyQuiz({
@@ -31,6 +36,8 @@ List<QuizQuestion> dailyQuiz({
   String studentClass = '',
   DateTime? day,
   int count = 5,
+  int pictures = 0,
+  List<PictureSet> sets = pictureSets,
 }) {
   final date = day ?? indiaToday();
   final lessons = _lessonsFor(courses, level, studentClass);
@@ -59,7 +66,36 @@ List<QuizQuestion> dailyQuiz({
     }
     if (!added) break; // every question of every lesson is used up
   }
-  return picked;
+  return _withPictures(picked, pictures, sets, random);
+}
+
+/// How many picture questions the daily quiz has for a daily goal:
+/// 1 for 5 questions, 2 for 10 or 15.
+int picturesForGoal(int count) => count >= 10 ? 2 : 1;
+
+/// [quiz] with its last [n] questions swapped for picture questions, put
+/// in at spread-out places (never first, so the quiz starts as usual).
+List<QuizQuestion> _withPictures(
+  List<QuizQuestion> quiz,
+  int n,
+  List<PictureSet> sets,
+  Random random,
+) {
+  final all = [
+    for (final set in sets)
+      for (final p in set.puzzles) (p, set.title),
+  ]..shuffle(random);
+  n = min(n, min(all.length, quiz.length - 1));
+  if (n <= 0) return quiz;
+  final result = quiz.sublist(0, quiz.length - n);
+  for (var i = 0; i < n; i++) {
+    final (puzzle, topic) = all[i];
+    final question = shuffleAnswers(puzzle.toQuestion(topic), random);
+    // e.g. 5 questions, 1 picture → 3rd; 10 questions, 2 pictures → 4th, 7th.
+    final at = min(result.length, (quiz.length * (i + 1)) ~/ (n + 1));
+    result.insert(at, question);
+  }
+  return result;
 }
 
 /// The lessons a student's questions come from: Beginner → their class's

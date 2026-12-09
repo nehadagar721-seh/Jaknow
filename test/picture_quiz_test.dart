@@ -4,7 +4,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaknow/data/daily_quiz.dart';
+import 'package:jaknow/data/library.dart';
 import 'package:jaknow/data/picture_quiz.dart';
+import 'package:jaknow/data/quiz_questions.dart';
 import 'package:jaknow/l10n/hindi.dart';
 import 'package:jaknow/screens/home_screen.dart';
 import 'package:jaknow/screens/news_screen.dart';
@@ -55,6 +58,28 @@ void main() {
       final p = set.puzzles.firstWhere((p) => p.image == q.image);
       expect(q.correctAnswer, p.options.first);
       expect(q.imageCredit, p.credit);
+    }
+  });
+
+  test('the daily quiz has 1 or 2 picture questions, same all day', () {
+    for (final goal in [5, 10, 15]) {
+      List<QuizQuestion> quiz() => dailyQuiz(
+        courses: builtInCourses,
+        level: 'Intermediate',
+        day: DateTime.utc(2026, 12, 9),
+        count: goal,
+        pictures: picturesForGoal(goal),
+      );
+      final a = quiz();
+      expect(a, hasLength(goal));
+      final pics = a.where((q) => q.image != null).toList();
+      expect(pics, hasLength(goal >= 10 ? 2 : 1));
+      expect(a.first.image, isNull, reason: 'starts with a normal question');
+      expect(pics.every((q) => q.imageCredit != null), isTrue);
+      expect(
+        quiz().map((q) => '${q.question}${q.image}${q.correctIndex}'),
+        a.map((q) => '${q.question}${q.image}${q.correctIndex}'),
+      );
     }
   });
 

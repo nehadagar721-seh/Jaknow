@@ -238,7 +238,11 @@ class _QuizScreenState extends State<QuizScreen>
                           const SizedBox(height: 16),
                           Row(
                             children: [
-                              _Chip(label: tr(q.topic), dark: false),
+                              // Long topics (e.g. a picture set's name) shrink
+                              // with "…" instead of running off the screen.
+                              Flexible(
+                                child: _Chip(label: tr(q.topic), dark: false),
+                              ),
                               if (widget.practiceTitle == null) ...[
                                 const SizedBox(width: 9),
                                 _Chip(
@@ -448,6 +452,8 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: AppTextStyles.cardTitle.copyWith(
           fontSize: 13.5,
           color: dark ? AppColors.white : AppColors.ink,

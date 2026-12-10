@@ -23,6 +23,7 @@ const Map<String, String> hindiWords = {
   'Monuments of India': 'भारत के स्मारक',
   'World landmarks': 'दुनिया की प्रसिद्ध जगहें',
   'Famous Indians': 'प्रसिद्ध भारतीय',
+  'In the news': 'ख़बरों में',
   'Flags of the world': 'दुनिया के झंडे',
 
   // ---------- Welcome ----------

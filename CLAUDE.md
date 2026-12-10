@@ -359,6 +359,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   the last 1 (goal 5) or 2 (goal 10/15) questions for picture questions
   (same all day, never first, spread out); they count for XP like any
   question. The quiz's topic chip shrinks with "…" for long set names.
+  "📰 IN THE NEWS" (first set): current-affairs photos of REAL events
+  2022-2025 (Chenab Bridge, new Parliament, Bharat Mandapam/G20, Ram Mandir,
+  Atal Setu, Pamban Bridge, Vande Bharat, Shubhanshu Shukla, Sunita Williams,
+  Neeraj Chopra, Gukesh…); every question names the YEAR so it stays true.
+  Never invent news. SOUND QUESTIONS: `QuizQuestion.audio` / `audioCredit`
+  show a big "▶ Play the sound" button (`SoundPlayer` in
+  `lib/services/sound_player.dart`, `audioplayers` package, mp3 assets;
+  tests set `SoundPlayer.enabled = false`).
 - SPEED ROUND (`speed_round_screen.dart`, Home's dark "⚡ Speed round" card
   under the quiz card): 3-2-1-Go, 60 s, every question from the student's
   lessons (`speedRoundQuestions` in `daily_quiz.dart`, new order each round,

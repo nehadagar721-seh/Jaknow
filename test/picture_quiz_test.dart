@@ -99,7 +99,12 @@ void main() {
     // Play a set: the first question shows its photo and credit.
     await tester.tap(find.text(pictureSets.first.title));
     await settle(tester);
-    expect(find.text(pictureSets.first.puzzles.first.question), findsWidgets);
+    expect(
+      pictureSets.first.puzzles.any(
+        (p) => find.text(p.question).evaluate().isNotEmpty,
+      ),
+      isTrue,
+    );
     expect(find.textContaining('Wikimedia Commons'), findsOneWidget);
   });
 

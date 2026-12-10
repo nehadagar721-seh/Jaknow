@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/quiz_questions.dart';
 import 'quiz_results_screen.dart';
+import '../services/sound_player.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -105,6 +106,7 @@ class _QuizScreenState extends State<QuizScreen>
   @override
   void dispose() {
     _voice.stop();
+    SoundPlayer.instance.stop();
     _clock.dispose();
     super.dispose();
   }
@@ -134,6 +136,7 @@ class _QuizScreenState extends State<QuizScreen>
       setState(() => _finished = true);
       return;
     }
+    SoundPlayer.instance.stop();
     setState(() {
       _index++;
       _picked = null;
@@ -264,6 +267,14 @@ class _QuizScreenState extends State<QuizScreen>
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                if (q.audio != null) ...[
+                                  _QuestionSound(
+                                    sound: q.audio!,
+                                    credit: q.audioCredit,
+                                    onPlay: _voice.stop,
+                                  ),
+                                  const SizedBox(height: 14),
+                                ],
                                 if (q.image != null) ...[
                                   _QuestionPicture(
                                     image: q.image!,
@@ -774,6 +785,80 @@ class _QuestionPicture extends StatelessWidget {
               ),
             ),
           ),
+        ),
+        if (credit != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            credit!,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.cardBody.copyWith(
+              fontSize: 10.5,
+              color: AppColors.muted,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The ▶ button of a sound question, with the recording's credit under it.
+class _QuestionSound extends StatelessWidget {
+  const _QuestionSound({required this.sound, this.credit, this.onPlay});
+
+  final String sound;
+  final String? credit;
+
+  /// Called before the sound starts (Boojho stops talking).
+  final VoidCallback? onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final player = SoundPlayer.instance;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ValueListenableBuilder<bool>(
+          valueListenable: player.isPlaying,
+          builder: (context, playing, _) {
+            final on = playing && player.playing == sound;
+            return Material(
+              color: AppColors.indigo,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () {
+                  if (on) {
+                    player.stop();
+                  } else {
+                    onPlay?.call();
+                    player.play(sound);
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        on ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                        color: AppColors.white,
+                        size: 34,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        on ? tr('Stop') : tr('Play the sound'),
+                        style: AppTextStyles.button.copyWith(
+                          color: AppColors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         ),
         if (credit != null) ...[
           const SizedBox(height: 4),

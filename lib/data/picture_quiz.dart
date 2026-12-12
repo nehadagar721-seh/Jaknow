@@ -294,6 +294,37 @@ const pictureSets = <PictureSet>[
         ],
         explanationHi: 'चेन्नई के डी. गुकेश ने सिंगापुर में चीन के डिंग लिरेन को हराकर 18 साल की उम्र में शतरंज विश्व चैंपियन का ख़िताब जीता। वे अब तक के सबसे कम उम्र के चैंपियन हैं।',
       ),
+      PicturePuzzle(
+        key: 'manu_bhaker',
+        credit: 'Photo: Ministry of Youth Affairs and Sports, GODL-India, Wikimedia Commons',
+        question: 'She won two bronze medals in shooting at the Paris Olympics 2024. Who is she?',
+        options: ['Manu Bhaker', 'Mirabai Chanu', 'P. V. Sindhu', 'Mary Kom'],
+        explanation: 'Manu Bhaker won bronze in the 10 m air pistol and, with Sarabjot Singh, in the mixed team event. She became the first Indian since independence to win two medals at one Olympics.',
+        questionHi: 'इन्होंने पेरिस ओलंपिक 2024 में निशानेबाज़ी में दो कांस्य पदक जीते। ये कौन हैं?',
+        optionsHi: ['मनु भाकर', 'मीराबाई चानू', 'पी. वी. सिंधु', 'मैरी कॉम'],
+        explanationHi: 'मनु भाकर ने 10 मीटर एयर पिस्टल में, और सरबजोत सिंह के साथ मिश्रित टीम में कांस्य जीता। आज़ादी के बाद एक ही ओलंपिक में दो पदक जीतने वाली वे पहली भारतीय बनीं।',
+      ),
+      PicturePuzzle(
+        key: 'droupadi_murmu',
+        credit:
+            'Photo: President\'s Secretariat, GODL-India, Wikimedia Commons',
+        question: 'Who is this President of India?',
+        options: [
+          'Droupadi Murmu',
+          'Pratibha Patil',
+          'Nirmala Sitharaman',
+          'Sumitra Mahajan',
+        ],
+        explanation: 'Droupadi Murmu became India\'s 15th President in July 2022. She is the first person from a tribal community to hold the post, and the second woman President.',
+        questionHi: 'ये भारत की राष्ट्रपति कौन हैं?',
+        optionsHi: [
+          'द्रौपदी मुर्मु',
+          'प्रतिभा पाटिल',
+          'निर्मला सीतारमण',
+          'सुमित्रा महाजन',
+        ],
+        explanationHi: 'द्रौपदी मुर्मु जुलाई 2022 में भारत की 15वीं राष्ट्रपति बनीं। वे इस पद पर पहुँचने वाली आदिवासी समुदाय की पहली व्यक्ति और दूसरी महिला राष्ट्रपति हैं।',
+      ),
     ],
   ),
   PictureSet(

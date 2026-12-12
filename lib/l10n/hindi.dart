@@ -313,7 +313,6 @@ const Map<String, String> hindiWords = {
   'Point {n}.': 'बिंदु {n}।',
   'Listen to Boojho': 'बूझो से सुनें',
   'Stop': 'रोकें',
-  'Play the sound': 'आवाज़ सुनें',
   'Save lesson': 'पाठ सेव करें',
   'Unsave lesson': 'सेव से हटाएँ',
   'Sign up to save lessons.': 'पाठ सेव करने के लिए साइन अप करें।',

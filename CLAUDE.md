@@ -363,10 +363,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   2022-2025 (Chenab Bridge, new Parliament, Bharat Mandapam/G20, Ram Mandir,
   Atal Setu, Pamban Bridge, Vande Bharat, Shubhanshu Shukla, Sunita Williams,
   Neeraj Chopra, Gukesh…); every question names the YEAR so it stays true.
-  Never invent news. SOUND QUESTIONS: `QuizQuestion.audio` / `audioCredit`
-  show a big "▶ Play the sound" button (`SoundPlayer` in
-  `lib/services/sound_player.dart`, `audioplayers` package, mp3 assets;
-  tests set `SoundPlayer.enabled = false`).
+  Never invent news. SOUND QUESTIONS were tried with the `audioplayers`
+  package and taken out again (the user's app stopped building on the
+  phone); ask before adding a sound package again.
 - SPEED ROUND (`speed_round_screen.dart`, Home's dark "⚡ Speed round" card
   under the quiz card): 3-2-1-Go, 60 s, every question from the student's
   lessons (`speedRoundQuestions` in `daily_quiz.dart`, new order each round,

@@ -8,8 +8,6 @@ class QuizQuestion {
     required this.explanation,
     this.image,
     this.imageCredit,
-    this.audio,
-    this.audioCredit,
   });
 
   final String topic;
@@ -22,13 +20,6 @@ class QuizQuestion {
   /// Who took the picture and its licence, shown small under it
   /// (Wikimedia Commons photos must name the photographer).
   final String? imageCredit;
-
-  /// A short sound for sound questions ("Which instrument is this?"), as
-  /// an asset path. Played with the ▶ button. null = no sound.
-  final String? audio;
-
-  /// Who recorded the sound and its licence, shown under the ▶ button.
-  final String? audioCredit;
 
   /// The four answers, shown as A, B, C, D.
   final List<String> options;

@@ -11,8 +11,6 @@ import 'package:jaknow/data/quiz_questions.dart';
 import 'package:jaknow/l10n/hindi.dart';
 import 'package:jaknow/screens/home_screen.dart';
 import 'package:jaknow/screens/news_screen.dart';
-import 'package:jaknow/screens/quiz_screen.dart';
-import 'package:jaknow/services/sound_player.dart';
 import 'package:jaknow/services/backend.dart';
 import 'package:jaknow/theme/app_theme.dart';
 
@@ -150,38 +148,5 @@ void main() {
     await settle(tester);
     expect(find.byType(NewsScreen), findsNothing);
     expect(find.text('Picture quiz'), findsOneWidget);
-  });
-
-  testWidgets('a sound question has a play button', (tester) async {
-    tallScreen(tester);
-    SoundPlayer.enabled = false;
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: const QuizScreen(
-          questions: [
-            QuizQuestion(
-              topic: 'Sounds',
-              question: 'Which instrument is this?',
-              options: ['Sitar', 'Tabla', 'Flute', 'Drum'],
-              correctIndex: 0,
-              explanation: 'The sitar has strings.',
-              audio: 'assets/sounds/sitar.mp3',
-              audioCredit: 'Recording: Someone, CC BY 4.0',
-            ),
-          ],
-          practiceTitle: 'Sound quiz done!',
-        ),
-      ),
-    );
-    await tester.pump();
-    expect(find.text('Play the sound'), findsOneWidget);
-    expect(find.text('Recording: Someone, CC BY 4.0'), findsOneWidget);
-    await tester.tap(find.text('Play the sound'));
-    await tester.pump();
-    expect(find.text('Stop'), findsOneWidget);
-    await tester.tap(find.text('Stop'));
-    await tester.pump();
-    expect(find.text('Play the sound'), findsOneWidget);
   });
 }

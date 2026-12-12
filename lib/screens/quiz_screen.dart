@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -29,6 +31,11 @@ class QuizScreen extends StatefulWidget {
     this.xpForScore,
     this.practiceTitle,
   });
+
+  /// After a RIGHT answer the quiz moves on by itself after this pause
+  /// (the user's choice); after a wrong answer it waits for "Next
+  /// question" so the explanation can be read.
+  static const autoNextDelay = Duration(milliseconds: 1300);
 
   final List<QuizQuestion> questions;
   final int level;
@@ -62,6 +69,8 @@ class _QuizScreenState extends State<QuizScreen>
   final BoojhoVoice _voice = BoojhoVoice.instance;
 
   int _index = 0; // which question we're on (0 = the first)
+
+  Timer? _autoNext; // the "move on by itself" after a right answer
   int? _picked; // which answer was tapped; null = not answered yet
   int _score = 0;
   final List<int> _picks = []; // every answer picked, for the review
@@ -104,6 +113,7 @@ class _QuizScreenState extends State<QuizScreen>
 
   @override
   void dispose() {
+    _autoNext?.cancel();
     _voice.stop();
     _clock.dispose();
     super.dispose();
@@ -126,9 +136,18 @@ class _QuizScreenState extends State<QuizScreen>
     // A small buzz: a bigger one for a right answer.
     right ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
     _voice.say(_spokenLine);
+    if (right) {
+      final question = _index;
+      _autoNext?.cancel();
+      _autoNext = Timer(QuizScreen.autoNextDelay, () {
+        // Only if the user hasn't already moved on or left.
+        if (mounted && !_finished && _index == question) _next();
+      });
+    }
   }
 
   void _next() {
+    _autoNext?.cancel();
     if (_isLast) {
       // Finished: show the results (in this same screen).
       setState(() => _finished = true);

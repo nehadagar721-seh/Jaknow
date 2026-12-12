@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/boojho.dart';
+import '../widgets/jaknow_logo.dart';
 
 /// The very first screen when the app opens (no design file).
 ///
@@ -193,70 +194,36 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-/// The app's logo (the same picture as the app icon) in a rounded
-/// square, with a soft white shine that sweeps across it once
-/// ([shine] goes from 0 to 1).
+/// The "जाKnow" logo, big, with a soft white shine that sweeps across
+/// the letters once ([shine] goes from 0 to 1).
 class _LogoBadge extends StatelessWidget {
   const _LogoBadge({required this.shine});
 
   final double shine;
 
-  /// How big the logo is on screen.
-  static const double size = 150;
+  /// How big the logo letters are.
+  static const double size = 64;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        // Same corner shape as an app icon on the phone.
-        borderRadius: BorderRadius.circular(size * 0.225),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.indigo.withValues(alpha: 0.28),
-            blurRadius: 28,
-            offset: const Offset(0, 12),
-          ),
+    const logo = JaKnowLogo(size: size);
+    if (shine <= 0 || shine >= 1) return logo;
+    // The shine: a white stripe painted only on top of the letters
+    // (BlendMode.srcATop), moving from left to right.
+    final centre = -1.6 + shine * 3.2; // from left of the logo to right
+    return ShaderMask(
+      blendMode: BlendMode.srcATop,
+      shaderCallback: (bounds) => LinearGradient(
+        begin: Alignment(centre - 0.5, 0),
+        end: Alignment(centre + 0.5, 0),
+        colors: [
+          Colors.white.withValues(alpha: 0),
+          Colors.white.withValues(alpha: 0.7),
+          Colors.white.withValues(alpha: 0),
         ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(size * 0.225),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/icon/app_logo.png',
-              fit: BoxFit.cover,
-              semanticLabel: 'JaKnow',
-            ),
-            // The shine: a see-through white stripe moving from left
-            // to right (hidden before it starts and after it ends).
-            if (shine > 0 && shine < 1)
-              Transform.translate(
-                offset: Offset((shine * 2 - 1) * size * 1.2, 0),
-                child: Transform.rotate(
-                  angle: 0.35,
-                  child: Center(
-                    child: Container(
-                      width: size * 0.22,
-                      height: size * 2,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.white.withValues(alpha: 0),
-                            Colors.white.withValues(alpha: 0.35),
-                            Colors.white.withValues(alpha: 0),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+        stops: const [0.3, 0.5, 0.7],
+      ).createShader(bounds),
+      child: logo,
     );
   }
 }

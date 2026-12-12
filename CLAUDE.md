@@ -319,9 +319,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `mipmap-anydpi-v26/ic_launcher.xml`) and the iOS `AppIcon.appiconset`
   (no new package).
 - OPENING (`splash_screen.dart`, no design): every app start first shows
-  the app icon's logo (`assets/icon/app_logo.png`, 512 px copy, in a
-  rounded square with a shine sweep; the user wants the same logo as
-  the icon), Boojho popping up and the TAGLINE "जानो आज, जीतो कल" / "Know today.
+  the big "जाKnow" logo (`JaKnowLogo(size: 64)`, NOT the app icon picture:
+  the user's choice) popping in with a white shine sweeping across the
+  letters, Boojho popping up and the TAGLINE "जानो आज, जीतो कल" / "Know today.
   Win tomorrow." (`SplashScreen.tagline`; the user wants students to focus
   on studies and exams) (3.6 s, tap to
   skip), then fades into Welcome / Class / Home. `JaKnowApp(showSplash:
@@ -331,7 +331,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (`design/4-home.png`). A valid sign-up opens Level, step 1 of 2
   (`design/5-level.png`); its Continue opens Home until step 2 exists.
   Home's "Take today's quiz" and Quiz tab open Quiz (`design/6-quiz.png`),
-  which returns the score with `Navigator.pop(score)`. After the last
+  which returns the score with `Navigator.pop(score)`. AUTO-NEXT (the user's
+  choice): a RIGHT answer moves to the next question by itself after
+  `QuizScreen.autoNextDelay` (1.3 s, confetti + cheer first); a WRONG answer
+  waits for "Next question" so the explanation can be read. After the last
   question the quiz shows its results (`quiz_results_screen.dart`,
   `design/7-results.png`) inside the same screen; Continue returns to Home,
   which adds today to the streak. XP: 10 per right answer, 100 per level

@@ -84,6 +84,31 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('a right answer moves on by itself; a wrong one waits', (
+    tester,
+  ) async {
+    tallScreen(tester);
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const QuizScreen()),
+    );
+    await tester.pump();
+    // Right answer: after the short pause question 2 shows, no tap needed.
+    await tester.tap(find.text(todaysQuiz[0].correctAnswer));
+    await tester.pump(QuizScreen.autoNextDelay);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(todaysQuiz[1].question), findsOneWidget);
+    // Wrong answer: it stays on question 2 until Next is tapped.
+    final q = todaysQuiz[1];
+    await tester.tap(
+      find.text(q.options.firstWhere((o) => o != q.correctAnswer)),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text(q.question), findsOneWidget);
+    await tester.tap(find.text('Next question'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(todaysQuiz[2].question), findsOneWidget);
+  });
+
   testWidgets('a wrong answer shows the right one too', (tester) async {
     tallScreen(tester);
     await tester.pumpWidget(

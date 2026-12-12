@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../services/backend.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -114,7 +115,11 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                       feature: feature,
                       animation: _clock,
                       // Tap a card to go straight to that part of the app.
-                      onTap: () => openHome(context, openTab: feature.opens),
+                      // Not signed up yet: sign up first, so the account
+                      // (streak, XP, lessons) is saved.
+                      onTap: () => Backend.instance.currentProfile == null
+                          ? _getStarted()
+                          : openHome(context, openTab: feature.opens),
                     ),
                     const SizedBox(height: 10),
                   ],

@@ -5,6 +5,7 @@ import '../services/backend.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../widgets/test_mode_note.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho_says.dart';
 import 'home_screen.dart';
@@ -119,6 +120,7 @@ class _LogInScreenState extends State<LogInScreen>
                   ),
                   const SizedBox(height: 22),
                   Text(tr('Log in'), style: AppTextStyles.display),
+                  const TestModeNote(),
                   const SizedBox(height: 8),
                   Text(
                     tr(

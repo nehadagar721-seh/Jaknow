@@ -311,6 +311,7 @@ const Map<String, String> hindiWords = {
   'KEY POINTS': 'मुख्य बातें',
   'Remember:': 'याद रखो:',
   'Read first': 'पहले पढ़ो',
+  'Test mode: this app was built without env.json, so accounts are NOT saved. Build it with --dart-define-from-file=env.json.': 'टेस्ट मोड: यह ऐप env.json के बिना बना है, इसलिए खाते सेव नहीं होते। इसे --dart-define-from-file=env.json के साथ बनाएँ।',
   'Point {n}.': 'बिंदु {n}।',
   'Listen to Boojho': 'बूझो से सुनें',
   'Stop': 'रोकें',

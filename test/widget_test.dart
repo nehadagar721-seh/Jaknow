@@ -43,7 +43,9 @@ void main() {
     expect(find.text('Get started'), findsOneWidget);
   });
 
-  testWidgets('a feature card opens that part of the app', (tester) async {
+  testWidgets('a feature card asks to sign up first when logged out', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -57,7 +59,9 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(find.byType(NewsScreen), findsOneWidget);
+    // Not signed up yet: Sign up comes first, so the account is saved.
+    expect(find.text('Create your account'), findsOneWidget);
+    expect(find.byType(NewsScreen), findsNothing);
   });
 
   testWidgets('"Get started" opens the sign-up screen', (tester) async {

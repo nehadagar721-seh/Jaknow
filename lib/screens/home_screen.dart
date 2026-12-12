@@ -32,11 +32,19 @@ import '../services/reminders.dart';
 
 /// Opens Home and removes the intro/sign-up screens behind it, so the
 /// back button doesn't lead back into them.
-void openHome(BuildContext context, {String? name, int dailyGoal = 5}) {
+/// [openTab] ('Quiz', 'News', 'Learn', 'Boojho', …) also opens that part
+/// of the app straight away, on top of Home.
+void openHome(
+  BuildContext context, {
+  String? name,
+  int dailyGoal = 5,
+  String? openTab,
+}) {
   BoojhoVoice.instance.stop();
   Navigator.of(context).pushAndRemoveUntil(
     MaterialPageRoute(
-      builder: (_) => HomeScreen(name: name, dailyGoal: dailyGoal),
+      builder: (_) =>
+          HomeScreen(name: name, dailyGoal: dailyGoal, openTab: openTab),
     ),
     (route) => false,
   );
@@ -61,7 +69,11 @@ void openAfterLogin(BuildContext context, Profile profile) {
 /// Boojho is interactive here: tap him, your streak or a topic, or type a
 /// question, and he answers out loud (his bubble shows what he's saying).
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.name, this.dailyGoal = 5});
+  const HomeScreen({super.key, this.name, this.dailyGoal = 5, this.openTab});
+
+  /// Open this part of the app ('Quiz', 'News', 'Learn', 'Boojho', …) as
+  /// soon as Home appears (from the feature cards). null = just Home.
+  final String? openTab;
 
   /// The user's first name, if we know it (from sign-up).
   final String? name;
@@ -143,6 +155,11 @@ class _HomeScreenState extends State<HomeScreen>
     // The first time Home opens: ask to allow reminders (notifications).
     Reminders.instance.askPermissionOnce();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final tab = widget.openTab;
+      if (tab != null) {
+        _onTab(tab); // straight to what the user tapped, no greeting
+        return;
+      }
       // Spoken greeting is a little longer than the written one.
       final name = widget.name == null ? '' : ', ${widget.name}';
       _voice.say(

@@ -110,7 +110,12 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                   ),
                   const SizedBox(height: 20),
                   for (final feature in _features) ...[
-                    _FeatureCard(feature: feature, animation: _clock),
+                    _FeatureCard(
+                      feature: feature,
+                      animation: _clock,
+                      // Tap a card to go straight to that part of the app.
+                      onTap: () => openHome(context, openTab: feature.opens),
+                    ),
                     const SizedBox(height: 10),
                   ],
                 ],
@@ -154,7 +159,12 @@ class _Feature {
     this.icon,
     this.tileColor = AppColors.amber,
     this.iconColor = AppColors.ink,
+    this.opens,
   });
+
+  /// Which part of the app a tap opens ('Quiz', 'News', 'Learn',
+  /// 'Boojho'); null = just Home.
+  final String? opens;
 
   final String title;
   final String description;
@@ -178,6 +188,7 @@ List<_Feature> _features = [
     tileColor: AppColors.indigo,
     iconColor: AppColors.white,
     title: tr('Quizzes that level up'),
+    opens: 'Quiz',
     description: tr('Questions start easy and rise to a standard exam level.'),
   ),
   _Feature(
@@ -185,62 +196,76 @@ List<_Feature> _features = [
     tileColor: AppColors.ink,
     iconColor: AppColors.amber,
     title: tr('Current affairs'),
+    opens: 'News',
     description: tr('Five key updates a day, explained in simple words.'),
   ),
   _Feature(
     icon: Icons.school_outlined,
     title: tr('Learn by topic'),
+    opens: 'Learn',
     description: tr('History, geography, politics and more in short lessons.'),
   ),
   _Feature(
     title: tr('Boojho, your AI guide'),
+    opens: 'Boojho',
     description: tr('Ask anything, get hints and clear explanations.'),
   ),
 ];
 
 /// One white card: coloured icon square on the left, title and text on the right.
 class _FeatureCard extends StatelessWidget {
-  const _FeatureCard({required this.feature, required this.animation});
+  const _FeatureCard({
+    required this.feature,
+    required this.animation,
+    required this.onTap,
+  });
 
   final _Feature feature;
   final Animation<double> animation;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final icon = feature.icon;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-      decoration: BoxDecoration(
-        color: AppColors.white,
+    // Material + InkWell: the card shows a ripple when tapped.
+    return Material(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
         borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        children: [
-          if (icon != null)
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: feature.tileColor,
-                borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          child: Row(
+            children: [
+              if (icon != null)
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: feature.tileColor,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(icon, color: feature.iconColor, size: 24),
+                )
+              else
+                BoojhoAvatar(animation: animation, size: 48),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(feature.title, style: AppTextStyles.cardTitle),
+                    const SizedBox(height: 3),
+                    Text(feature.description, style: AppTextStyles.cardBody),
+                  ],
+                ),
               ),
-              child: Icon(icon, color: feature.iconColor, size: 24),
-            )
-          else
-            BoojhoAvatar(animation: animation, size: 48),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(feature.title, style: AppTextStyles.cardTitle),
-                const SizedBox(height: 3),
-                Text(feature.description, style: AppTextStyles.cardBody),
-              ],
-            ),
+              const SizedBox(width: 6),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

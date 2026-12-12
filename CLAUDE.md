@@ -327,7 +327,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   skip), then fades into Welcome / Class / Home. `JaKnowApp(showSplash:
   false)` skips it in tests.
 - Screens so far: Welcome (`design/1-welcome.png`) → Features
-  (`design/2-features.png`) → Sign up (`design/3-sign-up.png`) → Home
+  (`design/2-features.png`; its five cards can be TAPPED: `openHome(context,
+  openTab: 'Quiz' / 'News' / 'Learn' / 'Boojho')` opens Home and that part
+  straight away, streaks card = just Home) → Sign up (`design/3-sign-up.png`) → Home
   (`design/4-home.png`). A valid sign-up opens Level, step 1 of 2
   (`design/5-level.png`); its Continue opens Home until step 2 exists.
   Home's "Take today's quiz" and Quiz tab open Quiz (`design/6-quiz.png`),

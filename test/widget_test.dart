@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaknow/l10n/language.dart';
 import 'package:jaknow/main.dart';
+import 'package:jaknow/screens/news_screen.dart';
 import 'package:jaknow/screens/splash_screen.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   // Tests run without internet, so don't let google_fonts try to download.
@@ -39,6 +41,23 @@ void main() {
     expect(find.text('Everything you need to know, every day'), findsOneWidget);
     expect(find.text('BOOJHO IS EXPLAINING'), findsOneWidget);
     expect(find.text('Get started'), findsOneWidget);
+  });
+
+  testWidgets('a feature card opens that part of the app', (tester) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const JaKnowApp(showSplash: false));
+    await tester.pump();
+    await tester.tap(find.text('Let’s begin'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    await tester.tap(find.text('Current affairs'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.byType(NewsScreen), findsOneWidget);
   });
 
   testWidgets('"Get started" opens the sign-up screen', (tester) async {

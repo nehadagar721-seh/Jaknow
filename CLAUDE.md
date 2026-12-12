@@ -341,7 +341,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (new users start at 0 streak and 0 XP).
   Home's "Current affairs" card and News tab open News (`design/8-news.png`);
   it pops with 'Quiz' if its Quiz tab is tapped, and Home opens the quiz.
-  The Library opens lessons (`design/9-lesson.png`). Its quiz uses QuizScreen with `forLesson: true`
+  The Library opens lessons (`design/9-lesson.png`). When a lesson opens,
+  Boojho only says (and shows) "Read first" / "पहले पढ़ो" (the user's
+  choice), not the lesson's long intro. Its quiz uses QuizScreen with `forLesson: true`
   (results say "Lesson complete!", no streak); then "Next lesson".
   Home's Boojho tab and "Ask Boojho anything" open the chat
   (`boojho_chat_screen.dart`, `design/10-boojho-chat.png`).

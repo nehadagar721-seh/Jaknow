@@ -310,6 +310,7 @@ const Map<String, String> hindiWords = {
   'Showing the full read': 'पूरा पाठ दिख रहा है',
   'KEY POINTS': 'मुख्य बातें',
   'Remember:': 'याद रखो:',
+  'Read first': 'पहले पढ़ो',
   'Point {n}.': 'बिंदु {n}।',
   'Listen to Boojho': 'बूझो से सुनें',
   'Stop': 'रोकें',

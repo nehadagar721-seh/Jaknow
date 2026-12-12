@@ -49,6 +49,9 @@ class _LessonScreenState extends State<LessonScreen>
   LessonProgress _progress = const LessonProgress();
 
   Lesson get _lesson => widget.lessons[widget.index];
+
+  /// What Boojho says (and shows) when a lesson opens.
+  static String get readFirst => tr('Read first');
   bool get _hasNext => widget.index < widget.lessons.length - 1;
   bool get _saved => _progress.bookmarked;
   bool get _loggedIn => _backend.currentProfile != null;
@@ -64,9 +67,9 @@ class _LessonScreenState extends State<LessonScreen>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _voice.say(_lesson.boojhoIntro),
-    );
+    // When a lesson opens Boojho just says "Read first" (the user's
+    // choice: short and simple).
+    WidgetsBinding.instance.addPostFrameCallback((_) => _voice.say(readFirst));
     _loadProgress();
   }
 
@@ -285,10 +288,10 @@ class _LessonScreenState extends State<LessonScreen>
                       ValueListenableBuilder<bool>(
                         valueListenable: _voice.isSpeaking,
                         builder: (context, speaking, _) => _BoojhoIntro(
-                          text: l.boojhoIntro,
+                          text: readFirst,
                           animation: _clock,
                           isSpeaking: speaking,
-                          onTap: () => _voice.say(l.boojhoIntro),
+                          onTap: () => _voice.say(readFirst),
                         ),
                       ),
                       const SizedBox(height: 12),

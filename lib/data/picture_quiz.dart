@@ -407,6 +407,127 @@ const pictureSets = <PictureSet>[
         ],
         explanationHi: 'शिकागो में रॉबर्ट प्रीवोस्ट के नाम से जन्मे पोप लियो चौदहवें 8 मई 2025 को कैथोलिक चर्च के प्रमुख बने। वे अमेरिका से आने वाले पहले पोप हैं।',
       ),
+      PicturePuzzle(
+        key: 'avani_lekhara',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'She won shooting gold at both the Tokyo 2020 and Paris 2024 Paralympics. Who is she?',
+        options: [
+          'Avani Lekhara',
+          'Manu Bhaker',
+          'Bhavina Patel',
+          'Sheetal Devi',
+        ],
+        explanation: 'Avani Lekhara won gold in the 10 m air rifle (SH1) at Tokyo 2020 and again at Paris 2024. She is the first Indian woman with two Paralympic gold medals.',
+        questionHi: 'इन्होंने टोक्यो 2020 और पेरिस 2024, दोनों पैरालंपिक में निशानेबाज़ी का स्वर्ण जीता। ये कौन हैं?',
+        optionsHi: ['अवनि लेखरा', 'मनु भाकर', 'भाविना पटेल', 'शीतल देवी'],
+        explanationHi: 'अवनि लेखरा ने 10 मीटर एयर राइफ़ल (SH1) में टोक्यो 2020 और फिर पेरिस 2024 में स्वर्ण जीता। वे दो पैरालंपिक स्वर्ण जीतने वाली पहली भारतीय महिला हैं।',
+      ),
+      PicturePuzzle(
+        key: 'sheetal_devi',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'This archer, born without arms, shoots with her feet. She won a bronze at the Paris 2024 Paralympics. Who is she?',
+        options: [
+          'Sheetal Devi',
+          'Avani Lekhara',
+          'Deepika Kumari',
+          'Jyothi Surekha Vennam',
+        ],
+        explanation: 'Sheetal Devi from Jammu and Kashmir won bronze in the mixed team compound archery with Rakesh Kumar at Paris 2024.',
+        questionHi: 'बिना बाँहों के जन्मी यह तीरंदाज़ पैरों से निशाना लगाती हैं। इन्होंने पेरिस 2024 पैरालंपिक में कांस्य जीता। ये कौन हैं?',
+        optionsHi: [
+          'शीतल देवी',
+          'अवनि लेखरा',
+          'दीपिका कुमारी',
+          'ज्योति सुरेखा वेन्नम',
+        ],
+        explanationHi: 'जम्मू-कश्मीर की शीतल देवी ने पेरिस 2024 में राकेश कुमार के साथ मिश्रित टीम कंपाउंड तीरंदाज़ी में कांस्य जीता।',
+      ),
+      PicturePuzzle(
+        key: 'sreejesh',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'This goalkeeper helped India win hockey bronze at Tokyo 2020 and Paris 2024, then retired. Who is he?',
+        options: [
+          'P. R. Sreejesh',
+          'Harmanpreet Singh',
+          'Manpreet Singh',
+          'Dhanraj Pillay',
+        ],
+        explanation: 'P. R. Sreejesh from Kerala, called \'the Wall\' of Indian hockey, retired after India won bronze at the Paris Olympics in 2024.',
+        questionHi: 'इस गोलकीपर ने टोक्यो 2020 और पेरिस 2024 में भारत को हॉकी का कांस्य दिलाने में मदद की, फिर संन्यास ले लिया। ये कौन हैं?',
+        optionsHi: [
+          'पी. आर. श्रीजेश',
+          'हरमनप्रीत सिंह',
+          'मनप्रीत सिंह',
+          'धनराज पिल्लै',
+        ],
+        explanationHi: 'केरल के पी. आर. श्रीजेश, जिन्हें भारतीय हॉकी की \'दीवार\' कहते हैं, 2024 में पेरिस ओलंपिक में भारत के कांस्य जीतने के बाद रिटायर हुए।',
+      ),
+      PicturePuzzle(
+        key: 'bumrah',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'This fast bowler was Player of the Tournament when India won the T20 World Cup in 2024. Who is he?',
+        options: [
+          'Jasprit Bumrah',
+          'Mohammed Shami',
+          'Arshdeep Singh',
+          'Hardik Pandya',
+        ],
+        explanation: 'Jasprit Bumrah took 15 wickets at the 2024 T20 World Cup and was named Player of the Tournament.',
+        questionHi: '2024 में भारत के टी20 विश्व कप जीतने पर यह तेज़ गेंदबाज़ \'प्लेयर ऑफ़ द टूर्नामेंट\' बने। ये कौन हैं?',
+        optionsHi: [
+          'जसप्रीत बुमराह',
+          'मोहम्मद शमी',
+          'अर्शदीप सिंह',
+          'हार्दिक पांड्या',
+        ],
+        explanationHi: 'जसप्रीत बुमराह ने 2024 टी20 विश्व कप में 15 विकेट लिए और \'प्लेयर ऑफ़ द टूर्नामेंट\' चुने गए।',
+      ),
+      PicturePuzzle(
+        key: 'swapnil_kusale',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'He won bronze in the men\'s 50 m rifle 3 positions at the Paris Olympics 2024. Who is he?',
+        options: [
+          'Swapnil Kusale',
+          'Abhinav Bindra',
+          'Sarabjot Singh',
+          'Aishwary Pratap Singh Tomar',
+        ],
+        explanation: 'Swapnil Kusale from Maharashtra won India\'s first ever Olympic medal in the 50 m rifle 3 positions event at Paris 2024.',
+        questionHi: 'इन्होंने पेरिस ओलंपिक 2024 में पुरुषों की 50 मीटर राइफ़ल थ्री पोज़िशन में कांस्य जीता। ये कौन हैं?',
+        optionsHi: [
+          'स्वप्निल कुसाले',
+          'अभिनव बिंद्रा',
+          'सरबजोत सिंह',
+          'ऐश्वर्य प्रताप सिंह तोमर',
+        ],
+        explanationHi: 'महाराष्ट्र के स्वप्निल कुसाले ने पेरिस 2024 में 50 मीटर राइफ़ल थ्री पोज़िशन में भारत का पहला ओलंपिक पदक जीता।',
+      ),
+      PicturePuzzle(
+        key: 'aman_sehrawat',
+        credit:
+            'Photo: Prime Minister\'s Office, GODL-India, Wikimedia Commons',
+        question: 'This wrestler won bronze at the Paris Olympics 2024, aged 21. Who is he?',
+        options: [
+          'Aman Sehrawat',
+          'Bajrang Punia',
+          'Ravi Kumar Dahiya',
+          'Sushil Kumar',
+        ],
+        explanation: 'Aman Sehrawat won bronze in men\'s freestyle 57 kg wrestling at Paris 2024 and became India\'s youngest Olympic medallist.',
+        questionHi: 'इस पहलवान ने 21 साल की उम्र में पेरिस ओलंपिक 2024 में कांस्य जीता। ये कौन हैं?',
+        optionsHi: [
+          'अमन सहरावत',
+          'बजरंग पुनिया',
+          'रवि कुमार दहिया',
+          'सुशील कुमार',
+        ],
+        explanationHi: 'अमन सहरावत ने पेरिस 2024 में पुरुषों की 57 किग्रा फ़्रीस्टाइल कुश्ती में कांस्य जीता और भारत के सबसे कम उम्र के ओलंपिक पदक विजेता बने।',
+      ),
     ],
   ),
   PictureSet(

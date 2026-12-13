@@ -322,6 +322,15 @@ abstract class Backend {
   /// Saves the logged-in user's bio and avatar ("about me").
   Future<Profile> saveAboutMe({required String bio, required String avatar});
 
+  /// Saves [bytes] (a small JPEG or PNG) as the logged-in user's profile
+  /// photo. Their avatar becomes 'photo:<time>' (the time makes a fresh
+  /// photo show at once, not an old copy).
+  Future<Profile> savePhoto(Uint8List bytes);
+
+  /// The logged-in user's photo for an avatar value from [savePhoto], or
+  /// null if there is none. The same Future is given back each time.
+  Future<Uint8List?> photoBytes(String avatar);
+
   /// Saves the daily quiz result. The server works out streak and XP.
   Future<Profile> recordQuiz({required int correct, required int total});
 
@@ -545,6 +554,42 @@ class SupabaseBackend implements Backend {
           .single(),
     );
     return _profile = Profile.fromRow(row, email: current.email);
+  }
+
+  /// Photos are private: each user's lives in their own folder of the
+  /// 'avatars' bucket (supabase/profile_photos.sql).
+  String _photoPath(String userId) => '$userId/avatar';
+  final Map<String, Future<Uint8List?>> _photos = {};
+
+  @override
+  Future<Profile> savePhoto(Uint8List bytes) async {
+    final current = _requireProfile();
+    await _guard(
+      () => _client.storage
+          .from('avatars')
+          .uploadBinary(
+            _photoPath(current.id),
+            bytes,
+            fileOptions: FileOptions(
+              upsert: true,
+              contentType: isPng(bytes) ? 'image/png' : 'image/jpeg',
+            ),
+          ),
+    );
+    final avatar = photoAvatarNow();
+    _photos[avatar] = Future.value(bytes);
+    return saveAboutMe(bio: current.bio, avatar: avatar);
+  }
+
+  @override
+  Future<Uint8List?> photoBytes(String avatar) {
+    final me = _profile;
+    if (!isPhotoAvatar(avatar) || me == null) return Future.value(null);
+    return _photos[avatar] ??= _client.storage
+        .from('avatars')
+        .download(_photoPath(me.id))
+        .then<Uint8List?>((b) => b)
+        .catchError((Object _) => null);
   }
 
   @override
@@ -1046,6 +1091,26 @@ class MemoryBackend implements Backend {
     return _store(current.copyWith(bio: bio, avatar: avatar));
   }
 
+  /// Test mode: photos are kept in memory, per mobile number.
+  final Map<String, Uint8List> _photos = {};
+
+  @override
+  Future<Profile> savePhoto(Uint8List bytes) async {
+    final current = _profile;
+    if (current == null) throw const BackendException('Please log in first.');
+    _photos[current.mobile] = bytes;
+    return saveAboutMe(bio: current.bio, avatar: photoAvatarNow());
+  }
+
+  final Map<String, Future<Uint8List?>> _photoFutures = {};
+
+  @override
+  Future<Uint8List?> photoBytes(String avatar) {
+    final me = _profile;
+    if (!isPhotoAvatar(avatar) || me == null) return Future.value(null);
+    return _photoFutures[avatar] ??= Future.value(_photos[me.mobile]);
+  }
+
   /// Lesson progress and XP history, per mobile number.
   final Map<String, Map<String, LessonProgress>> _lessons = {};
   final List<(String mobile, int xp, DateTime when)> _xpLog = [];
@@ -1152,3 +1217,17 @@ class MemoryBackend implements Backend {
     return _profile = profile;
   }
 }
+
+/// True for an avatar value that means "my own photo" (see [Backend.savePhoto]).
+bool isPhotoAvatar(String avatar) => avatar.startsWith('photo:');
+
+/// A fresh avatar value for a just-saved photo.
+String photoAvatarNow() => 'photo:${DateTime.now().millisecondsSinceEpoch}';
+
+/// PNG files start with these 4 bytes; anything else is sent as JPEG.
+bool isPng(Uint8List b) =>
+    b.length > 4 &&
+    b[0] == 0x89 &&
+    b[1] == 0x50 &&
+    b[2] == 0x4E &&
+    b[3] == 0x47;

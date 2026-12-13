@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../data/avatars.dart';
 import '../data/badges.dart';
@@ -24,6 +26,26 @@ import '../l10n/language.dart';
 /// (No design yet: it follows the app's card style.)
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  /// Opens the gallery or camera and gives back a small photo (at most
+  /// 512 px, JPEG quality 80), or null if nothing was picked. Tests
+  /// replace it.
+  static Future<Uint8List?> Function(ImageSource source) pickPhoto =
+      _pickWithPhone;
+
+  static Future<Uint8List?> _pickWithPhone(ImageSource source) async {
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 80,
+      preferredCameraDevice: CameraDevice.front,
+    );
+    return file?.readAsBytes();
+  }
+
+  /// The photo store refuses files over 1 MB.
+  static const int maxPhotoBytes = 1024 * 1024;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -122,6 +144,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 tr('Choose your picture'),
                 style: AppTextStyles.display.copyWith(fontSize: 24),
               ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const ValueKey('photo-gallery'),
+                      onPressed: () => Navigator.of(sheet).pop(_fromGallery),
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(tr('Choose from gallery')),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const ValueKey('photo-camera'),
+                      onPressed: () => Navigator.of(sheet).pop(_fromCamera),
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(tr('Take a photo')),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 12,
@@ -163,9 +207,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
     );
-    if (picked != null && picked != p.avatar) {
+    if (picked == _fromGallery || picked == _fromCamera) {
+      await _usePhoto(
+        picked == _fromGallery ? ImageSource.gallery : ImageSource.camera,
+      );
+    } else if (picked != null && picked != p.avatar) {
       await _saveAbout(bio: p.bio, avatar: picked);
     }
+  }
+
+  static const _fromGallery = '#gallery';
+  static const _fromCamera = '#camera';
+
+  /// Pick (or take) a photo, then save it as the profile picture.
+  Future<void> _usePhoto(ImageSource source) async {
+    Uint8List? bytes;
+    try {
+      bytes = await ProfileScreen.pickPhoto(source);
+    } catch (_) {
+      _tell(tr("Couldn't open the photo. Please try again."));
+      return;
+    }
+    if (bytes == null || !mounted) return; // the user changed their mind
+    if (bytes.length > ProfileScreen.maxPhotoBytes) {
+      _tell(tr('That photo is too big. Please pick a smaller one.'));
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      await _backend.savePhoto(bytes);
+    } on BackendException catch (e) {
+      _tell(e.message);
+    } catch (_) {
+      _tell(tr("Couldn't save the photo. Please try again."));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  void _tell(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+    );
   }
 
   /// Write or change the short "about me" line.

@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -282,6 +286,44 @@ void main() {
       await settle(tester);
       expect(Backend.instance.currentProfile!.bio, 'Preparing for UPSC');
       expect(find.text('Preparing for UPSC'), findsOneWidget);
+    });
+
+    testWidgets('a photo from the gallery becomes the profile picture', (
+      tester,
+    ) async {
+      tallScreen(tester);
+      await Backend.instance.signUp(
+        name: 'Neha Dagar',
+        mobile: '9876543210',
+        password: '123456',
+      );
+      // A real 1x1 PNG, so no phone gallery is needed.
+      final png = Uint8List.fromList(
+        base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+        ),
+      );
+      ImageSource? asked;
+      ProfileScreen.pickPhoto = (source) async {
+        asked = source;
+        return png;
+      };
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.light, home: const ProfileScreen()),
+      );
+      await tester.pump();
+
+      await tester.tap(find.byKey(const ValueKey('profile-avatar')));
+      await settle(tester);
+      expect(find.text('Take a photo'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('photo-gallery')));
+      await settle(tester);
+
+      expect(asked, ImageSource.gallery);
+      final avatar = Backend.instance.currentProfile!.avatar;
+      expect(isPhotoAvatar(avatar), isTrue);
+      expect(await Backend.instance.photoBytes(avatar), png);
+      expect(find.byKey(const ValueKey('profile-photo')), findsOneWidget);
     });
 
     testWidgets('finishing the daily quiz saves streak and XP', (tester) async {

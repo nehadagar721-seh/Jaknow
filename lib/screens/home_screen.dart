@@ -12,6 +12,7 @@ import '../services/library_service.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/boojho.dart';
 import '../widgets/app_bottom_bar.dart';
 import '../widgets/coming_soon.dart';
@@ -1275,7 +1276,9 @@ class _ProfileButton extends StatelessWidget {
             border: Border.all(color: AppColors.cardBorder, width: 1.2),
           ),
           child: Center(
-            child: avatarById(avatar) != null
+            child: isPhotoAvatar(avatar)
+                ? ProfileAvatar(name: initial ?? '', avatar: avatar, size: 37)
+                : avatarById(avatar) != null
                 ? Text(
                     avatarById(avatar)!.emoji,
                     style: const TextStyle(fontSize: 21),

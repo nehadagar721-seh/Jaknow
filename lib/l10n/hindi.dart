@@ -312,6 +312,14 @@ const Map<String, String> hindiWords = {
   'Remember:': 'याद रखो:',
   'Read first': 'पहले पढ़ो',
   'Choose your picture': 'अपनी तस्वीर चुनो',
+  'Choose from gallery': 'गैलरी से चुनें',
+  'Take a photo': 'फ़ोटो खींचें',
+  "Couldn't open the photo. Please try again.":
+      'फ़ोटो नहीं खुल पाई। कृपया फिर से कोशिश करें।',
+  'That photo is too big. Please pick a smaller one.':
+      'यह फ़ोटो बहुत बड़ी है। कृपया छोटी फ़ोटो चुनें।',
+  "Couldn't save the photo. Please try again.":
+      'फ़ोटो सेव नहीं हो पाई। कृपया फिर से कोशिश करें।',
   'Use my initial': 'मेरे नाम का पहला अक्षर',
   'Cancel': 'रद्द करें',
   'Save': 'सेव करें',

@@ -411,6 +411,13 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `profiles.bio` / `profiles.avatar` (`supabase/profile_about.sql`, users can
   update only these + class/level/goal/name) via `Backend.saveAboutMe`.
   `ProfileAvatar` widget; Home's round profile button shows the avatar too.
+  REAL PHOTO (done): the picture panel also has "Choose from gallery" /
+  "Take a photo" (`image_picker`, 512 px, quality 80, max 1 MB;
+  `ProfileScreen.pickPhoto` is replaced in tests). The photo goes to the
+  PRIVATE Storage bucket `avatars` at `<user id>/avatar` (only its owner
+  can read/change it, `supabase/profile_photos.sql`); `profiles.avatar`
+  becomes 'photo:<millis>' (`isPhotoAvatar`). `Backend.savePhoto(bytes)` /
+  `photoBytes(avatar)` (cached Future). Others never see the photo.
 - BADGES (`lib/data/badges.dart`, `badgesFor(profile, progress, courses)`):
   17 badges worked out from real progress, nothing stored: streaks 3/7/30/100
   (uses `Profile.bestStreak` = server column `profiles.best_streak`, kept by

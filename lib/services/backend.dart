@@ -23,9 +23,19 @@ class Profile {
     this.lastQuizDate,
     this.xp = 0,
     this.joined,
+    this.bio = '',
+    this.avatar = '',
   });
 
   final String id;
+
+  /// A short "about me" line the user writes (up to [bioMaxLength] letters).
+  final String bio;
+  static const int bioMaxLength = 150;
+
+  /// The chosen built-in avatar's id (see `lib/data/avatars.dart`);
+  /// '' = show the round initial letter.
+  final String avatar;
   final String name;
   final String mobile;
 
@@ -90,6 +100,8 @@ class Profile {
       lastQuizDate: _dateOnly(today),
       xp: xp + correct * xpPerCorrectAnswer,
       joined: joined,
+      bio: bio,
+      avatar: avatar,
     );
   }
 
@@ -107,23 +119,32 @@ class Profile {
     lastQuizDate: lastQuizDate,
     xp: newXp,
     joined: joined,
+    bio: bio,
+    avatar: avatar,
   );
 
-  Profile copyWith({String? studentClass, String? level, int? dailyGoal}) =>
-      Profile(
-        id: id,
-        name: name,
-        mobile: mobile,
-        email: email,
-        studentClass: studentClass ?? this.studentClass,
-        level: level ?? this.level,
-        dailyGoal: dailyGoal ?? this.dailyGoal,
-        streakDays: streakDays,
-        bestStreak: bestStreak,
-        lastQuizDate: lastQuizDate,
-        xp: xp,
-        joined: joined,
-      );
+  Profile copyWith({
+    String? studentClass,
+    String? level,
+    int? dailyGoal,
+    String? bio,
+    String? avatar,
+  }) => Profile(
+    id: id,
+    name: name,
+    mobile: mobile,
+    email: email,
+    studentClass: studentClass ?? this.studentClass,
+    level: level ?? this.level,
+    dailyGoal: dailyGoal ?? this.dailyGoal,
+    streakDays: streakDays,
+    bestStreak: bestStreak,
+    lastQuizDate: lastQuizDate,
+    xp: xp,
+    joined: joined,
+    bio: bio ?? this.bio,
+    avatar: avatar ?? this.avatar,
+  );
 
   factory Profile.fromRow(Map<String, dynamic> row, {String email = ''}) =>
       Profile(
@@ -144,6 +165,8 @@ class Profile {
         joined: row['created_at'] == null
             ? null
             : DateTime.parse(row['created_at'] as String).toLocal(),
+        bio: (row['bio'] as String?) ?? '',
+        avatar: (row['avatar'] as String?) ?? '',
       );
 
   /// A date as "2026-11-08", the way the database stores it.
@@ -295,6 +318,9 @@ abstract class Backend {
 
   /// Saves the class, level and daily goal from [profile].
   Future<Profile> saveChoices(Profile profile);
+
+  /// Saves the logged-in user's bio and avatar ("about me").
+  Future<Profile> saveAboutMe({required String bio, required String avatar});
 
   /// Saves the daily quiz result. The server works out streak and XP.
   Future<Profile> recordQuiz({required int correct, required int total});
@@ -502,6 +528,23 @@ class SupabaseBackend implements Backend {
           .single(),
     );
     return _profile = Profile.fromRow(row, email: _profile?.email ?? '');
+  }
+
+  @override
+  Future<Profile> saveAboutMe({
+    required String bio,
+    required String avatar,
+  }) async {
+    final current = _requireProfile();
+    final row = await _guard(
+      () => _client
+          .from('profiles')
+          .update({'bio': bio, 'avatar': avatar})
+          .eq('id', current.id)
+          .select()
+          .single(),
+    );
+    return _profile = Profile.fromRow(row, email: current.email);
   }
 
   @override
@@ -992,6 +1035,16 @@ class MemoryBackend implements Backend {
 
   @override
   Future<Profile> saveChoices(Profile profile) async => _store(profile);
+
+  @override
+  Future<Profile> saveAboutMe({
+    required String bio,
+    required String avatar,
+  }) async {
+    final current = _profile;
+    if (current == null) throw const BackendException('Please log in first.');
+    return _store(current.copyWith(bio: bio, avatar: avatar));
+  }
 
   /// Lesson progress and XP history, per mobile number.
   final Map<String, Map<String, LessonProgress>> _lessons = {};

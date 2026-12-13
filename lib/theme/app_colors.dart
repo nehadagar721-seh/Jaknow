@@ -24,4 +24,7 @@ class AppColors {
   static const Color amberLight = Color(0xFFFFF1C9); // "Remember" boxes
   static const Color silver = Color(0xFFB8BCC8); // leaderboard 2nd place
   static const Color bronze = Color(0xFFD79A63); // leaderboard 3rd place
+  static const Color indigoLight = Color(0xFFE3E4FA); // avatar backgrounds
+  static const Color skyLight = Color(0xFFDCEFFB);
+  static const Color pinkLight = Color(0xFFFBE3EE);
 }

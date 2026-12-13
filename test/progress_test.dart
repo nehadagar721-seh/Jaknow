@@ -229,6 +229,8 @@ void main() {
       tester,
     ) async {
       tallScreen(tester);
+      // The profile card is taller now (bio line): make room for the goal.
+      tester.view.physicalSize = const Size(390, 2000);
       final p = await Backend.instance.signUp(
         name: 'Neha Dagar',
         mobile: '9876543210',
@@ -251,6 +253,35 @@ void main() {
       await settle(tester);
       expect(Backend.instance.currentProfile!.dailyGoal, 15);
       expect(find.text('15 questions'), findsOneWidget);
+    });
+
+    testWidgets('the profile saves a chosen avatar and a bio', (tester) async {
+      tallScreen(tester);
+      await Backend.instance.signUp(
+        name: 'Neha Dagar',
+        mobile: '9876543210',
+        password: '123456',
+      );
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.light, home: const ProfileScreen()),
+      );
+      await tester.pump();
+      expect(find.text('N'), findsOneWidget); // the initial, no avatar yet
+
+      await tester.tap(find.byKey(const ValueKey('profile-avatar')));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('avatar-lion')));
+      await settle(tester);
+      expect(Backend.instance.currentProfile!.avatar, 'lion');
+      expect(find.text('🦁'), findsOneWidget);
+
+      await tester.tap(find.text('+ Add a short bio'));
+      await settle(tester);
+      await tester.enterText(find.byType(TextField), 'Preparing for UPSC');
+      await tester.tap(find.text('Save'));
+      await settle(tester);
+      expect(Backend.instance.currentProfile!.bio, 'Preparing for UPSC');
+      expect(find.text('Preparing for UPSC'), findsOneWidget);
     });
 
     testWidgets('finishing the daily quiz saves streak and XP', (tester) async {

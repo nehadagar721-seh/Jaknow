@@ -404,6 +404,13 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
 - Profile (`profile_screen.dart`, no design) opens from the round initial
   button next to Home's streak pill: details, streak/XP/level, study
   settings (class, level, goal — editable, saved), saved lessons, Log out.
+  ABOUT ME (the user's choice: avatars first, a real photo later as a
+  separate step): tap the round picture → pick one of 12 built-in avatars
+  (`lib/data/avatars.dart`, emoji on a soft circle, never rename an id) or
+  "Use my initial"; "+ Add a short bio" (150 letters). Saved in
+  `profiles.bio` / `profiles.avatar` (`supabase/profile_about.sql`, users can
+  update only these + class/level/goal/name) via `Backend.saveAboutMe`.
+  `ProfileAvatar` widget; Home's round profile button shows the avatar too.
 - BADGES (`lib/data/badges.dart`, `badgesFor(profile, progress, courses)`):
   17 badges worked out from real progress, nothing stored: streaks 3/7/30/100
   (uses `Profile.bestStreak` = server column `profiles.best_streak`, kept by

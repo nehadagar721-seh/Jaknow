@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/avatars.dart';
 import '../data/badges.dart';
 import '../data/hindi/hindi_content.dart';
 import '../data/library.dart';
@@ -11,6 +12,7 @@ import '../services/library_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
+import '../widgets/profile_avatar.dart';
 import 'leaderboard_screen.dart';
 import 'log_in_screen.dart';
 import 'news_approve_screen.dart';
@@ -77,6 +79,129 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  /// Saves the bio and avatar ("about me"), then redraws the screen.
+  Future<void> _saveAbout({required String bio, required String avatar}) async {
+    setState(() => _saving = true);
+    try {
+      await _backend.saveAboutMe(bio: bio, avatar: avatar);
+    } on BackendException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.message),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  /// Tap the round picture: pick one of the built-in avatars, or go back
+  /// to the first letter of your name.
+  Future<void> _changeAvatar(Profile p) async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.cream,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr('Choose your picture'),
+                style: AppTextStyles.display.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final a in avatarChoices)
+                    InkWell(
+                      key: ValueKey('avatar-${a.id}'),
+                      customBorder: const CircleBorder(),
+                      onTap: () => Navigator.of(sheet).pop(a.id),
+                      child: Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: a.id == p.avatar
+                                ? AppColors.indigo
+                                : Colors.transparent,
+                            width: 2.5,
+                          ),
+                        ),
+                        child: ProfileAvatar(
+                          name: p.name,
+                          avatar: a.id,
+                          size: 60,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              TextButton.icon(
+                onPressed: () => Navigator.of(sheet).pop(''),
+                icon: const Icon(Icons.text_fields_rounded),
+                label: Text(tr('Use my initial')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null && picked != p.avatar) {
+      await _saveAbout(bio: p.bio, avatar: picked);
+    }
+  }
+
+  /// Write or change the short "about me" line.
+  Future<void> _editBio(Profile p) async {
+    final controller = TextEditingController(text: p.bio);
+    final text = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        backgroundColor: AppColors.cream,
+        title: Text(tr('Your bio')),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: Profile.bioMaxLength,
+          maxLines: 3,
+          minLines: 2,
+          decoration: InputDecoration(
+            hintText: tr('A line about you, e.g. “Preparing for UPSC 2027”'),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(tr('Cancel')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(controller.text.trim()),
+            child: Text(tr('Save')),
+          ),
+        ],
+      ),
+    );
+    // Free the text box once the dialog has finished closing.
+    Future.delayed(const Duration(seconds: 1), controller.dispose);
+    if (text != null && text != p.bio) {
+      await _saveAbout(bio: text, avatar: p.avatar);
     }
   }
 
@@ -268,20 +393,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _Card(
         child: Row(
           children: [
-            Container(
-              width: 64,
-              height: 64,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.indigo,
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                p.firstName.isEmpty ? '?' : p.firstName[0].toUpperCase(),
-                style: AppTextStyles.display.copyWith(
-                  fontSize: 28,
-                  color: AppColors.white,
-                ),
+            // Tap the picture to change it (a small ✎ shows it can).
+            InkWell(
+              key: const ValueKey('profile-avatar'),
+              customBorder: const CircleBorder(),
+              onTap: () => _changeAvatar(p),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  ProfileAvatar(name: p.name, avatar: p.avatar),
+                  Positioned(
+                    right: -2,
+                    bottom: -2,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: const Icon(
+                        Icons.edit_rounded,
+                        size: 13,
+                        color: AppColors.indigo,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(width: 14),
@@ -306,6 +444,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       }),
                       style: AppTextStyles.subtitle.copyWith(fontSize: 13),
                     ),
+                  const SizedBox(height: 6),
+                  // The bio, or a link to write one. Tap to change it.
+                  InkWell(
+                    key: const ValueKey('profile-bio'),
+                    onTap: () => _editBio(p),
+                    child: Text(
+                      p.bio.isEmpty ? tr('+ Add a short bio') : p.bio,
+                      style: p.bio.isEmpty
+                          ? AppTextStyles.link.copyWith(fontSize: 14)
+                          : AppTextStyles.cardBody.copyWith(
+                              fontSize: 14,
+                              color: AppColors.ink,
+                            ),
+                    ),
+                  ),
                 ],
               ),
             ),

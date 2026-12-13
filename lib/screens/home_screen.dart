@@ -27,6 +27,7 @@ import 'picture_quiz_screen.dart';
 import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
+import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
 
@@ -476,6 +477,7 @@ class _HomeScreenState extends State<HomeScreen>
                     const Spacer(),
                     _ProfileButton(
                       initial: _profile?.firstName.characters.firstOrNull,
+                      avatar: _profile?.avatar ?? '',
                       onTap: _openProfile,
                     ),
                     const SizedBox(width: 9),
@@ -1245,9 +1247,16 @@ class _TopicChips extends StatelessWidget {
 
 /// Round button with the user's first initial (or a person icon).
 class _ProfileButton extends StatelessWidget {
-  const _ProfileButton({required this.initial, required this.onTap});
+  const _ProfileButton({
+    required this.initial,
+    required this.onTap,
+    this.avatar = '',
+  });
 
   final String? initial;
+
+  /// The chosen avatar's id: shown instead of the initial when set.
+  final String avatar;
   final VoidCallback onTap;
 
   @override
@@ -1266,7 +1275,12 @@ class _ProfileButton extends StatelessWidget {
             border: Border.all(color: AppColors.cardBorder, width: 1.2),
           ),
           child: Center(
-            child: initial == null
+            child: avatarById(avatar) != null
+                ? Text(
+                    avatarById(avatar)!.emoji,
+                    style: const TextStyle(fontSize: 21),
+                  )
+                : initial == null
                 ? const Icon(
                     Icons.person_outline_rounded,
                     color: AppColors.indigo,

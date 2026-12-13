@@ -106,10 +106,7 @@ List<Lesson> _lessonsFor(
   String level,
   String studentClass,
 ) {
-  final mine = [
-    for (final c in courses)
-      if (studentClass.isNotEmpty && c.studentClass == studentClass) c,
-  ];
+  final mine = coursesForLearner(courses, studentClass);
   final classCourses = [
     for (final c in courses)
       if (c.section == CourseSection.forClass) c,
@@ -129,10 +126,12 @@ List<Lesson> _lessonsFor(
     'Exam ready' => [...gk, ...mine],
     _ => mine.isNotEmpty ? [...mine, ...gk] : [...classCourses, ...gk],
   };
+  final seen = <String>{}; // a course can be in two lists: count it once
   return [
     for (final c in pool)
-      for (final l in c.lessons)
-        if (l.quiz.isNotEmpty) l,
+      if (seen.add(c.id))
+        for (final l in c.lessons)
+          if (l.quiz.isNotEmpty) l,
   ];
 }
 

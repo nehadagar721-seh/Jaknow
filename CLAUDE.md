@@ -111,8 +111,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (India: People and Economy, 9 lessons, ids `class12-ipe-N`),
   `class12-macroeconomics` (Introductory Macroeconomics, 8 lessons, ids
   `class12-macro-N`, ideas not long sums). Microeconomics not done yet (it is
-  graph- and sum-heavy; ask the user before adding it). Every school class now has courses, so "lessons are coming"
-  only shows for College / Preparing for exams / Not a student.
+  graph- and sum-heavy; ask the user before adding it). Every school class now has courses. College / Preparing for exams /
+  Not a student get a HAND-PICKED set of existing courses as "For you"
+  (`learnerCourseIds` + `coursesForLearner()` in `library.dart`, also used by
+  the daily quiz; exams → GK + BKJ Constitution/Science/World/Environment/
+  Defence, college → Class 12 politics/economy + GK, not a student → Bharat
+  Ko Jano + GK). Picked courses aren't repeated under Explore more.
   EVERY LESSON QUIZ HAS 7 QUESTIONS (raised from 3; the user's choice:
   3 felt too few). All courses are done; new lessons need 7 too. New questions are
   added with the scratchpad `addq.py` helper; finished courses go in

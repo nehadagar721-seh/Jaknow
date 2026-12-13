@@ -202,7 +202,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         .where((c) => c.section == CourseSection.forClass)
         .toList();
     if (_myClass.isEmpty) return _grouped(classCourses, (c) => c.studentClass);
-    final mine = classCourses.where((c) => c.studentClass == _myClass).toList();
+    final mine = coursesForLearner(courses, _myClass);
     if (mine.isEmpty) {
       return [
         _Note(
@@ -219,13 +219,21 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   /// "Explore more": GK, Bharat Ko Jano, then the other classes.
   List<Widget> _explorePart(List<Course> courses) {
+    // Courses already in "For you" aren't shown again here.
+    final mineIds = {
+      for (final c in coursesForLearner(courses, _myClass)) c.id,
+    };
     final explore = courses
-        .where((c) => c.section == CourseSection.explore)
+        .where(
+          (c) => c.section == CourseSection.explore && !mineIds.contains(c.id),
+        )
         .toList();
     final otherClasses = courses
         .where(
           (c) =>
-              c.section == CourseSection.forClass && c.studentClass != _myClass,
+              c.section == CourseSection.forClass &&
+              c.studentClass != _myClass &&
+              !mineIds.contains(c.id),
         )
         .toList();
     return [

@@ -84,6 +84,65 @@ class Course {
   final List<Lesson> lessons;
 }
 
+/// Learners who are not in a school class get a hand-picked set of the
+/// existing courses as their "For you" courses (the user's choice):
+/// exam aspirants → GK + Constitution/Defence/Science/World, college →
+/// Class 12 politics/economy + GK, not a student → Bharat Ko Jano + GK.
+const Map<String, List<String>> learnerCourseIds = {
+  'Preparing for exams': [
+    'gk-polity',
+    'gk-indian-economy',
+    'gk-modern-india',
+    'gk-indian-geography',
+    'gk-medieval-india',
+    'gk-world-geography',
+    'bkj-democracy',
+    'bkj-knowledge-science',
+    'bkj-india-world',
+    'bkj-environment',
+    'bkj-defence-security',
+    'gk-world-sports',
+  ],
+  'College': [
+    'class12-politics-india',
+    'class12-world-politics',
+    'class12-macroeconomics',
+    'class12-india-people-economy',
+    'gk-polity',
+    'gk-indian-economy',
+    'gk-modern-india',
+    'gk-world-geography',
+  ],
+  'Not a student': [
+    'bkj-great-indians',
+    'bkj-culture-heritage',
+    'bkj-states-symbols',
+    'bkj-india-world',
+    'bkj-sports-india',
+    'bkj-environment',
+    'gk-modern-india',
+    'gk-world-geography',
+  ],
+};
+
+/// The "For you" courses of a learner: their class's courses (Class 5–12),
+/// or the hand-picked set for College / Preparing for exams / Not a student.
+List<Course> coursesForLearner(List<Course> courses, String studentClass) {
+  if (studentClass.isEmpty) return const [];
+  final ids = learnerCourseIds[studentClass];
+  if (ids == null) {
+    return [
+      for (final c in courses)
+        if (c.studentClass == studentClass) c,
+    ];
+  }
+  final byId = {for (final c in courses) c.id: c};
+  return [
+    for (final id in ids)
+      if (byId[id] != null) byId[id]!,
+  ];
+}
+
 /// Names of the "Explore more" collections.
 const String generalKnowledge = 'General Knowledge';
 const String bharatKoJano = 'Bharat Ko Jano';

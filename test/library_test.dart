@@ -391,7 +391,7 @@ void main() {
       expect(find.text('0 of 6 done'), findsNWidgets(3));
     });
 
-    testWidgets('a College student is told lessons are coming, can explore', (
+    testWidgets('a College student gets picked courses, can explore', (
       tester,
     ) async {
       tallScreen(tester);
@@ -400,10 +400,9 @@ void main() {
         MaterialApp(theme: AppTheme.light, home: const LibraryScreen()),
       );
       await settle(tester);
-      expect(
-        find.textContaining('College lessons are on their way'),
-        findsOneWidget,
-      );
+      expect(find.text('For College'), findsOneWidget);
+      expect(find.text('Politics in India since Independence'), findsOneWidget);
+      expect(find.textContaining('lessons are on their way'), findsNothing);
       await tester.tap(find.text('Explore more'));
       await settle(tester);
       await scrollTo(tester, find.text('OTHER CLASSES'));
@@ -515,5 +514,22 @@ void main() {
         }
       }
     }
+  });
+
+  test('College, exam and non-student learners get real courses', () {
+    for (final entry in learnerCourseIds.entries) {
+      final picked = coursesForLearner(builtInCourses, entry.key);
+      expect(picked, hasLength(entry.value.length), reason: entry.key);
+      expect(picked.map((c) => c.id).toSet(), hasLength(picked.length));
+    }
+    // School classes still get their own class's courses.
+    expect(
+      coursesForLearner(
+        builtInCourses,
+        'Class 8',
+      ).every((c) => c.studentClass == 'Class 8'),
+      isTrue,
+    );
+    expect(coursesForLearner(builtInCourses, 'Class 8'), isNotEmpty);
   });
 }

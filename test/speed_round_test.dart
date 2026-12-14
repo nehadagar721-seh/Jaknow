@@ -87,4 +87,32 @@ void main() {
     expect(await SpeedBest.load(), 1);
     await tester.pump(const Duration(seconds: 2)); // confetti ends
   });
+
+  testWidgets('the clock keeps real time when phone animations are off', (
+    tester,
+  ) async {
+    // Battery saver / "Remove animations" make Flutter speed animations
+    // up about 20x; the 60 seconds must still be 60 seconds.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    tester.view.physicalSize = const Size(390, 1300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: SpeedRoundScreen(questions: [for (final q in todaysQuiz) q]),
+      ),
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    await tester.pump(const Duration(seconds: 10));
+    expect(find.text('⏱ 0:50'), findsOneWidget);
+    for (var i = 0; i < 52; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.pump(const Duration(seconds: 2));
+  });
 }

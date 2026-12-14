@@ -60,10 +60,14 @@ enum _Stage { countdown, playing, done }
 
 class _SpeedRoundScreenState extends State<SpeedRoundScreen>
     with TickerProviderStateMixin {
-  // The 60-second clock: goes from 0 to 1.
+  // The 60-second clock: goes from 0 to 1. `preserve` keeps it at real
+  // time: by default Flutter runs animations about 20x faster when the
+  // phone has animations turned off (e.g. battery saver), which made the
+  // round last only a few seconds.
   late final AnimationController _time = AnimationController(
     vsync: this,
     duration: SpeedRoundScreen.length,
+    animationBehavior: AnimationBehavior.preserve,
   );
 
   // Boojho's clock on the results.

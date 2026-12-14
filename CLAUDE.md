@@ -386,6 +386,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   answers A–D shuffled by `shuffleAnswers`), tap = quick green/red then the
   next question, mini confetti, "🔥 N in a row", red timer in the last 10 s.
   Results: score, answered, accuracy, best in a row, "New best! 🎉".
+  Its clock is an AnimationController with `AnimationBehavior.preserve`:
+  without it Flutter runs it ~20x faster when the phone has animations off
+  (battery saver / "Remove animations"), and the 60 s lasted ~3 s.
   Practice only: NO XP or streak. Best score saved on the phone with
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).

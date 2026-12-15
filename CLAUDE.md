@@ -393,7 +393,15 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   daily quiz. The built-in 93 are on the server too
   (`flutter test tool/pictures_to_sql.dart` → `supabase/pictures_content.sql`,
   added_on 2026-01-01). NEW pictures go ONLY to the server (row + file in the
-  bucket); the app doesn't need them as assets.
+  bucket); the app doesn't need them as assets. HOW TO ADD: find freely
+  licensed Commons files (category pages work when search is flaky), then
+  the Edge Function `add-pictures` (verify_jwt off, `x-job-key` = the news
+  job key from Vault, called from SQL with net.http_post) copies each photo
+  from upload.wikimedia.org (or this repo's raw GitHub files) into the
+  bucket as `<key>.jpg`; first as `c_<key>_<i>` candidates to look at (this
+  session can read the bucket's public URLs), then the chosen one under
+  its key, and `{"remove": [...]}` deletes the rest. Question rows go in
+  `supabase/pictures_server.sql` (a record of every server-only picture).
   SOUND QUESTIONS were tried with the `audioplayers`
   package and taken out again (the user's app stopped building on the
   phone); ask before adding a sound package again.

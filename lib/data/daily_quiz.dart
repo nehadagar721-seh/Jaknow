@@ -66,7 +66,7 @@ List<QuizQuestion> dailyQuiz({
     }
     if (!added) break; // every question of every lesson is used up
   }
-  return _withPictures(picked, pictures, sets, random);
+  return _withPictures(picked, pictures, sets, random, date);
 }
 
 /// How many picture questions the daily quiz has for a daily goal:
@@ -80,11 +80,18 @@ List<QuizQuestion> _withPictures(
   int n,
   List<PictureSet> sets,
   Random random,
+  DateTime today,
 ) {
-  final all = [
-    for (final set in sets)
-      for (final p in set.puzzles) (p, set.title),
-  ]..shuffle(random);
+  // New pictures (last 30 days) are more likely to be picked.
+  final all = freshFirst(
+    [
+      for (final set in sets)
+        for (final p in set.puzzles) (p, set.title),
+    ],
+    random,
+    today,
+    (item) => item.$1,
+  );
   n = min(n, min(all.length, quiz.length - 1));
   if (n <= 0) return quiz;
   final result = quiz.sublist(0, quiz.length - n);

@@ -377,7 +377,24 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   2022-2025 (Chenab Bridge, new Parliament, Bharat Mandapam/G20, Ram Mandir,
   Atal Setu, Pamban Bridge, Vande Bharat, Shubhanshu Shukla, Sunita Williams,
   Neeraj Chopra, Gukesh…); every question names the YEAR so it stays true.
-  Never invent news. SOUND QUESTIONS were tried with the `audioplayers`
+  Never invent news.
+  PICTURES FROM THE SERVER (the user's choice: new pictures arrive without a
+  new APK, old ones come up less often). Tables `picture_sets` +
+  `picture_questions` (`supabase/pictures.sql`, read-only for the app;
+  right answer FIRST; `image_path` in the PUBLIC Storage bucket `pictures`,
+  NULL = the app's built-in `assets/pictures/<key>.jpg`; `added_on`;
+  `retire_on`; `active`). `Backend.fetchPictureSets()` → `picturesFromRows`;
+  `PictureService` (`current` = last server answer or built-in `pictureSets`,
+  `load()`): the Pictures tab reloads on open, Home loads in the background
+  and the daily quiz uses `current`. `QuizPicture` widget shows asset or
+  network pictures. `freshFirst` (in `picture_puzzle.dart`, with the
+  classes; `picture_quiz.dart` is only the generated list): pictures added
+  in the last 30 days are 3x as likely to come first, in sets and in the
+  daily quiz. The built-in 93 are on the server too
+  (`flutter test tool/pictures_to_sql.dart` → `supabase/pictures_content.sql`,
+  added_on 2026-01-01). NEW pictures go ONLY to the server (row + file in the
+  bucket); the app doesn't need them as assets.
+  SOUND QUESTIONS were tried with the `audioplayers`
   package and taken out again (the user's app stopped building on the
   phone); ask before adding a sound package again.
 - SPEED ROUND (`speed_round_screen.dart`, Home's dark "⚡ Speed round" card

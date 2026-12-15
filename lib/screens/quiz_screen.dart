@@ -8,6 +8,7 @@ import 'quiz_results_screen.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../widgets/quiz_picture.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho.dart';
 import '../widgets/confetti_burst.dart';
@@ -783,14 +784,7 @@ class _QuestionPicture extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               height: 210,
-              child: Image.asset(
-                image,
-                fit: BoxFit.contain,
-                // A missing picture shows a plain box, not a crash.
-                errorBuilder: (_, _, _) => const Center(
-                  child: Icon(Icons.image_outlined, color: AppColors.muted),
-                ),
-              ),
+              child: QuizPicture(image),
             ),
           ),
         ),

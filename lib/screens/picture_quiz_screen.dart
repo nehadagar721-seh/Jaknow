@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../data/picture_quiz.dart';
 import '../l10n/language.dart';
 import '../services/backend.dart';
+import '../services/picture_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_bar.dart';
+import '../widgets/quiz_picture.dart';
 import 'quiz_screen.dart';
 
 /// The Pictures tab: picture quizzes ("Which monument is this?"), one card
@@ -13,10 +15,31 @@ import 'quiz_screen.dart';
 ///
 /// Practice only: no XP or streak. Tapping another tab closes this screen
 /// and hands the tab's name back to Home (Navigator.pop(label)).
-class PictureQuizScreen extends StatelessWidget {
-  const PictureQuizScreen({super.key, this.sets = pictureSets});
+///
+/// The sets come from the server (PictureService), so new pictures arrive
+/// without a new app; until it answers (or when offline) the built-in
+/// pictures show. Tests can pass [sets] instead.
+class PictureQuizScreen extends StatefulWidget {
+  const PictureQuizScreen({super.key, this.sets});
 
-  final List<PictureSet> sets;
+  final List<PictureSet>? sets;
+
+  @override
+  State<PictureQuizScreen> createState() => _PictureQuizScreenState();
+}
+
+class _PictureQuizScreenState extends State<PictureQuizScreen> {
+  late List<PictureSet> sets = widget.sets ?? PictureService.instance.current;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.sets == null) {
+      PictureService.instance.load().then((latest) {
+        if (mounted) setState(() => sets = latest);
+      });
+    }
+  }
 
   void _onTab(BuildContext context, String label) {
     if (label == 'Home') {
@@ -98,15 +121,7 @@ class _SetCard extends StatelessWidget {
               height: 140,
               child: ColoredBox(
                 color: AppColors.cream,
-                child: Image.asset(
-                  set.cover,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const Icon(
-                    Icons.image_outlined,
-                    color: AppColors.muted,
-                    size: 40,
-                  ),
-                ),
+                child: QuizPicture(set.cover, fit: BoxFit.cover, iconSize: 40),
               ),
             ),
             Padding(

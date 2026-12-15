@@ -11,7 +11,9 @@ import 'package:jaknow/data/quiz_questions.dart';
 import 'package:jaknow/l10n/hindi.dart';
 import 'package:jaknow/screens/home_screen.dart';
 import 'package:jaknow/screens/news_screen.dart';
+import 'package:jaknow/screens/picture_quiz_screen.dart';
 import 'package:jaknow/services/backend.dart';
+import 'package:jaknow/services/picture_service.dart';
 import 'package:jaknow/theme/app_theme.dart';
 
 void main() {
@@ -148,5 +150,104 @@ void main() {
     await settle(tester);
     expect(find.byType(NewsScreen), findsNothing);
     expect(find.text('Picture quiz'), findsOneWidget);
+  });
+
+  group('Pictures from the server', () {
+    tearDown(PictureService.instance.reset);
+
+    Map<String, dynamic> row(
+      String key, {
+      String set = 'news',
+      String? path,
+      String added = '2026-01-01',
+    }) => {
+      'key': key,
+      'set_id': set,
+      'question': 'Q $key?',
+      'options': ['Right', 'B', 'C', 'D'],
+      'explanation': 'Because.',
+      'question_hi': 'प्रश्न?',
+      'options_hi': ['सही', 'ख', 'ग', 'घ'],
+      'explanation_hi': 'क्योंकि।',
+      'credit': 'Photo: someone',
+      'image_path': path,
+      'added_on': added,
+    };
+
+    test('rows become sets; new photos come from the picture store', () {
+      final builtInKey = pictureSets.first.puzzles.first.key;
+      final sets = picturesFromRows(
+        [
+          {
+            'id': 'news',
+            'title': 'In the news',
+            'title_hi': 'ख़बरों में',
+            'emoji': '📰',
+          },
+          {'id': 'empty', 'title': 'Empty', 'title_hi': 'खाली', 'emoji': '❔'},
+        ],
+        [
+          row(builtInKey), // built in: the app's own copy
+          row('brand_new', path: 'brand_new.jpg', added: '2026-12-10'),
+          row('not_in_app'), // no photo anywhere: left out
+        ],
+        (path) => 'https://example.org/pictures/$path',
+      )!;
+      expect(sets.map((s) => s.id), ['news']); // the empty set is left out
+      final puzzles = sets.single.puzzles;
+      expect(puzzles.map((p) => p.key), [builtInKey, 'brand_new']);
+      expect(puzzles[0].image, 'assets/pictures/$builtInKey.jpg');
+      expect(puzzles[1].image, 'https://example.org/pictures/brand_new.jpg');
+      expect(puzzles[1].isFresh(DateTime(2026, 12, 15)), isTrue);
+      expect(puzzles[1].isFresh(DateTime(2027, 2, 15)), isFalse);
+    });
+
+    test('new pictures come up first more often than old ones', () {
+      final old = pictureSets.first.puzzles.take(9).toList();
+      final fresh = PicturePuzzle(
+        key: 'fresh',
+        credit: '',
+        question: 'q',
+        options: const ['a', 'b', 'c', 'd'],
+        explanation: '',
+        questionHi: 'q',
+        optionsHi: const ['a', 'b', 'c', 'd'],
+        explanationHi: '',
+        addedOn: DateTime(2026, 12, 10),
+      );
+      var firsts = 0;
+      for (var seed = 0; seed < 2000; seed++) {
+        final order = freshFirst(
+          [...old, fresh],
+          Random(seed),
+          DateTime(2026, 12, 15),
+        );
+        expect(order.length, 10);
+        if (order.first.key == 'fresh') firsts++;
+      }
+      // 1 in 10 if all were equal; a 3x weight gives 1 in 4.
+      expect(firsts / 2000, greaterThan(0.18));
+    });
+
+    testWidgets('the Pictures tab shows a set that is only on the server', (
+      tester,
+    ) async {
+      tallScreen(tester);
+      (Backend.instance as MemoryBackend).serverPictures = [
+        PictureSet(
+          id: 'space',
+          title: 'Space missions',
+          titleHi: 'अंतरिक्ष मिशन',
+          emoji: '🚀',
+          puzzles: [pictureSets.first.puzzles.first],
+        ),
+      ];
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.light, home: const PictureQuizScreen()),
+      );
+      await settle(tester);
+      expect(find.textContaining('Space missions'), findsOneWidget);
+      expect(PictureService.instance.current.single.id, 'space');
+    });
   });
 }

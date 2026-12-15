@@ -5,6 +5,7 @@ import '../data/daily_quiz.dart';
 import '../data/library.dart';
 import '../data/lessons.dart';
 import '../data/news_stories.dart';
+import '../data/picture_quiz.dart';
 import '../data/quiz_questions.dart';
 import '../data/study_levels.dart';
 
@@ -354,6 +355,11 @@ abstract class Backend {
   /// (test mode) or it can't be reached: then the app uses its built-in copy.
   Future<List<Course>?> fetchLibrary();
 
+  /// The picture-quiz sets from the server (supabase/pictures.sql), with
+  /// pictures that were added after this app was built. Null if the
+  /// server can't be reached: the app then uses its built-in pictures.
+  Future<List<PictureSet>?> fetchPictureSets();
+
   /// Published news stories from the last 7 days (India date), newest day
   /// first and in their order within each day. Null if there are none or
   /// the server can't be reached (the app then shows samples).
@@ -676,6 +682,24 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<List<PictureSet>?> fetchPictureSets() async {
+    try {
+      final setRows = await _client.from('picture_sets').select().order('sort');
+      final rows = await _client
+          .from('picture_questions')
+          .select()
+          .order('added_on', ascending: false);
+      return picturesFromRows(
+        setRows,
+        rows,
+        (path) => _client.storage.from('pictures').getPublicUrl(path),
+      );
+    } catch (_) {
+      return null; // offline or not set up: use the built-in pictures
+    }
+  }
+
+  @override
   Future<List<Course>?> fetchLibrary() async {
     try {
       final courseRows = await _client.from('courses').select().order('sort');
@@ -952,6 +976,12 @@ class MemoryBackend implements Backend {
 
   @override
   Future<List<Course>?> fetchLibrary() async => null; // use the built-in copy
+
+  /// Test mode: picture sets "from the server" (null = built-in only).
+  List<PictureSet>? serverPictures;
+
+  @override
+  Future<List<PictureSet>?> fetchPictureSets() async => serverPictures;
 
   @override
   Future<List<NewsStory>?> fetchNews() async => null; // use the samples
@@ -1231,3 +1261,55 @@ bool isPng(Uint8List b) =>
     b[1] == 0x50 &&
     b[2] == 0x4E &&
     b[3] == 0x47;
+
+/// Builds picture sets from the server's rows. A row without image_path
+/// uses the app's own copy of the picture, so it is kept only if this app
+/// has it. Sets with no pictures are left out.
+List<PictureSet>? picturesFromRows(
+  List<Map<String, dynamic>> setRows,
+  List<Map<String, dynamic>> rows,
+  String Function(String path) publicUrl,
+) {
+  final builtIn = {
+    for (final set in pictureSets)
+      for (final p in set.puzzles) p.key,
+  };
+  List<String> strings(Object? v) => [for (final x in v as List) '$x'];
+  final sets = <PictureSet>[];
+  for (final s in setRows) {
+    final puzzles = <PicturePuzzle>[];
+    for (final r in rows.where((r) => r['set_id'] == s['id'])) {
+      final path = r['image_path'] as String?;
+      final key = r['key'] as String;
+      if (path == null && !builtIn.contains(key)) continue;
+      final options = strings(r['options']);
+      final optionsHi = strings(r['options_hi']);
+      if (options.length != 4 || optionsHi.length != 4) continue;
+      puzzles.add(
+        PicturePuzzle(
+          key: key,
+          credit: r['credit'] as String? ?? '',
+          question: r['question'] as String,
+          options: options,
+          explanation: r['explanation'] as String,
+          questionHi: r['question_hi'] as String,
+          optionsHi: optionsHi,
+          explanationHi: r['explanation_hi'] as String,
+          imageUrl: path == null ? null : publicUrl(path),
+          addedOn: DateTime.tryParse('${r['added_on']}'),
+        ),
+      );
+    }
+    if (puzzles.isEmpty) continue;
+    sets.add(
+      PictureSet(
+        id: s['id'] as String,
+        title: s['title'] as String,
+        titleHi: s['title_hi'] as String,
+        emoji: s['emoji'] as String? ?? '🖼️',
+        puzzles: puzzles,
+      ),
+    );
+  }
+  return sets.isEmpty ? null : sets;
+}

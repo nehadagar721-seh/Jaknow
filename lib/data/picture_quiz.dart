@@ -1,76 +1,11 @@
-// Picture quiz questions. Made by a script from the Wikimedia Commons
-// photos in assets/pictures/ (each photo's credit and licence is kept
-// with its question and shown under the picture).
+// The pictures built into the app. MADE BY A SCRIPT from the photos in
+// assets/pictures/ (freely licensed Wikimedia Commons photos, or flags drawn
+// for JaKnow; each credit is kept with its question). The classes live in
+// picture_puzzle.dart; newer pictures come from the server.
 
-import 'dart:math';
+import 'picture_puzzle.dart';
 
-import '../l10n/language.dart';
-import 'daily_quiz.dart';
-import 'quiz_questions.dart';
-
-/// One picture and its question in English and Hindi. The right answer
-/// is always the FIRST option here; the quiz shuffles them.
-class PicturePuzzle {
-  const PicturePuzzle({
-    required this.key,
-    required this.credit,
-    required this.question,
-    required this.options,
-    required this.explanation,
-    required this.questionHi,
-    required this.optionsHi,
-    required this.explanationHi,
-  });
-  final String key;
-  final String credit;
-  final String question;
-  final List<String> options;
-  final String explanation;
-  final String questionHi;
-  final List<String> optionsHi;
-  final String explanationHi;
-
-  String get image => 'assets/pictures/$key.jpg';
-
-  /// The question in the app's language (right answer first).
-  QuizQuestion toQuestion(String topic) => QuizQuestion(
-    topic: topic,
-    question: Language.isHindi ? questionHi : question,
-    options: Language.isHindi ? optionsHi : options,
-    correctIndex: 0,
-    explanation: Language.isHindi ? explanationHi : explanation,
-    image: image,
-    imageCredit: credit,
-  );
-}
-
-/// A group of picture questions (one card on the Pictures screen).
-class PictureSet {
-  const PictureSet({
-    required this.id,
-    required this.title,
-    required this.titleHi,
-    required this.emoji,
-    required this.puzzles,
-  });
-  final String id;
-  final String title;
-  final String titleHi;
-  final String emoji;
-  final List<PicturePuzzle> puzzles;
-
-  String get name => Language.isHindi ? titleHi : title;
-
-  /// The first picture, shown on the set's card.
-  String get cover => puzzles.first.image;
-
-  /// The questions in a new order, with the answers shuffled.
-  List<QuizQuestion> quiz([Random? random]) {
-    final r = random ?? Random();
-    final list = [for (final p in puzzles) p.toQuestion(title)]..shuffle(r);
-    return [for (final q in list) shuffleAnswers(q, r)];
-  }
-}
+export 'picture_puzzle.dart';
 
 const pictureSets = <PictureSet>[
   PictureSet(

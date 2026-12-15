@@ -9,6 +9,7 @@ import '../data/library.dart';
 import '../data/study_levels.dart';
 import '../services/backend.dart';
 import '../services/library_service.dart';
+import '../services/picture_service.dart';
 import '../services/boojho_voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -156,6 +157,8 @@ class _HomeScreenState extends State<HomeScreen>
     super.initState();
     // The first time Home opens: ask to allow reminders (notifications).
     Reminders.instance.askPermissionOnce();
+    // Fetch the newest pictures in the background for the daily quiz.
+    PictureService.instance.load();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final tab = widget.openTab;
       if (tab != null) {
@@ -257,6 +260,7 @@ class _HomeScreenState extends State<HomeScreen>
       studentClass: _profile?.studentClass ?? '',
       count: _dailyGoal, // 5, 10 or 15, from the student's settings
       pictures: picturesForGoal(_dailyGoal), // 1 or 2 picture questions
+      sets: PictureService.instance.current, // newest pictures from the server
     );
     final score = await Navigator.of(context).push<int>(
       MaterialPageRoute(

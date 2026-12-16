@@ -126,6 +126,12 @@ const Map<String, String> hindiWords = {
   'Let’s find out how things work.': 'चलो जानें, चीज़ें कैसे काम करती हैं।',
   'Let’s follow the money.': 'चलो, पैसों की कहानी समझें।',
   'Let’s talk about champions.': 'चलो, चैंपियनों की बात करें।',
+  'Kings and empires': 'राजा और साम्राज्य',
+  'Mountains, rivers, maps': 'पहाड़, नदियाँ, नक्शे',
+  'Constitution, Parliament': 'संविधान, संसद',
+  'Space, inventions, ISRO': 'अंतरिक्ष, आविष्कार, इसरो',
+  'Money, banks, budgets': 'पैसा, बैंक, बजट',
+  'Cricket, Olympics': 'क्रिकेट, ओलंपिक',
 
   // ---------- Levels, quiz labels and classes ----------
   'Beginner': 'शुरुआती',

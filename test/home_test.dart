@@ -35,9 +35,32 @@ void main() {
     expect(find.text('History'), findsOneWidget);
   });
 
+  testWidgets('every topic card shows its picture', (tester) async {
+    await openHome(tester);
+    for (final name in [
+      'history',
+      'geography',
+      'politics',
+      'science',
+      'economy',
+      'sports',
+    ]) {
+      final card = find.byKey(Key('topic-$name'));
+      expect(card, findsOneWidget);
+      final picture = tester.widget<Image>(
+        find.descendant(of: card, matching: find.byType(Image)),
+      );
+      expect(
+        (picture.image as AssetImage).assetName,
+        'assets/topics/$name.png',
+      );
+    }
+    expect(find.text('Kings and empires'), findsOneWidget);
+  });
+
   testWidgets('Boojho answers when you tap a topic', (tester) async {
     await openHome(tester);
-    // The chips are below the cards: scroll down to them first.
+    // The topic cards are lower down: scroll down to them first.
     await tester.ensureVisible(find.text('Geography'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Geography'));

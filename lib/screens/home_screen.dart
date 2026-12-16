@@ -1177,33 +1177,60 @@ class _SmallCard extends StatelessWidget {
 // ---------- Browse topics ----------
 
 class _Topic {
-  const _Topic(this.name, this.icon, this.boojhoLine);
+  const _Topic(this.name, this.picture, this.subtitle, this.boojhoLine);
 
   final String name;
-  final IconData icon;
+
+  /// Drawn for JaKnow: `assets/topics/<picture>.png`.
+  final String picture;
+
+  /// Short line under the name, e.g. "Kings and empires".
+  final String subtitle;
 
   /// What Boojho says when you tap this topic.
   final String boojhoLine;
 }
 
 const List<_Topic> _topics = [
-  _Topic('History', Icons.schedule_rounded, 'Let’s travel back in time.'),
-  _Topic('Geography', Icons.language_rounded, 'Let’s explore the world.'),
+  _Topic(
+    'History',
+    'history',
+    'Kings and empires',
+    'Let’s travel back in time.',
+  ),
+  _Topic(
+    'Geography',
+    'geography',
+    'Mountains, rivers, maps',
+    'Let’s explore the world.',
+  ),
   _Topic(
     'Politics',
-    Icons.account_balance_outlined,
+    'politics',
+    'Constitution, Parliament',
     'Let’s see how our country is run.',
   ),
-  _Topic('Science', Icons.science_outlined, 'Let’s find out how things work.'),
-  _Topic('Economy', Icons.currency_rupee_rounded, 'Let’s follow the money.'),
+  _Topic(
+    'Science',
+    'science',
+    'Space, inventions, ISRO',
+    'Let’s find out how things work.',
+  ),
+  _Topic(
+    'Economy',
+    'economy',
+    'Money, banks, budgets',
+    'Let’s follow the money.',
+  ),
   _Topic(
     'Sports',
-    Icons.sports_cricket_outlined,
+    'sports',
+    'Cricket, Olympics',
     'Let’s talk about champions.',
   ),
 ];
 
-/// A row of topic pills that scrolls sideways.
+/// Topic cards with a picture, two in each row.
 class _TopicChips extends StatelessWidget {
   const _TopicChips({required this.onTap});
 
@@ -1211,40 +1238,84 @@ class _TopicChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        // Let the pills scroll right up to the screen edges.
-        clipBehavior: Clip.none,
-        itemCount: _topics.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 9),
-        itemBuilder: (context, i) {
-          final topic = _topics[i];
-          return InkWell(
-            onTap: () => onTap(topic),
-            customBorder: const StadiumBorder(),
-            child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: ShapeDecoration(
-                color: AppColors.white,
-                shape: const StadiumBorder(
-                  side: BorderSide(color: AppColors.cardBorder, width: 1.2),
-                ),
+    final rows = <Widget>[];
+    for (var i = 0; i < _topics.length; i += 2) {
+      if (i > 0) rows.add(const SizedBox(height: 12));
+      rows.add(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _TopicCard(topic: _topics[i], onTap: onTap),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: i + 1 < _topics.length
+                  ? _TopicCard(topic: _topics[i + 1], onTap: onTap)
+                  : const SizedBox(),
+            ),
+          ],
+        ),
+      );
+    }
+    return Column(children: rows);
+  }
+}
+
+/// One topic: its picture on top, name and short line below.
+class _TopicCard extends StatelessWidget {
+  const _TopicCard({required this.topic, required this.onTap});
+
+  final _Topic topic;
+  final ValueChanged<_Topic> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(20));
+    return Material(
+      color: AppColors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: AppColors.cardBorder, width: 1.2),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: Key('topic-${topic.picture}'),
+        onTap: () => onTap(topic),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 160 / 110,
+              child: Image.asset(
+                'assets/topics/${topic.picture}.png',
+                fit: BoxFit.cover,
               ),
-              child: Row(
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(13, 10, 13, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(topic.icon, color: AppColors.indigo, size: 21),
-                  const SizedBox(width: 10),
                   Text(
                     tr(topic.name),
-                    style: AppTextStyles.cardTitle.copyWith(fontSize: 15.5),
+                    style: AppTextStyles.headingSmall.copyWith(fontSize: 18),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    tr(topic.subtitle),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.muted,
+                      fontSize: 12.5,
+                    ),
                   ),
                 ],
               ),
             ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }

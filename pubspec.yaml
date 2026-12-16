@@ -69,6 +69,7 @@ flutter:
   assets:
     - assets/boojho/
     - assets/pictures/
+    - assets/topics/
     - assets/icon/app_logo.png
 
   # An image asset can refer to one or more resolution-specific "variants", see

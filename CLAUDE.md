@@ -423,6 +423,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   quiz card): speaker = Boojho says it, "Read the lesson →" opens it.
 - Home uses a lighter background (`AppColors.creamLight`, #FFFBF2) and soft
   card borders (`AppColors.cardBorder`), as in its design.
+- BROWSE TOPICS (the user's idea): Home shows 6 picture cards, 2 per row
+  (`_TopicCard`, keys `topic-<name>`), not the design's small chips. The
+  pictures are our own drawings (king + fort, mountains + river valley,
+  Parliament + vote, rocket, ₹ + chart, cricketer/runner/footballer) saved
+  as `assets/topics/<name>.png` (480x330). Tapping a card works as before:
+  Boojho says the line and the Library opens on that topic.
 - Sign-up password is exactly 6 digits (the user's choice, not the design's
   "at least 8 characters"). Sign up creates a real account, then opens
   Class (`class_screen.dart`, step 1 of 2, no design), then Level (step 2,

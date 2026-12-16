@@ -118,6 +118,8 @@ void main() {
       MaterialApp(theme: AppTheme.light, home: const HomeScreen()),
     );
     await tester.pump();
+    await tester.ensureVisible(find.text('History'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('History'));
     await settle(tester);
     expect(find.text('The Stone Age in India'), findsOneWidget);

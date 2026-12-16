@@ -46,6 +46,7 @@ void main() {
       'lib/screens/quiz_screen.dart',
       'lib/screens/quiz_results_screen.dart',
       'lib/screens/speed_round_screen.dart',
+      'lib/screens/who_am_i_screen.dart',
       'lib/screens/library_screen.dart',
       'lib/screens/course_screen.dart',
       'lib/screens/lesson_screen.dart',

@@ -417,6 +417,17 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   Practice only: NO XP or streak. Best score saved on the phone with
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).
+- MORE FUN (the user's choice, done one step at a time, in this order):
+  1 Who am I? (done), 2 new quiz types (true/false, order events, match
+  pairs), 3 This day in history, 4 map games, 5 lesson stories, 6 news →
+  related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
+  class/school leagues.
+- WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
+  under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
+  English + Hindi, own words; 4 clues hardest first, answer + 3 wrong, a
+  bonus fact). A round = 5 random puzzles; points 40/30/20/10 by clues seen
+  (`whoAmIPoints`), wrong = 0; Boojho says the answer + fact. Practice only
+  (no XP); best score on the phone (`WhoAmIBest`).
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

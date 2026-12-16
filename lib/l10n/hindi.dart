@@ -280,6 +280,33 @@ const Map<String, String> hindiWords = {
   'Play again': 'फिर खेलें',
   'Done': 'हो गया',
 
+  // ---------- Who am I? ----------
+  'Who am I?': 'मैं कौन हूँ?',
+  'WHO AM I?': 'मैं कौन हूँ?',
+  'Guess from clues · your best: {n}':
+      'सुराग़ों से पहचानो · तुम्हारा बेस्ट: {n}',
+  'Guess the person or place from clues': 'सुराग़ों से व्यक्ति या जगह पहचानो',
+  'Leave Who am I?': 'मैं कौन हूँ? से बाहर निकलें',
+  'Puzzle {n} of {total}': 'पहेली {n} / {total}',
+  'Show next clue (−10 points)': 'अगला सुराग़ दिखाओ (−10 अंक)',
+  'Worth {n}': '{n} अंक',
+  '🔒 Clue {n}': '🔒 सुराग़ {n}',
+  'Yes! I am {answer}. +{n} points!': 'हाँ! मैं {answer} हूँ। +{n} अंक!',
+  'Not quite! I am {answer}.': 'नहीं! मैं {answer} हूँ।',
+  'Next puzzle': 'अगली पहेली',
+  'Up to {n} points in this round': 'इस राउंड में {n} अंक तक',
+  'You scored {n} points!': 'तुमने {n} अंक बनाए!',
+  'Play again for new puzzles!': 'नई पहेलियों के लिए फिर खेलो!',
+  'A new best! You are a real detective. 🕵️':
+      'नया रिकॉर्ड! तुम सच्चे जासूस हो। 🕵️',
+  'These were tricky! Play again: every round has new puzzles.':
+      'ये मुश्किल थीं! फिर खेलो: हर राउंड में नई पहेलियाँ हैं।',
+  'Round complete!': 'राउंड पूरा!',
+  'of {n} points': '{n} अंकों में से',
+  '{n} of {total} guessed right': '{total} में से {n} सही पहचाने',
+  'Who am I? is practice: no XP, just fun.':
+      'मैं कौन हूँ? अभ्यास है: कोई XP नहीं, बस मज़ा।',
+
   // ---------- Library and courses ----------
   'Library': 'लाइब्रेरी',
   'Search topics, e.g. Mauryan': 'विषय खोजें, जैसे Mauryan',

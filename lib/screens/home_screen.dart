@@ -29,6 +29,7 @@ import 'picture_quiz_screen.dart';
 import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
+import 'who_am_i_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -408,6 +409,20 @@ class _HomeScreenState extends State<HomeScreen>
     });
   }
 
+  /// Your best "Who am I?" score (saved on this phone).
+  late Future<int> _whoBest = WhoAmIBest.load();
+
+  /// 🕵️ "Who am I?" puzzles: guess from clues.
+  Future<void> _openWhoAmI() async {
+    _voice.stop();
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const WhoAmIScreen()));
+    if (!mounted) return;
+    setState(() {
+      _whoBest = WhoAmIBest.load();
+    });
+  }
+
   /// Today's "Did you know?" fact (from the Library's lessons).
   late final Future<FunFact?> _funFact = _loadFunFact();
 
@@ -532,6 +547,12 @@ class _HomeScreenState extends State<HomeScreen>
                     best: snapshot.data ?? 0,
                     onTap: _openSpeedRound,
                   ),
+                ),
+                const SizedBox(height: 12),
+                FutureBuilder<int>(
+                  future: _whoBest,
+                  builder: (context, snapshot) =>
+                      _WhoAmICard(best: snapshot.data ?? 0, onTap: _openWhoAmI),
                 ),
                 FutureBuilder<FunFact?>(
                   future: _funFact,
@@ -1012,6 +1033,75 @@ class _SpeedRoundCard extends StatelessWidget {
                           : tr('60 seconds · as many as you can'),
                       style: AppTextStyles.cardBody.copyWith(
                         color: AppColors.white.withValues(alpha: 0.75),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.amber,
+                size: 28,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- 🕵️ Who am I? ----------
+
+class _WhoAmICard extends StatelessWidget {
+  const _WhoAmICard({required this.best, required this.onTap});
+
+  final int best;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.indigo,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('who-am-i-card'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Text('🕵️', style: TextStyle(fontSize: 22)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('Who am I?'),
+                      style: AppTextStyles.cardTitle.copyWith(
+                        color: AppColors.white,
+                        fontSize: 17,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      best > 0
+                          ? tr('Guess from clues · your best: {n}', {'n': best})
+                          : tr('Guess the person or place from clues'),
+                      style: AppTextStyles.cardBody.copyWith(
+                        color: AppColors.white.withValues(alpha: 0.8),
                         fontSize: 13,
                       ),
                     ),

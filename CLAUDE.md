@@ -325,9 +325,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
 - OPENING (`splash_screen.dart`, no design): every app start first shows
   the big "जाKnow" logo (`JaKnowLogo(size: 64)`, NOT the app icon picture:
   the user's choice) popping in with a white shine sweeping across the
-  letters, Boojho popping up and the TAGLINE "जानो आज, जीतो कल" / "Know today.
-  Win tomorrow." (`SplashScreen.tagline`; the user wants students to focus
-  on studies and exams) (3.6 s, tap to
+  letters, Boojho popping up and the TAGLINE "चलो जानें कुछ नया" / "Let’s learn
+  something new." (`SplashScreen.tagline`; the user's choice, it replaced
+  "जानो आज, जीतो कल") (3.6 s, tap to
   skip), then fades into Welcome / Class / Home. `JaKnowApp(showSplash:
   false)` skips it in tests.
 - Screens so far: Welcome (`design/1-welcome.png`) → Features

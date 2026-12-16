@@ -14,7 +14,7 @@ import '../widgets/jaknow_logo.dart';
 ///    rising star and "जाKnow") pops in with a bounce;
 /// 2. a soft shine sweeps across it;
 /// 3. Boojho pops up with a bounce;
-/// 4. the tagline "जानो आज, जीतो कल" (Know today. Win tomorrow.) fades in;
+/// 4. the tagline "चलो जानें कुछ नया" (Let’s learn something new.) fades in;
 /// then it fades into [next] (Welcome, Class or Home).
 /// Tapping anywhere skips straight to [next].
 class SplashScreen extends StatefulWidget {
@@ -23,9 +23,9 @@ class SplashScreen extends StatefulWidget {
   /// The screen to open after the animation.
   final Widget next;
 
-  /// JaKnow's tagline: study today, succeed in tomorrow's exams.
-  static const String tagline = 'जानो आज, जीतो कल';
-  static const String taglineEnglish = 'Know today. Win tomorrow.';
+  /// JaKnow's tagline: let's learn something new.
+  static const String tagline = 'चलो जानें कुछ नया';
+  static const String taglineEnglish = 'Let’s learn something new.';
 
   /// How long the whole opening takes.
   static const Duration length = Duration(milliseconds: 3600);

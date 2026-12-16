@@ -30,6 +30,7 @@ import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
 import 'who_am_i_screen.dart';
+import 'quiz_mix_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -423,6 +424,20 @@ class _HomeScreenState extends State<HomeScreen>
     });
   }
 
+  /// Your best Quiz mix score (saved on this phone).
+  late Future<int> _mixBest = QuizMixBest.load();
+
+  /// 🎲 Quiz mix: true or false, put in order, match the pairs.
+  Future<void> _openQuizMix() async {
+    _voice.stop();
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const QuizMixScreen()));
+    if (!mounted) return;
+    setState(() {
+      _mixBest = QuizMixBest.load();
+    });
+  }
+
   /// Today's "Did you know?" fact (from the Library's lessons).
   late final Future<FunFact?> _funFact = _loadFunFact();
 
@@ -553,6 +568,14 @@ class _HomeScreenState extends State<HomeScreen>
                   future: _whoBest,
                   builder: (context, snapshot) =>
                       _WhoAmICard(best: snapshot.data ?? 0, onTap: _openWhoAmI),
+                ),
+                const SizedBox(height: 12),
+                FutureBuilder<int>(
+                  future: _mixBest,
+                  builder: (context, snapshot) => _QuizMixCard(
+                    best: snapshot.data ?? 0,
+                    onTap: _openQuizMix,
+                  ),
                 ),
                 FutureBuilder<FunFact?>(
                   future: _funFact,
@@ -1102,6 +1125,77 @@ class _WhoAmICard extends StatelessWidget {
                           : tr('Guess the person or place from clues'),
                       style: AppTextStyles.cardBody.copyWith(
                         color: AppColors.white.withValues(alpha: 0.8),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.amber,
+                size: 28,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- 🎲 Quiz mix ----------
+
+class _QuizMixCard extends StatelessWidget {
+  const _QuizMixCard({required this.best, required this.onTap});
+
+  final int best;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.success,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('quiz-mix-card'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Text('🎲', style: TextStyle(fontSize: 22)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('Quiz mix'),
+                      style: AppTextStyles.cardTitle.copyWith(
+                        color: AppColors.white,
+                        fontSize: 17,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      best > 0
+                          ? tr('True/false, timelines, pairs · best: {n}', {
+                              'n': best,
+                            })
+                          : tr('True or false, timelines, match the pairs'),
+                      style: AppTextStyles.cardBody.copyWith(
+                        color: AppColors.white.withValues(alpha: 0.85),
                         fontSize: 13,
                       ),
                     ),

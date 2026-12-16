@@ -216,6 +216,8 @@ void main() {
       await settle(tester);
       expect(find.text('You’re #1 this week · 40 XP'), findsOneWidget);
 
+      await tester.ensureVisible(find.text('Leaderboard'));
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.text('Leaderboard'));
       await settle(tester);
       expect(find.text('Neha D. (you)'), findsOneWidget);

@@ -48,6 +48,8 @@ void main() {
       MaterialApp(theme: AppTheme.light, home: const HomeScreen()),
     );
     await tester.pump();
+    await tester.ensureVisible(find.text('Current affairs'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Current affairs'));
     await settle(tester);
     expect(find.text('0 of 5 read'), findsOneWidget);

@@ -280,6 +280,36 @@ const Map<String, String> hindiWords = {
   'Play again': 'फिर खेलें',
   'Done': 'हो गया',
 
+  // ---------- Quiz mix ----------
+  'Quiz mix': 'मिक्स क्विज़',
+  'True/false, timelines, pairs · best: {n}':
+      'सही/ग़लत, क्रम, जोड़े · बेस्ट: {n}',
+  'True or false, timelines, match the pairs':
+      'सही या ग़लत, घटनाओं का क्रम, जोड़े मिलाओ',
+  'Leave Quiz mix': 'मिक्स क्विज़ से बाहर निकलें',
+  '{n} of {total}': '{n} / {total}',
+  'TRUE OR FALSE?': 'सही या ग़लत?',
+  'PUT IN ORDER': 'सही क्रम में लगाओ',
+  'MATCH THE PAIRS': 'जोड़े मिलाओ',
+  'Perfect! Full marks!': 'शानदार! पूरे अंक!',
+  'You got {n} points. Look at the right answers!':
+      'तुम्हें {n} अंक मिले। सही जवाब देखो!',
+  'Next': 'आगे',
+  'Play again for a new mix!': 'नए मिक्स के लिए फिर खेलो!',
+  'A new best! You are on fire. 🔥': 'नया रिकॉर्ड! तुम तो छा गए। 🔥',
+  'Quiz mix is practice: no XP, just fun.':
+      'मिक्स क्विज़ अभ्यास है: कोई XP नहीं, बस मज़ा।',
+  '✅ True': '✅ सही',
+  '❌ False': '❌ ग़लत',
+  'Correct! +10': 'बिल्कुल सही! +10',
+  'Not this time': 'इस बार नहीं',
+  'The years show the right order.': 'साल देखकर सही क्रम समझो।',
+  'Tap the events from OLDEST to NEWEST.':
+      'घटनाओं को सबसे पुरानी से सबसे नई तक टैप करो।',
+  'Check my order': 'मेरा क्रम जाँचो',
+  'All matched! Mistakes: {n}': 'सब मिल गए! ग़लतियाँ: {n}',
+  'Tap one on the left, then its partner on the right.':
+      'बाईं ओर एक चुनो, फिर दाईं ओर उसका जोड़ीदार।',
   // ---------- Who am I? ----------
   'Who am I?': 'मैं कौन हूँ?',
   'WHO AM I?': 'मैं कौन हूँ?',

@@ -418,8 +418,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
-  1 Who am I? (done), 2 new quiz types (true/false, order events, match
-  pairs), 3 This day in history, 4 map games, 5 lesson stories, 6 news →
+  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history, 4 map games, 5 lesson stories, 6 news →
   related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
@@ -428,6 +427,15 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   bonus fact). A round = 5 random puzzles; points 40/30/20/10 by clues seen
   (`whoAmIPoints`), wrong = 0; Boojho says the answer + fact. Practice only
   (no XP); best score on the phone (`WhoAmIBest`).
+- QUIZ MIX (`quiz_mix_screen.dart`, Home's green "🎲 Quiz mix" card under
+  Who am I?): `lib/data/quiz_mix.dart` (English + Hindi, own words):
+  `trueFalseQuestions` (32; explanation starts True/False, सही/ग़लत),
+  `timelineSets` (12 × 4 events, OLDEST FIRST in the list; tap oldest →
+  newest, tap a number again to take it back), `matchSets` (12 × 4 pairs;
+  tap left then right). A round (`quizMixRound`): TF, TF, timeline, TF,
+  match, TF = 80 points (TF 10; timeline 5 per right place; match 20 − 5 per
+  wrong try). Practice only; best on the phone (`QuizMixBest`). Home is
+  long now: tests `ensureVisible` cards before tapping.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

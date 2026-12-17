@@ -419,7 +419,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
   1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories (done), 6 news →
-  related lesson (done), 7 challenge a friend on WhatsApp, 8 weekly leagues +
+  related lesson (done), 7 challenge a friend on WhatsApp (done), 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
@@ -486,6 +486,19 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   only, if its score ≥ `newsFinderMinScore` (150; lower gave silly matches).
   No match = no section (better than a wrong lesson). Tuned on 40 real
   headlines (`test/news_links_test.dart`). Ids work in Hindi too.
+- CHALLENGE A FRIEND (`challenge_screen.dart`, Home's WhatsApp-green
+  "⚔️ Challenge a friend" card under the map game; NO server, NO login):
+  `lib/data/challenge.dart`. `Challenge(seed, score, seconds)` ↔ a 9-letter
+  CODE (`code` / `fromCode`, Crockford letters, last letter = check for
+  typos; plain sums not bit shifts so it works on web). `challengeQuestions
+  (seed)` = 5 questions from `challengeCourseIds` (GK + Bharat Ko Jano, the
+  finished courses; NEVER reorder, add new ones at the END) with answers
+  shuffled by the same Random, so a code gives the same questions (also in
+  Hindi). Play (timer counts up, 0.9 s green/red then next) → code + "Send
+  on WhatsApp" (`ChallengeScreen.openLink` of `https://wa.me/?text=…`,
+  tests replace it) / "Copy the message". Friend: "I have a code" → same
+  questions → `challengeWinner` (more right, then faster; tie) → "Tell
+  your friend on WhatsApp". Practice only: no XP. `AppColors.whatsApp`.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

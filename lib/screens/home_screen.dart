@@ -34,6 +34,7 @@ import 'who_am_i_screen.dart';
 import 'quiz_mix_screen.dart';
 import 'on_this_day_screen.dart';
 import 'map_game_screen.dart';
+import 'challenge_screen.dart';
 import 'story_screen.dart';
 import '../data/chat_stories.dart';
 import 'chat_story_screen.dart';
@@ -465,6 +466,12 @@ class _HomeScreenState extends State<HomeScreen>
     });
   }
 
+  Future<void> _openChallenge() async {
+    _voice.stop();
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const ChallengeScreen()));
+  }
+
   /// Today's "Did you know?" fact (from the Library's lessons).
   late final Future<FunFact?> _funFact = _loadFunFact();
 
@@ -657,6 +664,8 @@ class _HomeScreenState extends State<HomeScreen>
                     onTap: _openMapGame,
                   ),
                 ),
+                const SizedBox(height: 12),
+                _ChallengeCard(onTap: _openChallenge),
                 FutureBuilder<FunFact?>(
                   future: _funFact,
                   builder: (context, snapshot) {
@@ -1355,6 +1364,72 @@ class _MapGameCard extends StatelessWidget {
               const Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.ink,
+                size: 28,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- ⚔️ Challenge a friend ----------
+
+class _ChallengeCard extends StatelessWidget {
+  const _ChallengeCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.whatsApp,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('challenge-card'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Text('⚔️', style: TextStyle(fontSize: 22)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('Challenge a friend'),
+                      style: AppTextStyles.cardTitle.copyWith(
+                        color: AppColors.white,
+                        fontSize: 17,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      tr('Beat your friends on WhatsApp'),
+                      style: AppTextStyles.cardBody.copyWith(
+                        color: AppColors.white.withValues(alpha: 0.85),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.white,
                 size: 28,
               ),
             ],

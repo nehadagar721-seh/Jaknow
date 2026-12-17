@@ -20,6 +20,7 @@ class AppColors {
   static const Color success = Color(0xFF0B6B45); // right answer
   static const Color successLight = Color(0xFFDDF3E8);
   static const Color errorLight = Color(0xFFFBE4E2); // wrong answer
+  static const Color whatsApp = Color(0xFF1FA855); // challenge a friend
   static const Color track = Color(0xFFE8E0CC); // empty part of a progress bar
   static const Color amberLight = Color(0xFFFFF1C9); // "Remember" boxes
   static const Color silver = Color(0xFFB8BCC8); // leaderboard 2nd place

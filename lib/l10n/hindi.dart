@@ -638,4 +638,10 @@ const Map<String, String> hindiWords = {
   'Reminders': 'रिमाइंडर',
   'A reminder from Boojho when you miss 2 days':
       'जब तुम 2 दिन न आओ, तो बूझो की ओर से याद दिलाना',
+  'Read aloud': 'पढ़कर सुनाओ',
+  'Close': 'बंद करो',
+  'Take the quiz': 'क्विज़ दो',
+  'Tap to continue': 'आगे बढ़ने के लिए टैप करो',
+  '📖 STORIES · YOU WERE THERE': '📖 कहानियाँ · तुम वहाँ थे',
+  '📖 Watch as a story': '📖 कहानी की तरह देखो',
 };

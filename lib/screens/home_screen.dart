@@ -34,6 +34,8 @@ import 'who_am_i_screen.dart';
 import 'quiz_mix_screen.dart';
 import 'on_this_day_screen.dart';
 import 'map_game_screen.dart';
+import 'story_screen.dart';
+import '../data/stories.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -487,6 +489,50 @@ class _HomeScreenState extends State<HomeScreen>
     _refreshRank();
   }
 
+  /// 📖 Which "You were there" stories this phone has watched.
+  late Future<Set<String>> _seenStories = SeenStories.load();
+
+  Future<void> _openStory(Story story) async {
+    _voice.stop();
+    final result = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => StoryScreen(
+          title: story.title,
+          slides: story.slides,
+          colour: story.colour,
+          storyId: story.id,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      _seenStories = SeenStories.load();
+    });
+    if (result == 'lesson') await _openLessonById(story.lessonId);
+  }
+
+  /// Opens a lesson from anywhere in the Library, found by its id.
+  Future<void> _openLessonById(String id) async {
+    List<Course> courses;
+    try {
+      courses = await LibraryService.instance.courses();
+    } catch (_) {
+      courses = coursesInLanguage(builtInCourses);
+    }
+    for (final course in courses) {
+      final i = course.lessons.indexWhere((l) => l.id == id);
+      if (i < 0) continue;
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => LessonScreen(lessons: course.lessons, index: i),
+        ),
+      );
+      _refreshRank();
+      return;
+    }
+  }
+
   /// Your place on this week's leaderboard (for the 🏆 card).
   late Future<LeaderboardEntry?> _myRank = _loadRank();
 
@@ -553,7 +599,15 @@ class _HomeScreenState extends State<HomeScreen>
                   tr('Ready to sharpen your mind?'),
                   style: AppTextStyles.display.copyWith(fontSize: 24.5),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
+                FutureBuilder<Set<String>>(
+                  future: _seenStories,
+                  builder: (context, snapshot) => _StoriesRow(
+                    seen: snapshot.data ?? const {},
+                    onOpen: _openStory,
+                  ),
+                ),
+                const SizedBox(height: 12),
                 _StreakCard(
                   days: _streakDays,
                   goal: _dailyGoal,
@@ -1372,6 +1426,119 @@ class _OnThisDayCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- 📖 Stories ----------
+
+/// A row of round story circles, like on social apps. Unwatched stories
+/// come first, with a coloured ring; watched ones get a grey ring.
+class _StoriesRow extends StatelessWidget {
+  const _StoriesRow({required this.seen, required this.onOpen});
+
+  final Set<String> seen;
+  final ValueChanged<Story> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final ordered = [
+      ...stories.where((s) => !seen.contains(s.id)),
+      ...stories.where((s) => seen.contains(s.id)),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr('📖 STORIES · YOU WERE THERE'),
+          style: AppTextStyles.label.copyWith(
+            color: AppColors.indigo,
+            fontSize: 12,
+            letterSpacing: 1.1,
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 104,
+          child: ListView.separated(
+            key: const Key('stories-row'),
+            scrollDirection: Axis.horizontal,
+            itemCount: ordered.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) {
+              final story = ordered[i];
+              return _StoryCircle(
+                story: story,
+                seen: seen.contains(story.id),
+                onTap: () => onOpen(story),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StoryCircle extends StatelessWidget {
+  const _StoryCircle({
+    required this.story,
+    required this.seen,
+    required this.onTap,
+  });
+
+  final Story story;
+  final bool seen;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      key: Key('story-${story.id}'),
+      onTap: onTap,
+      child: SizedBox(
+        width: 72,
+        child: Column(
+          children: [
+            Container(
+              width: 66,
+              height: 66,
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: seen
+                    ? null
+                    : const LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomLeft,
+                        colors: [AppColors.amber, AppColors.indigo],
+                      ),
+                color: seen ? AppColors.cardBorder : null,
+              ),
+              child: Container(
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.white,
+                ),
+                alignment: Alignment.center,
+                child: Text(story.emoji, style: const TextStyle(fontSize: 28)),
+              ),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              story.title,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.bodyMuted.copyWith(
+                fontSize: 11,
+                height: 1.2,
+                color: seen ? AppColors.muted : AppColors.ink,
+              ),
+            ),
+          ],
         ),
       ),
     );

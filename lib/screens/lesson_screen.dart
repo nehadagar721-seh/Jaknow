@@ -9,6 +9,8 @@ import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho.dart';
 import 'quiz_screen.dart';
+import 'story_screen.dart';
+import '../data/stories.dart';
 import '../l10n/language.dart';
 
 /// The reading mode last chosen ("Full read" or not). Kept while the app is
@@ -151,6 +153,23 @@ class _LessonScreenState extends State<LessonScreen>
     }
   }
 
+  /// 📖 The lesson as tap-through slides; its last slide can start the quiz.
+  Future<void> _watchStory() async {
+    _voice.stop();
+    final result = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => StoryScreen(
+          title: _lesson.title,
+          slides: storyFromLesson(_lesson),
+          colour: widget.index,
+          showLesson: false,
+          showQuiz: _lesson.quiz.isNotEmpty,
+        ),
+      ),
+    );
+    if (result == 'quiz' && mounted) await _takeQuiz();
+  }
+
   Future<void> _takeQuiz() async {
     _voice.stop();
     final score = await Navigator.of(context).push<int>(
@@ -284,6 +303,8 @@ class _LessonScreenState extends State<LessonScreen>
                           onChanged: _setFullRead,
                         ),
                       ],
+                      const SizedBox(height: 10),
+                      _WatchStoryButton(onTap: _watchStory),
                       const SizedBox(height: 16),
                       ValueListenableBuilder<bool>(
                         valueListenable: _voice.isSpeaking,
@@ -712,6 +733,36 @@ class _FullRead extends StatelessWidget {
             const SizedBox(height: 16),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// "📖 Watch as a story" under the lesson's title.
+class _WatchStoryButton extends StatelessWidget {
+  const _WatchStoryButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.indigo,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('watch-story'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Text(
+            tr('📖 Watch as a story'),
+            style: AppTextStyles.cardTitle.copyWith(
+              color: AppColors.white,
+              fontSize: 14,
+            ),
+          ),
+        ),
       ),
     );
   }

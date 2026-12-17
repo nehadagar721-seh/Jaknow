@@ -418,7 +418,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
-  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories, 6 news →
+  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories (done), 6 news →
   related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
@@ -459,6 +459,17 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   English + Hindi; no capital question for shared Chandigarh). Round = 8
   states, 10 points each; pinch to zoom (InteractiveViewer). Practice only;
   best on the phone (`MapGameBest`).
+- STORIES (`story_screen.dart`, `lib/data/stories.dart`): tap-through
+  slides like social-app stories (bars on top; tap right = next, left =
+  back; speaker = Boojho reads each slide; last slide pops 'lesson' or
+  'quiz'). Home's "📖 STORIES · YOU WERE THERE" row (under "Ready to sharpen
+  your mind?") shows `stories`: 10 hand-written "You were there" stories
+  (English + Hindi, own words, 6 slides, each linked to a real `lessonId`:
+  Mohenjo-daro, Kalinga, Vijayanagara, 1857, Salt March, Constitution,
+  1947, Chandrayaan-3, monsoon, Neeraj Chopra). Watched ones (`SeenStories`,
+  on the phone) get a grey ring and move to the end. Every lesson has
+  "📖 Watch as a story" (`storyFromLesson`: title, key points, Remember),
+  whose last slide starts the lesson quiz.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

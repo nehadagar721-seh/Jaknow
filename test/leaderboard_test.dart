@@ -238,6 +238,8 @@ void main() {
       );
       await settle(tester);
       // Learn → Library → the course → "Continue" at lesson 2.
+      await tester.ensureVisible(find.text('Learn topics'));
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.text('Learn topics'));
       await settle(tester);
       // This test user is in Class 10, so the Class 6 course is in Explore.

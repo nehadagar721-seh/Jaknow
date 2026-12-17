@@ -418,7 +418,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
-  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history, 4 map games, 5 lesson stories, 6 news →
+  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games, 5 lesson stories, 6 news →
   related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
@@ -436,6 +436,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   match, TF = 80 points (TF 10; timeline 5 per right place; match 20 − 5 per
   wrong try). Practice only; best on the phone (`QuizMixBest`). Home is
   long now: tests `ensureVisible` cards before tapping.
+- ON THIS DAY (`on_this_day_screen.dart`, Home's white "📅 ON THIS DAY ·
+  17 December" card under the fun fact): `lib/data/on_this_day.dart`
+  `historyEvents` (~70 REAL events, one per date, English + Hindi, own
+  words; the text never contains the year, because the year is the
+  question). `historyFor(indiaToday())` = today's event, else the next one
+  coming up ("📅 COMING UP"). Guess the year from 4 (`yearChoices`, never in
+  the future), Boojho says the year + "N years ago", then "MORE IN <month>".
+  Only add dates you are sure of. No XP.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

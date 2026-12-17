@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/daily_quiz.dart';
 import '../data/fun_fact.dart';
+import '../data/on_this_day.dart';
 import '../data/hindi/hindi_content.dart';
 import '../data/library.dart';
 import '../data/study_levels.dart';
@@ -31,6 +32,7 @@ import 'quiz_screen.dart';
 import 'speed_round_screen.dart';
 import 'who_am_i_screen.dart';
 import 'quiz_mix_screen.dart';
+import 'on_this_day_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -438,6 +440,13 @@ class _HomeScreenState extends State<HomeScreen>
     });
   }
 
+  /// 📅 On this day in history: guess the year.
+  void _openOnThisDay() {
+    _voice.stop();
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const OnThisDayScreen()));
+  }
+
   /// Today's "Did you know?" fact (from the Library's lessons).
   late final Future<FunFact?> _funFact = _loadFunFact();
 
@@ -595,6 +604,8 @@ class _HomeScreenState extends State<HomeScreen>
                     );
                   },
                 ),
+                const SizedBox(height: 12),
+                _OnThisDayCard(onTap: _openOnThisDay),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -1206,6 +1217,67 @@ class _QuizMixCard extends StatelessWidget {
                 Icons.chevron_right_rounded,
                 color: AppColors.amber,
                 size: 28,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- 📅 On this day ----------
+
+class _OnThisDayCard extends StatelessWidget {
+  const _OnThisDayCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final found = historyFor(indiaToday());
+    final e = found.event;
+    return Material(
+      color: AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: const BorderSide(color: AppColors.cardBorder, width: 1.2),
+      ),
+      child: InkWell(
+        key: const Key('on-this-day-card'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${found.isToday ? tr('📅 ON THIS DAY') : tr('📅 COMING UP')} · '
+                '${dayAndMonth(e.month, e.day)}',
+                style: AppTextStyles.label.copyWith(
+                  color: AppColors.indigo,
+                  fontSize: 12.5,
+                  letterSpacing: 1.1,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                e.text,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.cardTitle.copyWith(
+                  fontSize: 15.5,
+                  height: 1.3,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  tr('Guess the year →'),
+                  style: AppTextStyles.link.copyWith(fontSize: 14.5),
+                ),
               ),
             ],
           ),

@@ -280,6 +280,16 @@ const Map<String, String> hindiWords = {
   'Play again': 'फिर खेलें',
   'Done': 'हो गया',
 
+  // ---------- On this day ----------
+  'On this day': 'आज के दिन',
+  '📅 ON THIS DAY': '📅 आज के दिन',
+  '📅 COMING UP': '📅 आने वाला दिन',
+  'Guess the year →': 'साल पहचानो →',
+  'IN WHICH YEAR DID THIS HAPPEN?': 'यह किस साल हुआ था?',
+  'Yes! It was {year}.': 'हाँ! यह {year} में हुआ था।',
+  'It was {year}.': 'यह {year} में हुआ था।',
+  'That is {n} years ago.': 'यानी {n} साल पहले।',
+  'MORE IN {month}': '{month} में और',
   // ---------- Quiz mix ----------
   'Quiz mix': 'मिक्स क्विज़',
   'True/false, timelines, pairs · best: {n}':

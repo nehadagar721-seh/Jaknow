@@ -419,7 +419,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
   1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories (done), 6 news →
-  related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
+  related lesson (done), 7 challenge a friend on WhatsApp, 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
@@ -476,6 +476,16 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   Every lesson also has "📖 Watch as a story" (`story_screen.dart`
   tap-through slides, `storyFromLesson`: title, key points, Remember),
   whose last slide starts the lesson quiz.
+- NEWS → LESSON (`lib/data/news_links.dart` `lessonsForNews`): each news
+  story sheet shows "📚 LEARN THE BACKGROUND" with up to 2 lessons (tap =
+  close the sheet, open `LessonScreen`). `newsTopics` = hand-picked news
+  words (whole words/phrases: ISRO, G20, FTA, GST, IPL, tiger…) → lesson
+  ids, best first; headline words before summary words; `notIn` skips a
+  category (Sri Lanka in Sports ≠ neighbours); `headlineOnly` for common
+  words (law, act, assembly). Then Boojho's `LessonFinder` on the HEADLINE
+  only, if its score ≥ `newsFinderMinScore` (150; lower gave silly matches).
+  No match = no section (better than a wrong lesson). Tuned on 40 real
+  headlines (`test/news_links_test.dart`). Ids work in Hindi too.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

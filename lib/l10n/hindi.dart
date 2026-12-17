@@ -649,4 +649,5 @@ const Map<String, String> hindiWords = {
   'Real fact · Boojho': 'सच्ची बात · बूझो',
   'Boojho is typing…': 'बूझो लिख रहा है…',
   'typing…': 'लिख रहे हैं…',
+  '📚 LEARN THE BACKGROUND': '📚 पृष्ठभूमि समझो',
 };

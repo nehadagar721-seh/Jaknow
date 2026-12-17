@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/daily_quiz.dart';
+import '../data/hindi/hindi_content.dart';
+import '../data/library.dart';
+import '../data/news_links.dart';
+import '../services/lesson_finder.dart';
+import '../services/library_service.dart';
+import 'lesson_screen.dart';
 import '../data/news_stories.dart';
 import '../data/quiz_questions.dart';
 import '../services/backend.dart';
@@ -89,6 +95,40 @@ class _NewsScreenState extends State<NewsScreen>
   void initState() {
     super.initState();
     _load();
+    _loadCourses();
+  }
+
+  /// The Library, to find the lessons behind each story (📚).
+  List<Course> _courses = coursesInLanguage(builtInCourses);
+
+  Future<void> _loadCourses() async {
+    try {
+      final courses = await LibraryService.instance.courses();
+      if (mounted && courses.isNotEmpty) {
+        setState(() {
+          _courses = courses;
+        });
+      }
+    } catch (_) {
+      // Keep the built-in lessons.
+    }
+  }
+
+  List<LessonMatch> _lessonsFor(NewsStory story) => lessonsForNews(
+    headline: story.headline,
+    summary: story.paragraphs.join(' '),
+    category: story.category,
+    courses: _courses,
+  );
+
+  Future<void> _openLesson(LessonMatch match) async {
+    _voice.stop();
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            LessonScreen(lessons: match.course.lessons, index: match.index),
+      ),
+    );
   }
 
   Future<void> _loadSaved() async {
@@ -202,6 +242,11 @@ class _NewsScreenState extends State<NewsScreen>
                 Navigator.of(context).pop(); // close the story first
                 _quizMe(story);
               },
+        lessons: _lessonsFor(story),
+        onLesson: (match) {
+          Navigator.of(context).pop(); // close the story first
+          _openLesson(match);
+        },
       ),
     );
     _voice.stop();
@@ -861,7 +906,13 @@ class _StorySheet extends StatelessWidget {
     required this.onQuiz,
     this.saved = false,
     this.onSave,
+    this.lessons = const [],
+    this.onLesson,
   });
+
+  /// 📚 The lessons that explain this story (may be empty).
+  final List<LessonMatch> lessons;
+  final ValueChanged<LessonMatch>? onLesson;
 
   final NewsStory story;
   final Animation<double> animation;
@@ -965,6 +1016,27 @@ class _StorySheet extends StatelessWidget {
             _FullStoryLink(source: story.source, url: url),
             const SizedBox(height: 12),
           ],
+          if (lessons.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              tr('📚 LEARN THE BACKGROUND'),
+              style: AppTextStyles.label.copyWith(
+                color: AppColors.indigo,
+                fontSize: 12,
+                letterSpacing: 1.1,
+              ),
+            ),
+            const SizedBox(height: 8),
+            for (var i = 0; i < lessons.length; i++) ...[
+              _LessonLink(
+                key: Key('news-lesson-$i'),
+                match: lessons[i],
+                onTap: () => onLesson?.call(lessons[i]),
+              ),
+              const SizedBox(height: 8),
+            ],
+            const SizedBox(height: 8),
+          ],
           const SizedBox(height: 8),
           Row(
             children: [
@@ -995,6 +1067,66 @@ class _StorySheet extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 📚 A lesson that explains the story: its title and course.
+class _LessonLink extends StatelessWidget {
+  const _LessonLink({super.key, required this.match, required this.onTap});
+
+  final LessonMatch match;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: AppColors.cardBorder, width: 1.2),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.indigo.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text('📖', style: TextStyle(fontSize: 19)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      match.lesson.title,
+                      style: AppTextStyles.cardTitle.copyWith(fontSize: 15),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      match.course.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.indigo),
+            ],
+          ),
+        ),
       ),
     );
   }

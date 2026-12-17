@@ -644,4 +644,9 @@ const Map<String, String> hindiWords = {
   'Tap to continue': 'आगे बढ़ने के लिए टैप करो',
   '📖 STORIES · YOU WERE THERE': '📖 कहानियाँ · तुम वहाँ थे',
   '📖 Watch as a story': '📖 कहानी की तरह देखो',
+  'YOUR REPLY': 'तुम्हारा जवाब',
+  'Story finished! 🎉': 'कहानी पूरी हुई! 🎉',
+  'Real fact · Boojho': 'सच्ची बात · बूझो',
+  'Boojho is typing…': 'बूझो लिख रहा है…',
+  'typing…': 'लिख रहे हैं…',
 };

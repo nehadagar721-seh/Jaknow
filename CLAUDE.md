@@ -459,16 +459,22 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   English + Hindi; no capital question for shared Chandigarh). Round = 8
   states, 10 points each; pinch to zoom (InteractiveViewer). Practice only;
   best on the phone (`MapGameBest`).
-- STORIES (`story_screen.dart`, `lib/data/stories.dart`): tap-through
-  slides like social-app stories (bars on top; tap right = next, left =
-  back; speaker = Boojho reads each slide; last slide pops 'lesson' or
-  'quiz'). Home's "📖 STORIES · YOU WERE THERE" row (under "Ready to sharpen
-  your mind?") shows `stories`: 10 hand-written "You were there" stories
-  (English + Hindi, own words, 6 slides, each linked to a real `lessonId`:
-  Mohenjo-daro, Kalinga, Vijayanagara, 1857, Salt March, Constitution,
-  1947, Chandrayaan-3, monsoon, Neeraj Chopra). Watched ones (`SeenStories`,
-  on the phone) get a grey ring and move to the end. Every lesson has
-  "📖 Watch as a story" (`storyFromLesson`: title, key points, Remember),
+- STORIES. Home's "📖 STORIES · YOU WERE THERE" row (round circles under
+  "Ready to sharpen your mind?") opens CHAT STORIES (the user's choice from
+  a sample of chat / comic / you decide, `design/story-styles-sample.png`):
+  `chat_story_screen.dart` + `lib/data/chat_stories.dart` `chatStories`
+  (10, English + Hindi with the SAME lines in the same order, own words; a
+  made-up person, real events: Ram Singh 1857, Sindhu Mohenjo-daro,
+  Ashoka's scribe, Vijayanagara horse trader, Salt March, Constitution
+  reporter, midnight 1947, Chandrayaan-3, monsoon farmer, Neeraj Chopra).
+  Lines: `ChatLine.day` (date chip), `.them` (message after "typing…",
+  `ChatStoryScreen.typingTime`), `.choice` (2 `ChatOption`s: your tap is
+  sent as your bubble, they answer THAT reply), `.fact` (Boojho's "Real
+  fact" card with a speaker). End: "Read the lesson →" pops 'lesson' and
+  Home opens `lessonId`. Watched ids (`SeenStories` in `story_screen.dart`,
+  on the phone) get a grey ring and move to the end.
+  Every lesson also has "📖 Watch as a story" (`story_screen.dart`
+  tap-through slides, `storyFromLesson`: title, key points, Remember),
   whose last slide starts the lesson quiz.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats

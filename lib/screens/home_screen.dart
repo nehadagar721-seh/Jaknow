@@ -35,7 +35,8 @@ import 'quiz_mix_screen.dart';
 import 'on_this_day_screen.dart';
 import 'map_game_screen.dart';
 import 'story_screen.dart';
-import '../data/stories.dart';
+import '../data/chat_stories.dart';
+import 'chat_story_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -492,17 +493,10 @@ class _HomeScreenState extends State<HomeScreen>
   /// 📖 Which "You were there" stories this phone has watched.
   late Future<Set<String>> _seenStories = SeenStories.load();
 
-  Future<void> _openStory(Story story) async {
+  Future<void> _openStory(ChatStory story) async {
     _voice.stop();
     final result = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        builder: (_) => StoryScreen(
-          title: story.title,
-          slides: story.slides,
-          colour: story.colour,
-          storyId: story.id,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => ChatStoryScreen(story: story)),
     );
     if (!mounted) return;
     setState(() {
@@ -1440,13 +1434,13 @@ class _StoriesRow extends StatelessWidget {
   const _StoriesRow({required this.seen, required this.onOpen});
 
   final Set<String> seen;
-  final ValueChanged<Story> onOpen;
+  final ValueChanged<ChatStory> onOpen;
 
   @override
   Widget build(BuildContext context) {
     final ordered = [
-      ...stories.where((s) => !seen.contains(s.id)),
-      ...stories.where((s) => seen.contains(s.id)),
+      ...chatStories.where((s) => !seen.contains(s.id)),
+      ...chatStories.where((s) => seen.contains(s.id)),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1489,7 +1483,7 @@ class _StoryCircle extends StatelessWidget {
     required this.onTap,
   });
 
-  final Story story;
+  final ChatStory story;
   final bool seen;
   final VoidCallback onTap;
 

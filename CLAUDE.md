@@ -418,7 +418,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `shared_preferences` (`SpeedBest`; tests call
   `SharedPreferences.setMockInitialValues({})`).
 - MORE FUN (the user's choice, done one step at a time, in this order):
-  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games, 5 lesson stories, 6 news →
+  1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories, 6 news →
   related lesson, 7 challenge a friend on WhatsApp, 8 weekly leagues +
   class/school leagues.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
@@ -444,6 +444,21 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   coming up ("📅 COMING UP"). Guess the year from 4 (`yearChoices`, never in
   the future), Boojho says the year + "N years ago", then "MORE IN <month>".
   Only add dates you are sure of. No XP.
+- MAP GAME (`map_game_screen.dart`, Home's amber "🗺️ Map game" card under
+  Quiz mix): `lib/data/india_map.dart` is GENERATED (don't edit) from the
+  DataMeet India community state map (github.com/datameet/maps,
+  States/Admin2, CC BY 4.0, follows INDIA'S OFFICIAL BOUNDARY: all of J&K,
+  Ladakh with Gilgit-Baltistan and Aksai Chin), borders simplified with
+  shapely (tolerance 0.035°), 36 states/UTs, labels from the simplified
+  shapes. Credit `MapGameScreen.credit` is shown under the map (licence).
+  Never use a map with another boundary. `widgets/india_map.dart`:
+  `IndiaMap` (CustomPaint, colours + names per state, tap → state key),
+  `stateAt` (smallest area first, so tiny states beat big neighbours; a
+  tap within 12 map units of a border counts). `lib/data/map_quiz.dart`
+  `mapPlaces` (28 states + J&K + Ladakh; capital / famous place / culture,
+  English + Hindi; no capital question for shared Chandigarh). Round = 8
+  states, 10 points each; pinch to zoom (InteractiveViewer). Practice only;
+  best on the phone (`MapGameBest`).
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

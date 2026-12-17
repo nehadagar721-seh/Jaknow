@@ -280,6 +280,22 @@ const Map<String, String> hindiWords = {
   'Play again': 'फिर खेलें',
   'Done': 'हो गया',
 
+  // ---------- Map game ----------
+  'Map game': 'नक्शा खेल',
+  'Tap the right state · your best: {n}':
+      'सही राज्य पर टैप करो · तुम्हारा बेस्ट: {n}',
+  'Find states on India’s map': 'भारत के नक्शे पर राज्य खोजो',
+  'Leave map game': 'नक्शा खेल से बाहर निकलें',
+  'Right!': 'सही!',
+  'That’s {state}.': 'यह {state} है।',
+  'Play again for new states!': 'नए राज्यों के लिए फिर खेलो!',
+  'Pinch to zoom in on small states.':
+      'छोटे राज्यों के लिए दो उँगलियों से ज़ूम करो।',
+  'A new best! You know India’s map really well. 🗺️':
+      'नया रिकॉर्ड! तुम भारत का नक्शा बहुत अच्छे से जानते हो। 🗺️',
+  '{n} of {total} found': '{total} में से {n} खोजे',
+  'The map game is practice: no XP, just fun.':
+      'नक्शा खेल अभ्यास है: कोई XP नहीं, बस मज़ा।',
   // ---------- On this day ----------
   'On this day': 'आज के दिन',
   '📅 ON THIS DAY': '📅 आज के दिन',

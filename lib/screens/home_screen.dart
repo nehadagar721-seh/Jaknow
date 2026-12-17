@@ -33,6 +33,7 @@ import 'speed_round_screen.dart';
 import 'who_am_i_screen.dart';
 import 'quiz_mix_screen.dart';
 import 'on_this_day_screen.dart';
+import 'map_game_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -447,6 +448,20 @@ class _HomeScreenState extends State<HomeScreen>
         .push(MaterialPageRoute(builder: (_) => const OnThisDayScreen()));
   }
 
+  /// Your best map game score (saved on this phone).
+  late Future<int> _mapBest = MapGameBest.load();
+
+  /// 🗺️ Map game: tap the right state.
+  Future<void> _openMapGame() async {
+    _voice.stop();
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const MapGameScreen()));
+    if (!mounted) return;
+    setState(() {
+      _mapBest = MapGameBest.load();
+    });
+  }
+
   /// Today's "Did you know?" fact (from the Library's lessons).
   late final Future<FunFact?> _funFact = _loadFunFact();
 
@@ -584,6 +599,14 @@ class _HomeScreenState extends State<HomeScreen>
                   builder: (context, snapshot) => _QuizMixCard(
                     best: snapshot.data ?? 0,
                     onTap: _openQuizMix,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FutureBuilder<int>(
+                  future: _mapBest,
+                  builder: (context, snapshot) => _MapGameCard(
+                    best: snapshot.data ?? 0,
+                    onTap: _openMapGame,
                   ),
                 ),
                 FutureBuilder<FunFact?>(
@@ -1216,6 +1239,74 @@ class _QuizMixCard extends StatelessWidget {
               const Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.amber,
+                size: 28,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- 🗺️ Map game ----------
+
+class _MapGameCard extends StatelessWidget {
+  const _MapGameCard({required this.best, required this.onTap});
+
+  final int best;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.amber,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('map-game-card'),
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Text('🗺️', style: TextStyle(fontSize: 22)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('Map game'),
+                      style: AppTextStyles.cardTitle.copyWith(fontSize: 17),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      best > 0
+                          ? tr('Tap the right state · your best: {n}', {
+                              'n': best,
+                            })
+                          : tr('Find states on India’s map'),
+                      style: AppTextStyles.cardBody.copyWith(
+                        color: AppColors.ink.withValues(alpha: 0.75),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.ink,
                 size: 28,
               ),
             ],

@@ -633,7 +633,17 @@ class _HomeScreenState extends State<HomeScreen>
                   goal: _dailyGoal,
                   onTap: _openQuiz,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 22),
+                Text(
+                  tr('🎮 PLAY'),
+                  key: const Key('play-section'),
+                  style: AppTextStyles.label.copyWith(
+                    color: AppColors.muted,
+                    fontSize: 13,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 FutureBuilder<int>(
                   future: _speedBest,
                   builder: (context, snapshot) => _SpeedRoundCard(
@@ -641,30 +651,81 @@ class _HomeScreenState extends State<HomeScreen>
                     onTap: _openSpeedRound,
                   ),
                 ),
-                const SizedBox(height: 12),
-                FutureBuilder<int>(
-                  future: _whoBest,
-                  builder: (context, snapshot) =>
-                      _WhoAmICard(best: snapshot.data ?? 0, onTap: _openWhoAmI),
+                const SizedBox(height: 10),
+                FutureBuilder<List<int>>(
+                  future: Future.wait([_whoBest, _mixBest, _mapBest]),
+                  builder: (context, snapshot) {
+                    final best = snapshot.data ?? const [0, 0, 0];
+                    String bestOr(int n, String text) =>
+                        n > 0 ? tr('Best: {n}', {'n': n}) : text;
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _PlayTile(
+                                key: const Key('who-am-i-card'),
+                                emoji: '🕵️',
+                                title: tr('Who am I?'),
+                                subtitle: bestOr(
+                                  best[0],
+                                  tr('Guess from clues'),
+                                ),
+                                colour: AppColors.indigo,
+                                onTap: _openWhoAmI,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _PlayTile(
+                                key: const Key('quiz-mix-card'),
+                                emoji: '🎲',
+                                title: tr('Quiz mix'),
+                                subtitle: bestOr(
+                                  best[1],
+                                  tr('True/false and more'),
+                                ),
+                                colour: AppColors.success,
+                                onTap: _openQuizMix,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _PlayTile(
+                                key: const Key('challenge-card'),
+                                emoji: '⚔️',
+                                title: tr('Challenge a friend'),
+                                subtitle: tr('On WhatsApp'),
+                                colour: AppColors.whatsApp,
+                                onTap: _openChallenge,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _PlayTile(
+                                key: const Key('map-game-card'),
+                                emoji: '🗺️',
+                                title: tr('Map game'),
+                                subtitle: bestOr(
+                                  best[2],
+                                  tr('Find the states'),
+                                ),
+                                colour: AppColors.amber,
+                                textColour: AppColors.ink,
+                                onTap: _openMapGame,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
                 ),
-                const SizedBox(height: 12),
-                FutureBuilder<int>(
-                  future: _mixBest,
-                  builder: (context, snapshot) => _QuizMixCard(
-                    best: snapshot.data ?? 0,
-                    onTap: _openQuizMix,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                FutureBuilder<int>(
-                  future: _mapBest,
-                  builder: (context, snapshot) => _MapGameCard(
-                    best: snapshot.data ?? 0,
-                    onTap: _openMapGame,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _ChallengeCard(onTap: _openChallenge),
+                const SizedBox(height: 10),
                 FutureBuilder<FunFact?>(
                   future: _funFact,
                   builder: (context, snapshot) {
@@ -1165,273 +1226,74 @@ class _SpeedRoundCard extends StatelessWidget {
   }
 }
 
-// ---------- 🕵️ Who am I? ----------
+// ---------- 🎮 Play tiles ----------
 
-class _WhoAmICard extends StatelessWidget {
-  const _WhoAmICard({required this.best, required this.onTap});
+/// A small square game tile in the PLAY section (2 per row).
+class _PlayTile extends StatelessWidget {
+  const _PlayTile({
+    super.key,
+    required this.emoji,
+    required this.title,
+    required this.subtitle,
+    required this.colour,
+    this.textColour = AppColors.white,
+    required this.onTap,
+  });
 
-  final int best;
+  final String emoji;
+  final String title;
+  final String subtitle;
+  final Color colour;
+  final Color textColour;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.indigo,
+      color: colour,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
-        key: const Key('who-am-i-card'),
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.white,
-                  shape: BoxShape.circle,
+        child: SizedBox(
+          height: 128,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withValues(alpha: 0.9),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(emoji, style: const TextStyle(fontSize: 21)),
                 ),
-                child: const Text('🕵️', style: TextStyle(fontSize: 22)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tr('Who am I?'),
-                      style: AppTextStyles.cardTitle.copyWith(
-                        color: AppColors.white,
-                        fontSize: 17,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      best > 0
-                          ? tr('Guess from clues · your best: {n}', {'n': best})
-                          : tr('Guess the person or place from clues'),
-                      style: AppTextStyles.cardBody.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.8),
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
+                const Spacer(),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.cardTitle.copyWith(
+                    color: textColour,
+                    fontSize: 15.5,
+                  ),
                 ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.amber,
-                size: 28,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ---------- 🎲 Quiz mix ----------
-
-class _QuizMixCard extends StatelessWidget {
-  const _QuizMixCard({required this.best, required this.onTap});
-
-  final int best;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.success,
-      borderRadius: BorderRadius.circular(22),
-      child: InkWell(
-        key: const Key('quiz-mix-card'),
-        borderRadius: BorderRadius.circular(22),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.white,
-                  shape: BoxShape.circle,
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.cardBody.copyWith(
+                    color: textColour.withValues(alpha: 0.8),
+                    fontSize: 12.5,
+                  ),
                 ),
-                child: const Text('🎲', style: TextStyle(fontSize: 22)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tr('Quiz mix'),
-                      style: AppTextStyles.cardTitle.copyWith(
-                        color: AppColors.white,
-                        fontSize: 17,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      best > 0
-                          ? tr('True/false, timelines, pairs · best: {n}', {
-                              'n': best,
-                            })
-                          : tr('True or false, timelines, match the pairs'),
-                      style: AppTextStyles.cardBody.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.85),
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.amber,
-                size: 28,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ---------- 🗺️ Map game ----------
-
-class _MapGameCard extends StatelessWidget {
-  const _MapGameCard({required this.best, required this.onTap});
-
-  final int best;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.amber,
-      borderRadius: BorderRadius.circular(22),
-      child: InkWell(
-        key: const Key('map-game-card'),
-        borderRadius: BorderRadius.circular(22),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: const Text('🗺️', style: TextStyle(fontSize: 22)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tr('Map game'),
-                      style: AppTextStyles.cardTitle.copyWith(fontSize: 17),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      best > 0
-                          ? tr('Tap the right state · your best: {n}', {
-                              'n': best,
-                            })
-                          : tr('Find states on India’s map'),
-                      style: AppTextStyles.cardBody.copyWith(
-                        color: AppColors.ink.withValues(alpha: 0.75),
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.ink,
-                size: 28,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ---------- ⚔️ Challenge a friend ----------
-
-class _ChallengeCard extends StatelessWidget {
-  const _ChallengeCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.whatsApp,
-      borderRadius: BorderRadius.circular(22),
-      child: InkWell(
-        key: const Key('challenge-card'),
-        borderRadius: BorderRadius.circular(22),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: const Text('⚔️', style: TextStyle(fontSize: 22)),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tr('Challenge a friend'),
-                      style: AppTextStyles.cardTitle.copyWith(
-                        color: AppColors.white,
-                        fontSize: 17,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      tr('Beat your friends on WhatsApp'),
-                      style: AppTextStyles.cardBody.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.85),
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.white,
-                size: 28,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

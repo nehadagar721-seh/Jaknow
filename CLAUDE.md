@@ -422,6 +422,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   related lesson (done), 7 challenge a friend on WhatsApp (done), 8 weekly leagues +
   class/school leagues (8a weekly leagues + My class done; 8b done as
   GROUPS instead of school leagues, the user's choice so adults can play).
+- 🎮 PLAY SECTION on Home (the user's choice, to make Home shorter): under
+  the quiz card a "🎮 PLAY" heading (key `play-section`), the wide dark
+  Speed round card, then a 2×2 grid of `_PlayTile`s (128 high: emoji
+  circle, title, short subtitle or "Best: N"): Who am I? (indigo), Quiz mix
+  (green) / Challenge a friend (WhatsApp green), Map game (amber). Tiles
+  keep the old card keys (who-am-i-card, quiz-mix-card, challenge-card,
+  map-game-card). The sections below describe each game's old card
+  position; they now live in this grid.
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
   English + Hindi, own words; 4 clues hardest first, answer + 3 wrong, a

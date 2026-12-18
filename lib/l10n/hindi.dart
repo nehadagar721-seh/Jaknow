@@ -758,4 +758,10 @@ const Map<String, String> hindiWords = {
   'JOIN CODE': 'जुड़ने का कोड',
   'Invite on WhatsApp': 'WhatsApp पर बुलाओ',
   'Copy the invite': 'न्योता कॉपी करो',
+  '🎮 PLAY': '🎮 खेलो',
+  'Best: {n}': 'सबसे अच्छा: {n}',
+  'Guess from clues': 'सुराग से पहचानो',
+  'True/false and more': 'सही/ग़लत और भी बहुत',
+  'Find the states': 'राज्य ढूँढो',
+  'On WhatsApp': 'WhatsApp पर',
 };

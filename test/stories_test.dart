@@ -63,6 +63,28 @@ void main() {
       }
     });
 
+    test('a new batch appears only after every earlier story is read', () {
+      final first = chatStoryBatches.first;
+      expect(chatStoryBatches.length, greaterThanOrEqualTo(2));
+      for (final batch in chatStoryBatches) {
+        expect(batch.length, 10);
+      }
+
+      var now = unlockedStories({});
+      expect(now.stories, first);
+      expect(now.newest, isEmpty); // no NEW tags on the first batch
+
+      // All but one read: still only batch 1.
+      final almost = {for (final s in first.skip(1)) s.id};
+      expect(unlockedStories(almost).stories, first);
+
+      // All read: batch 2 appears, tagged NEW.
+      final allRead = {for (final s in first) s.id};
+      now = unlockedStories(allRead);
+      expect(now.stories.length, 20);
+      expect(now.newest, chatStoryBatches[1]);
+    });
+
     test('every story opens a lesson that exists', () {
       final ids = {
         for (final c in builtInCourses)
@@ -184,5 +206,31 @@ void main() {
     await tester.tap(find.byKey(const Key('story-next')));
     await tester.pumpAndSettle();
     expect(find.text(course.lessons.first.keyPoints.first), findsOneWidget);
+  });
+
+  // Last, because it marks every batch-1 story as read.
+  testWidgets('Home shows the new batch, tagged NEW, once all are read', (
+    tester,
+  ) async {
+    bigScreen(tester);
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const HomeScreen()),
+    );
+    await tester.pump();
+    final next = chatStoryBatches[1].first;
+    expect(find.byKey(Key('story-${next.id}')), findsNothing);
+
+    for (final s in chatStoryBatches.first) {
+      await SeenStories.markSeen(s.id);
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: HomeScreen(key: UniqueKey()),
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(Key('story-${next.id}')), findsOneWidget);
+    expect(find.byKey(Key('story-new-${next.id}')), findsOneWidget);
   });
 }

@@ -483,6 +483,15 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   fact" card with a speaker). End: "Read the lesson →" pops 'lesson' and
   Home opens `lessonId`. Watched ids (`SeenStories` in `story_screen.dart`,
   on the phone) get a grey ring and move to the end.
+  STORY BATCHES (the user's choice: new stories appear AUTOMATICALLY only
+  after all earlier ones are read): `chatStoryBatches` = [batch 1
+  (`chatStoriesBatch1`, the first 10), batch 2 (`chatStoriesBatch2` in
+  `chat_stories_2.dart`: Shivaji's coronation, Nalanda, Quit India, first
+  election, 1983 World Cup, Green Revolution, Mangalyaan, Kalpana Chawla,
+  Taj Mahal, Chipko)]; `chatStories` = all. `unlockedStories(seen)` shows
+  each next batch once every earlier story is seen; that batch's unread
+  stories get an amber "NEW" tag (key `story-new-<id>`). New batches: 10
+  stories each, a new file, added at the END of `chatStoryBatches`.
   Every lesson also has "📖 Watch as a story" (`story_screen.dart`
   tap-through slides, `storyFromLesson`: title, key points, Remember),
   whose last slide starts the lesson quiz.

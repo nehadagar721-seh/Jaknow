@@ -1,4 +1,5 @@
 import '../l10n/language.dart';
+import 'chat_stories_2.dart';
 
 /// What kind of line a chat story has.
 enum ChatKind {
@@ -82,7 +83,40 @@ class ChatStory {
   List<ChatLine> get lines => Language.isHindi ? hi : en;
 }
 
-const List<ChatStory> chatStories = [
+/// The stories in batches. A batch shows up on Home by itself once every
+/// story in the batches before it has been read. New batches go at the END.
+const List<List<ChatStory>> chatStoryBatches = [
+  chatStoriesBatch1,
+  chatStoriesBatch2,
+];
+
+/// Every story, in every batch.
+final List<ChatStory> chatStories = [
+  for (final batch in chatStoryBatches) ...batch,
+];
+
+/// The stories the user can see now, given the ids they have [seen]:
+/// batch 1, plus each next batch once all earlier ones are read.
+/// [newest] is the latest batch shown (its stories get a "NEW" tag when it
+/// isn't the first batch).
+({List<ChatStory> stories, List<ChatStory> newest}) unlockedStories(
+  Set<String> seen,
+) {
+  final stories = <ChatStory>[];
+  var newest = <ChatStory>[];
+  for (final batch in chatStoryBatches) {
+    stories.addAll(batch);
+    newest = batch;
+    if (!batch.every((s) => seen.contains(s.id))) break;
+  }
+  return (
+    stories: stories,
+    newest: newest == chatStoryBatches.first ? const [] : newest,
+  );
+}
+
+/// Batch 1: the first 10 stories.
+const List<ChatStory> chatStoriesBatch1 = [
   // ---------------------------------------------------------------------
   ChatStory(
     id: 'revolt_1857',

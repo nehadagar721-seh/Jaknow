@@ -1374,9 +1374,11 @@ class _StoriesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // New batches appear by themselves once every earlier story is read.
+    final unlocked = unlockedStories(seen);
     final ordered = [
-      ...chatStories.where((s) => !seen.contains(s.id)),
-      ...chatStories.where((s) => seen.contains(s.id)),
+      ...unlocked.stories.where((s) => !seen.contains(s.id)),
+      ...unlocked.stories.where((s) => seen.contains(s.id)),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1402,6 +1404,8 @@ class _StoriesRow extends StatelessWidget {
               return _StoryCircle(
                 story: story,
                 seen: seen.contains(story.id),
+                isNew:
+                    !seen.contains(story.id) && unlocked.newest.contains(story),
                 onTap: () => onOpen(story),
               );
             },
@@ -1416,11 +1420,15 @@ class _StoryCircle extends StatelessWidget {
   const _StoryCircle({
     required this.story,
     required this.seen,
+    this.isNew = false,
     required this.onTap,
   });
 
   final ChatStory story;
   final bool seen;
+
+  /// From a batch that just appeared: shows a small "NEW" tag.
+  final bool isNew;
   final VoidCallback onTap;
 
   @override
@@ -1432,29 +1440,62 @@ class _StoryCircle extends StatelessWidget {
         width: 72,
         child: Column(
           children: [
-            Container(
-              width: 66,
-              height: 66,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: seen
-                    ? null
-                    : const LinearGradient(
-                        begin: Alignment.topRight,
-                        end: Alignment.bottomLeft,
-                        colors: [AppColors.amber, AppColors.indigo],
-                      ),
-                color: seen ? AppColors.cardBorder : null,
-              ),
-              child: Container(
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.white,
+            Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.bottomCenter,
+              children: [
+                Container(
+                  width: 66,
+                  height: 66,
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: seen
+                        ? null
+                        : const LinearGradient(
+                            begin: Alignment.topRight,
+                            end: Alignment.bottomLeft,
+                            colors: [AppColors.amber, AppColors.indigo],
+                          ),
+                    color: seen ? AppColors.cardBorder : null,
+                  ),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.white,
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      story.emoji,
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  ),
                 ),
-                alignment: Alignment.center,
-                child: Text(story.emoji, style: const TextStyle(fontSize: 28)),
-              ),
+                if (isNew)
+                  Positioned(
+                    bottom: -4,
+                    child: Container(
+                      key: Key('story-new-${story.id}'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.amber,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.white, width: 1.5),
+                      ),
+                      child: Text(
+                        tr('NEW'),
+                        style: AppTextStyles.label.copyWith(
+                          color: AppColors.ink,
+                          fontSize: 9.5,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             const SizedBox(height: 5),
             Text(

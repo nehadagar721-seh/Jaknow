@@ -764,4 +764,5 @@ const Map<String, String> hindiWords = {
   'True/false and more': 'सही/ग़लत और भी बहुत',
   'Find the states': 'राज्य ढूँढो',
   'On WhatsApp': 'WhatsApp पर',
+  'NEW': 'नई',
 };

@@ -534,14 +534,13 @@ class _HomeScreenState extends State<HomeScreen>
     }
   }
 
-  /// Your place on this week's leaderboard (for the 🏆 card).
-  late Future<LeaderboardEntry?> _myRank = _loadRank();
+  /// Your league and place in its group this week (for the 🏆 card).
+  late Future<League?> _myRank = _loadRank();
 
-  Future<LeaderboardEntry?> _loadRank() async {
+  Future<League?> _loadRank() async {
     if (_profile == null) return null;
     try {
-      final rows = await Backend.instance.leaderboard(thisWeek: true);
-      return rows.where((r) => r.isMe).firstOrNull;
+      return await Backend.instance.myLeague();
     } on BackendException {
       return null;
     }
@@ -709,10 +708,10 @@ class _HomeScreenState extends State<HomeScreen>
                   ],
                 ),
                 const SizedBox(height: 12),
-                FutureBuilder<LeaderboardEntry?>(
+                FutureBuilder<League?>(
                   future: _myRank,
                   builder: (context, snapshot) => _LeaderboardCard(
-                    me: snapshot.data,
+                    league: snapshot.data,
                     signedIn: _profile != null,
                     onTap: _openLeaderboard,
                   ),
@@ -1965,23 +1964,31 @@ class _ProfileButton extends StatelessWidget {
 /// The 🏆 card: your place on this week's leaderboard.
 class _LeaderboardCard extends StatelessWidget {
   const _LeaderboardCard({
-    required this.me,
+    required this.league,
     required this.signedIn,
     required this.onTap,
   });
 
-  final LeaderboardEntry? me;
+  /// Your league this week, or null (not signed in / offline).
+  final League? league;
   final bool signedIn;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final mine = me;
+    final league = this.league;
+    final mine = league?.rows.where((r) => r.isMe).firstOrNull;
+    final leagueName = league == null
+        ? null
+        : tr('{league} League', {'league': tr(leagueNames[league.tier])});
     final subtitle = !signedIn
         ? tr('Sign up to compete with other learners')
         : mine == null || mine.xp == 0
-        ? tr('Finish today’s quiz to get on the board')
-        : tr('You’re #{rank} this week · {xp} XP', {
+        ? (leagueName == null
+              ? tr('Finish today’s quiz to get on the board')
+              : tr('{league} · earn XP to climb!', {'league': leagueName}))
+        : tr('{league} · #{rank} · {xp} XP', {
+            'league': leagueName ?? '',
             'rank': mine.rank,
             'xp': mine.xp,
           });
@@ -2000,11 +2007,17 @@ class _LeaderboardCard extends StatelessWidget {
                 color: AppColors.amberLight,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(
-                Icons.emoji_events_rounded,
-                color: AppColors.amber,
-                size: 24,
-              ),
+              alignment: Alignment.center,
+              child: league == null
+                  ? const Icon(
+                      Icons.emoji_events_rounded,
+                      color: AppColors.amber,
+                      size: 24,
+                    )
+                  : Text(
+                      leagueEmojis[league.tier],
+                      style: const TextStyle(fontSize: 22),
+                    ),
             ),
             const SizedBox(width: 12),
             Expanded(

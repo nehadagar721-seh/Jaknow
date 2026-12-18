@@ -206,6 +206,58 @@ void main() {
       expect(find.text('Ravi K.'), findsOneWidget);
     });
 
+    testWidgets('the league tab: banner, zones, and My class', (tester) async {
+      tallScreen(tester);
+      final b = Backend.instance;
+      await signUp('Ravi Kumar', '9123456780'); // Class 10
+      await b.recordQuiz(correct: 5, total: 5);
+      await b.logOut();
+      final asha = await b.signUp(
+        name: 'Asha Rao',
+        mobile: '9000000001',
+        password: '123456',
+      );
+      await b.saveChoices(asha.copyWith(studentClass: 'Class 6'));
+      await b.recordQuiz(correct: 1, total: 5);
+      await b.logOut();
+      await signUp('Neha Dagar', '9876543210'); // Class 10
+      await b.recordQuiz(correct: 2, total: 5);
+
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.light, home: const LeaderboardScreen()),
+      );
+      await settle(tester);
+      expect(find.byKey(const Key('league-banner')), findsOneWidget);
+      expect(find.text('Bronze League'), findsOneWidget);
+      // 3 players: only the top one (a third) moves up, to Silver.
+      expect(find.text('Top 1 move up to Silver on Monday.'), findsOneWidget);
+      expect(find.text('▲ MOVING UP'), findsOneWidget);
+      expect(find.text('Asha R.'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('board-myClass')));
+      await settle(tester);
+      expect(find.byKey(const Key('league-banner')), findsNothing);
+      expect(find.text('Ravi K.'), findsOneWidget);
+      expect(find.text('Neha D. (you)'), findsOneWidget);
+      expect(find.text('Asha R.'), findsNothing); // Class 6
+
+      await tester.tap(find.byKey(const Key('board-thisWeek')));
+      await settle(tester);
+      expect(find.text('Asha R.'), findsOneWidget);
+    });
+
+    test('who moves up and down, and days left', () {
+      expect(leaguePromoteCount(1), 1);
+      expect(leaguePromoteCount(3), 1);
+      expect(leaguePromoteCount(9), 3);
+      expect(leaguePromoteCount(20), 5);
+      expect(leagueDemoteCount(9), 0);
+      expect(leagueDemoteCount(20), 5);
+      // 2026-12-14 was a Monday (India time, noon UTC).
+      expect(leagueDaysLeft(DateTime.utc(2026, 12, 14, 6)), 7);
+      expect(leagueDaysLeft(DateTime.utc(2026, 12, 20, 6)), 1);
+    });
+
     testWidgets('Home shows your rank and opens the board', (tester) async {
       tallScreen(tester);
       await signUp('Neha Dagar', '9876543210');
@@ -214,7 +266,7 @@ void main() {
         MaterialApp(theme: AppTheme.light, home: const HomeScreen()),
       );
       await settle(tester);
-      expect(find.text('You’re #1 this week · 40 XP'), findsOneWidget);
+      expect(find.text('Bronze League · #1 · 40 XP'), findsOneWidget);
 
       await tester.ensureVisible(find.text('Leaderboard'));
       await tester.pump(const Duration(milliseconds: 300));

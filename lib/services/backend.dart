@@ -227,6 +227,31 @@ class LeaderboardEntry {
   }
 }
 
+/// The five weekly leagues, lowest first (index = the server's tier).
+const leagueNames = ['Bronze', 'Silver', 'Gold', 'Emerald', 'Diamond'];
+const leagueEmojis = ['🥉', '🥈', '🥇', '💚', '💎'];
+
+/// Players moving up from a group of [size] (top 5, at most a third).
+int leaguePromoteCount(int size) =>
+    size <= 0 ? 0 : (size / 3).ceil().clamp(1, 5);
+
+/// Players moving down from a group of [size] (bottom 5 of 10 or more).
+int leagueDemoteCount(int size) => size >= 10 ? 5 : 0;
+
+/// Your weekly league group (supabase/leagues.sql get_my_league).
+class League {
+  const League({required this.tier, this.lastTier, required this.rows});
+
+  /// 0 Bronze … 4 Diamond.
+  final int tier;
+
+  /// Your league last week, or null if you weren't in one.
+  final int? lastTier;
+
+  /// Your group this week, best first (you included).
+  final List<LeaderboardEntry> rows;
+}
+
 /// Something went wrong, with a message that can be shown to the user.
 class BackendException implements Exception {
   const BackendException(this.message);
@@ -350,6 +375,12 @@ abstract class Backend {
 
   /// Top 50 (and your own row): XP this week, or all time.
   Future<List<LeaderboardEntry>> leaderboard({required bool thisWeek});
+
+  /// Your weekly league group (joins this week's group if needed).
+  Future<League> myLeague();
+
+  /// XP this week for players in your class only (top 50 + you).
+  Future<List<LeaderboardEntry>> classLeaderboard();
 
   /// All courses and lessons from the server, or null if there's no server
   /// (test mode) or it can't be reached: then the app uses its built-in copy.
@@ -679,6 +710,34 @@ class SupabaseBackend implements Backend {
           isMe: row['is_me'] as bool? ?? false,
         ),
     ];
+  }
+
+  static LeaderboardEntry _entryFromRow(dynamic row) => LeaderboardEntry(
+    rank: (row['rank'] as num).toInt(),
+    name: row['display_name'] as String? ?? '',
+    studentClass: row['student_class'] as String? ?? '',
+    xp: (row['xp'] as num?)?.toInt() ?? 0,
+    streak: (row['streak'] as num?)?.toInt() ?? 0,
+    isMe: row['is_me'] as bool? ?? false,
+  );
+
+  @override
+  Future<League> myLeague() async {
+    _requireProfile();
+    final rows = await _guard(() => _client.rpc('get_my_league')) as List;
+    final first = rows.isEmpty ? null : rows.first;
+    return League(
+      tier: (first?['tier'] as num?)?.toInt() ?? 0,
+      lastTier: (first?['last_tier'] as num?)?.toInt(),
+      rows: [for (final row in rows) _entryFromRow(row)],
+    );
+  }
+
+  @override
+  Future<List<LeaderboardEntry>> classLeaderboard() async {
+    _requireProfile();
+    final rows = await _guard(() => _client.rpc('get_class_leaderboard'));
+    return [for (final row in rows as List) _entryFromRow(row)];
   }
 
   @override
@@ -1237,6 +1296,33 @@ class MemoryBackend implements Backend {
           xp: scores[i].$2,
           streak: scores[i].$1.currentStreak(now),
           isMe: scores[i].$1.mobile == me.mobile,
+        ),
+    ];
+  }
+
+  /// Test mode: everyone is in one Bronze group (there is no last week).
+  @override
+  Future<League> myLeague() async {
+    final rows = await leaderboard(thisWeek: true);
+    return League(tier: 0, rows: rows);
+  }
+
+  @override
+  Future<List<LeaderboardEntry>> classLeaderboard() async {
+    final me = _requireProfile();
+    if (me.studentClass.isEmpty) return [];
+    final rows = (await leaderboard(thisWeek: true))
+        .where((e) => e.studentClass == me.studentClass)
+        .toList();
+    return [
+      for (final e in rows)
+        LeaderboardEntry(
+          rank: rows.indexWhere((r) => r.xp == e.xp) + 1,
+          name: e.name,
+          studentClass: e.studentClass,
+          xp: e.xp,
+          streak: e.streak,
+          isMe: e.isMe,
         ),
     ];
   }

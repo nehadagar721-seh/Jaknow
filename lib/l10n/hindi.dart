@@ -689,4 +689,31 @@ const Map<String, String> hindiWords = {
   'Copy the message': 'संदेश कॉपी करो',
   'Start a new challenge': 'नई चुनौती शुरू करो',
   '{s} seconds': '{s} सेकंड',
+  'League': 'लीग',
+  'My class': 'मेरी कक्षा',
+  'Bronze': 'ब्रॉन्ज़',
+  'Silver': 'सिल्वर',
+  'Gold': 'गोल्ड',
+  'Emerald': 'एमरल्ड',
+  'Diamond': 'डायमंड',
+  '{league} League': '{league} लीग',
+  'Last day of the week!': 'हफ़्ते का आख़िरी दिन!',
+  '{n} days left this week': 'इस हफ़्ते {n} दिन बाक़ी',
+  'Top {n} move up to {league} on Monday.':
+      'सोमवार को टॉप {n} {league} में जाएँगे।',
+  'You’re in the top league! Stay in the top {n}.':
+      'तुम सबसे ऊँची लीग में हो! टॉप {n} में बने रहो।',
+  '🎉 You moved up to {league} last week!':
+      '🎉 पिछले हफ़्ते तुम {league} में पहुँच गए!',
+  'You moved down to {league}. Earn XP to climb back up!':
+      'तुम {league} में नीचे आ गए। XP कमाओ और फिर ऊपर चढ़ो!',
+  'You stayed in {league} last week.': 'पिछले हफ़्ते तुम {league} में ही रहे।',
+  '▲ MOVING UP': '▲ ऊपर जा रहे हैं',
+  'SAFE': 'सुरक्षित',
+  '▼ MOVING DOWN': '▼ नीचे जा रहे हैं',
+  'Choose your class in Profile to see your class board.':
+      'अपनी कक्षा का बोर्ड देखने के लिए प्रोफ़ाइल में कक्षा चुनो।',
+  'No one in your class has XP yet this week. Finish today’s quiz to get on the board!': 'इस हफ़्ते तुम्हारी कक्षा में अभी किसी के पास XP नहीं है। आज का क्विज़ पूरा करो और बोर्ड पर आओ!',
+  '{league} · earn XP to climb!': '{league} · XP कमाओ, ऊपर चढ़ो!',
+  '{league} · #{rank} · {xp} XP': '{league} · #{rank} · {xp} XP',
 };

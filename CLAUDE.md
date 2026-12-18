@@ -420,7 +420,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
 - MORE FUN (the user's choice, done one step at a time, in this order):
   1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories (done), 6 news →
   related lesson (done), 7 challenge a friend on WhatsApp (done), 8 weekly leagues +
-  class/school leagues.
+  class/school leagues (8a weekly leagues + My class done; 8b school leagues
+  next: ask the user how schools are added).
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
   English + Hindi, own words; 4 clues hardest first, answer + 3 wrong, a
@@ -499,6 +500,21 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   tests replace it) / "Copy the message". Friend: "I have a code" → same
   questions → `challengeWinner` (more right, then faster; tie) → "Tell
   your friend on WhatsApp". Practice only: no XP. `AppColors.whatsApp`.
+- WEEKLY LEAGUES (step 8a, `supabase/leagues.sql`, applied): Bronze 🥉,
+  Silver 🥈, Gold 🥇, Emerald 💚, Diamond 💎 (`leagueNames`/`leagueEmojis`
+  in backend.dart, tier 0–4). Each India week (Mon–Sun) a player is in a
+  group of up to 20 (`league_members`, RLS on, no policies, only functions
+  touch it). Joining is lazy, NO cron: a trigger on `xp_events` or opening
+  the league (`get_my_league`) calls `league_join`, which uses last week's
+  result: top 5 (at most a third of the group, at least 1, with XP) move up,
+  bottom 5 of a group of 10+ or 0 XP move down, away a while = one down;
+  new players start in Bronze. `get_class_leaderboard` = this week's XP for
+  your class only. App: `Backend.myLeague()` (`League`: tier, lastTier,
+  rows) and `classLeaderboard()`; MemoryBackend = everyone in one Bronze
+  group. Leaderboard screen tabs: League (default; banner with days left,
+  "Top N move up to X", last week's move; ▲ MOVING UP / SAFE / ▼ MOVING
+  DOWN zones), My class, This week, All time (keys `board-<name>`). Home's
+  🏆 card shows "🥉 Bronze League · #N · X XP".
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

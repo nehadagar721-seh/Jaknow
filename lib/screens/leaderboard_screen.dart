@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../data/daily_quiz.dart';
 import '../services/backend.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../l10n/language.dart';
 
-/// Who has earned the most XP: this week, or all time.
+/// The four boards a player can switch between.
+enum Board { league, myClass, thisWeek, allTime }
+
+/// Your weekly league (Bronze → Diamond, groups of up to 20), your class
+/// this week, and everyone this week or all time.
 /// Only first name + last initial, class, streak and XP are shown.
 /// (No design yet: it follows the app's card style.)
 class LeaderboardScreen extends StatefulWidget {
-  const LeaderboardScreen({super.key});
+  const LeaderboardScreen({super.key, this.board = Board.league});
+
+  /// The board shown first.
+  final Board board;
 
   @override
   State<LeaderboardScreen> createState() => _LeaderboardScreenState();
@@ -18,16 +26,29 @@ class LeaderboardScreen extends StatefulWidget {
 
 class _LeaderboardScreenState extends State<LeaderboardScreen> {
   final Backend _backend = Backend.instance;
-  bool _thisWeek = true;
-  late Future<List<LeaderboardEntry>> _rows = _load();
+  late Board _board = widget.board;
+  late Future<({League? league, List<LeaderboardEntry> rows})> _rows = _load();
 
-  Future<List<LeaderboardEntry>> _load() =>
-      _backend.leaderboard(thisWeek: _thisWeek);
+  Future<({League? league, List<LeaderboardEntry> rows})> _load() async {
+    switch (_board) {
+      case Board.league:
+        final league = await _backend.myLeague();
+        return (league: league, rows: league.rows);
+      case Board.myClass:
+        return (league: null, rows: await _backend.classLeaderboard());
+      case Board.thisWeek:
+      case Board.allTime:
+        final rows = await _backend.leaderboard(
+          thisWeek: _board == Board.thisWeek,
+        );
+        return (league: null, rows: rows);
+    }
+  }
 
-  void _switchTo(bool thisWeek) {
-    if (thisWeek == _thisWeek) return;
+  void _switchTo(Board board) {
+    if (board == _board) return;
     setState(() {
-      _thisWeek = thisWeek;
+      _board = board;
       _rows = _load();
     });
   }
@@ -39,8 +60,26 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     await _rows;
   }
 
+  String _emptyText() => switch (_board) {
+    Board.myClass =>
+      _backend.currentProfile?.studentClass.isEmpty ?? true
+          ? tr('Choose your class in Profile to see your class board.')
+          : tr(
+              'No one in your class has XP yet this week. Finish today’s '
+              'quiz to get on the board!',
+            ),
+    Board.allTime => tr('No XP yet. Finish a quiz to get on the board!'),
+    _ => tr('No XP yet this week. Finish today’s quiz to get on the board!'),
+  };
+
   @override
   Widget build(BuildContext context) {
+    final tabs = [
+      (Board.league, tr('League')),
+      (Board.myClass, tr('My class')),
+      (Board.thisWeek, tr('This week')),
+      (Board.allTime, tr('All time')),
+    ];
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -74,17 +113,17 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  _Tab(
-                    label: tr('This week'),
-                    selected: _thisWeek,
-                    onTap: () => _switchTo(true),
-                  ),
-                  const SizedBox(width: 9),
-                  _Tab(
-                    label: tr('All time'),
-                    selected: !_thisWeek,
-                    onTap: () => _switchTo(false),
-                  ),
+                  for (final (board, label) in tabs) ...[
+                    Expanded(
+                      child: _Tab(
+                        key: Key('board-${board.name}'),
+                        label: label,
+                        selected: _board == board,
+                        onTap: () => _switchTo(board),
+                      ),
+                    ),
+                    if (board != Board.allTime) const SizedBox(width: 6),
+                  ],
                 ],
               ),
             ),
@@ -97,7 +136,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         'rank against other learners.',
                       ),
                     )
-                  : FutureBuilder<List<LeaderboardEntry>>(
+                  : FutureBuilder<
+                      ({League? league, List<LeaderboardEntry> rows})
+                    >(
                       future: _rows,
                       builder: (context, snapshot) {
                         if (snapshot.connectionState != ConnectionState.done) {
@@ -115,11 +156,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                                 : tr('Couldn’t load the leaderboard.'),
                           );
                         }
-                        final rows = snapshot.data ?? [];
+                        final data = snapshot.data;
                         return RefreshIndicator(
                           color: AppColors.indigo,
                           onRefresh: _refresh,
-                          child: _List(rows: rows, thisWeek: _thisWeek),
+                          child: _List(
+                            rows: data?.rows ?? [],
+                            league: data?.league,
+                            emptyText: _emptyText(),
+                          ),
                         );
                       },
                     ),
@@ -131,8 +176,129 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   }
 }
 
+/// Days left in the league week (Monday to Sunday, India time), today
+/// included: 7 on Monday, 1 on Sunday.
+int leagueDaysLeft([DateTime? now]) => 8 - indiaToday(now).weekday;
+
+/// The league card at the top: badge, name, days left, who moves up, and
+/// what happened last week.
+class _LeagueBanner extends StatelessWidget {
+  const _LeagueBanner({required this.league});
+
+  final League league;
+
+  @override
+  Widget build(BuildContext context) {
+    final tier = league.tier.clamp(0, 4);
+    final size = league.rows.length;
+    final up = leaguePromoteCount(size);
+    final days = leagueDaysLeft();
+    final last = league.lastTier;
+    final note = last == null
+        ? null
+        : last < tier
+        ? tr('🎉 You moved up to {league} last week!', {
+            'league': tr(leagueNames[tier]),
+          })
+        : last > tier
+        ? tr('You moved down to {league}. Earn XP to climb back up!', {
+            'league': tr(leagueNames[tier]),
+          })
+        : tr('You stayed in {league} last week.', {
+            'league': tr(leagueNames[tier]),
+          });
+    return Container(
+      key: const Key('league-banner'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.indigo,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(leagueEmojis[tier], style: const TextStyle(fontSize: 40)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('{league} League', {'league': tr(leagueNames[tier])}),
+                      style: AppTextStyles.display.copyWith(
+                        fontSize: 22,
+                        color: AppColors.white,
+                      ),
+                    ),
+                    Text(
+                      days == 1
+                          ? tr('Last day of the week!')
+                          : tr('{n} days left this week', {'n': days}),
+                      style: AppTextStyles.subtitle.copyWith(
+                        color: AppColors.white.withValues(alpha: 0.85),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            tier < 4
+                ? tr('Top {n} move up to {league} on Monday.', {
+                    'n': up,
+                    'league': tr(leagueNames[tier + 1]),
+                  })
+                : tr('You’re in the top league! Stay in the top {n}.', {
+                    'n': up,
+                  }),
+            style: AppTextStyles.body.copyWith(color: AppColors.white),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              note,
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.amber,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A thin label between rows: "▲ MOVING UP" / "▼ MOVING DOWN".
+class _ZoneLabel extends StatelessWidget {
+  const _ZoneLabel({required this.text, required this.color});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
+      child: Text(
+        text,
+        style: AppTextStyles.cardTitle.copyWith(
+          fontSize: 12.5,
+          letterSpacing: 0.8,
+          color: color,
+        ),
+      ),
+    );
+  }
+}
+
 class _Tab extends StatelessWidget {
   const _Tab({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -148,8 +314,8 @@ class _Tab extends StatelessWidget {
       onTap: onTap,
       customBorder: const StadiumBorder(),
       child: Ink(
-        height: 42,
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: ShapeDecoration(
           color: selected ? AppColors.ink : AppColors.white,
           shape: StadiumBorder(
@@ -159,12 +325,15 @@ class _Tab extends StatelessWidget {
           ),
         ),
         child: Center(
-          widthFactor: 1,
-          child: Text(
-            label,
-            style: AppTextStyles.cardTitle.copyWith(
-              fontSize: 15,
-              color: selected ? AppColors.white : AppColors.ink,
+          // Four tabs share the width: long words shrink to fit.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: AppTextStyles.cardTitle.copyWith(
+                fontSize: 14,
+                color: selected ? AppColors.white : AppColors.ink,
+              ),
             ),
           ),
         ),
@@ -174,37 +343,48 @@ class _Tab extends StatelessWidget {
 }
 
 /// The rows. Your own row is highlighted; if you're below the top 50 it
-/// comes last, after a small gap.
+/// comes last, after a small gap. With a [league], the banner comes first
+/// and the moving-up / moving-down zones are marked.
 class _List extends StatelessWidget {
-  const _List({required this.rows, required this.thisWeek});
+  const _List({required this.rows, required this.emptyText, this.league});
 
   final List<LeaderboardEntry> rows;
-  final bool thisWeek;
+  final String emptyText;
+  final League? league;
 
   @override
   Widget build(BuildContext context) {
     final others = rows.where((r) => !r.isMe || r.rank <= 50).toList();
     final meFarDown = rows.where((r) => r.isMe && r.rank > 50).toList();
     final nobodyScored = rows.every((r) => r.xp == 0);
+    final league = this.league;
+    final up = league == null || league.tier >= 4 || nobodyScored
+        ? 0
+        : leaguePromoteCount(rows.length);
+    final down = league == null || league.tier == 0
+        ? 0
+        : leagueDemoteCount(rows.length);
     return ListView(
       // Always scrollable, so "pull down to refresh" works.
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       children: [
+        if (league != null) ...[
+          _LeagueBanner(league: league),
+          const SizedBox(height: 14),
+        ],
         if (nobodyScored)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(
-              thisWeek
-                  ? tr(
-                      'No XP yet this week. Finish today’s quiz to get on the '
-                      'board!',
-                    )
-                  : tr('No XP yet. Finish a quiz to get on the board!'),
-              style: AppTextStyles.subtitle,
-            ),
+            child: Text(emptyText, style: AppTextStyles.subtitle),
           ),
-        for (final row in others) ...[
+        for (final (i, row) in others.indexed) ...[
+          if (up > 0 && i == 0)
+            _ZoneLabel(text: tr('▲ MOVING UP'), color: AppColors.success),
+          if (up > 0 && i == up)
+            _ZoneLabel(text: tr('SAFE'), color: AppColors.muted),
+          if (down > 0 && i == others.length - down)
+            _ZoneLabel(text: tr('▼ MOVING DOWN'), color: AppColors.error),
           LeaderboardRow(entry: row),
           const SizedBox(height: 8),
         ],

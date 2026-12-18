@@ -107,7 +107,7 @@ List<MapQuestion> questionsFor(MapPlace p) {
 }
 
 /// How many questions in one round.
-const int mapRoundSize = 8;
+const int mapRoundSize = 10;
 const int mapPointsEach = 10;
 
 /// A round: different states, a mix of question kinds.

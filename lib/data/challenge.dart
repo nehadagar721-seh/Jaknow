@@ -10,7 +10,7 @@ import 'quiz_questions.dart';
 /// the code and gets the very same questions, in the same order.
 
 /// Questions per challenge.
-const int challengeSize = 5;
+const int challengeSize = 10;
 
 /// Times are capped here so they fit in the code.
 const int challengeMaxSeconds = 999;
@@ -79,7 +79,7 @@ class Challenge {
   /// that catches typing mistakes. (Plain sums, not bit shifts, so it also
   /// works when the app runs in a web browser.)
   String get code {
-    var value = (seed * 8 + score) * 1024 + seconds;
+    var value = (seed * 16 + score) * 1024 + seconds;
     final digits = <int>[];
     for (var i = 0; i < 8; i++) {
       digits.insert(0, value % 32);
@@ -121,8 +121,8 @@ class Challenge {
     }
     final seconds = value % 1024;
     value ~/= 1024;
-    final score = value % 8;
-    final seed = value ~/ 8;
+    final score = value % 16;
+    final seed = value ~/ 16;
     if (score > challengeSize || seconds > challengeMaxSeconds) return null;
     if (seed >= _seeds) return null;
     return Challenge(seed: seed, score: score, seconds: seconds);

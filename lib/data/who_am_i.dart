@@ -49,7 +49,7 @@ class WhoAmI {
 int whoAmIPoints(int cluesSeen) => (5 - cluesSeen).clamp(1, 4) * 10;
 
 /// How many puzzles in one round.
-const int whoAmIRoundSize = 5;
+const int whoAmIRoundSize = 10;
 
 /// A new mix of puzzles for one round.
 List<WhoAmI> whoAmIRound([math.Random? random]) {

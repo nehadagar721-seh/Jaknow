@@ -16,7 +16,7 @@ import '../widgets/confetti_burst.dart';
 
 enum _Stage { menu, enterCode, ready, playing, result }
 
-/// ⚔️ Challenge a friend: play 5 quick questions against the clock, then
+/// ⚔️ Challenge a friend: play 10 quick questions against the clock, then
 /// send the score and a code on WhatsApp. The friend types the code here,
 /// gets the same questions and sees who won. Practice only: no XP.
 class ChallengeScreen extends StatefulWidget {

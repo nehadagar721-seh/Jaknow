@@ -116,15 +116,20 @@ int matchPoints(int mistakes) => math.max(0, 20 - matchMistakeCost * mistakes);
 List<MixChallenge> quizMixRound([math.Random? random]) {
   final r = random ?? math.Random();
   final tf = [...trueFalseQuestions]..shuffle(r);
-  final timeline = timelineSets[r.nextInt(timelineSets.length)];
-  final match = matchSets[r.nextInt(matchSets.length)];
+  final timelines = [...timelineSets]..shuffle(r);
+  final matches = [...matchSets]..shuffle(r);
+  // 10 challenges: 6 true/false, 2 timelines, 2 match-the-pairs = 140 points.
   return [
     MixChallenge.trueFalse(tf[0]),
     MixChallenge.trueFalse(tf[1]),
-    MixChallenge.timeline(timeline),
+    MixChallenge.timeline(timelines[0]),
     MixChallenge.trueFalse(tf[2]),
-    MixChallenge.match(match),
+    MixChallenge.match(matches[0]),
     MixChallenge.trueFalse(tf[3]),
+    MixChallenge.trueFalse(tf[4]),
+    MixChallenge.timeline(timelines[1]),
+    MixChallenge.trueFalse(tf[5]),
+    MixChallenge.match(matches[1]),
   ];
 }
 

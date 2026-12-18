@@ -37,8 +37,8 @@ void main() {
 
     test('a round has 5 different puzzles', () {
       final round = whoAmIRound();
-      expect(round.length, 5);
-      expect(round.map((p) => p.id).toSet().length, 5);
+      expect(round.length, whoAmIRoundSize);
+      expect(round.map((p) => p.id).toSet().length, whoAmIRoundSize);
     });
   });
 

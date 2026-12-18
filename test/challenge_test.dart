@@ -111,7 +111,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('challenge-start')));
     await tester.pump();
-    expect(find.text('Question 1 of 5'), findsOneWidget);
+    expect(find.text('Question 1 of 10'), findsOneWidget);
 
     // Always tap A; the score is read back from the code at the end.
     for (var i = 0; i < challengeSize; i++) {
@@ -131,7 +131,7 @@ void main() {
     expect(opened!.host, 'wa.me');
     final message = opened!.queryParameters['text']!;
     expect(message, contains(codeText.data!));
-    expect(message, contains('${mine.score}/5'));
+    expect(message, contains('${mine.score}/10'));
 
     await tester.pumpWidget(const SizedBox());
   });
@@ -166,7 +166,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('challenge-code-go')));
     await tester.pump();
-    expect(find.textContaining('Your friend got 3 out of 5'), findsOneWidget);
+    expect(find.textContaining('Your friend got 3 out of 10'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('challenge-go')));
     await tester.pump();
@@ -178,8 +178,8 @@ void main() {
     await tester.tap(find.byKey(const Key('challenge-share')));
     await tester.pump();
     final message = opened!.queryParameters['text']!;
-    expect(message, contains('5/5'));
-    expect(message, contains('you: 3/5'));
+    expect(message, contains('10/10'));
+    expect(message, contains('you: 3/10'));
     expect(message, contains('I win!'));
 
     await tester.pumpWidget(const SizedBox());

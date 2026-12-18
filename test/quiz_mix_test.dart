@@ -77,13 +77,19 @@ void main() {
       }
     });
 
-    test('a round mixes all three and is worth 80', () {
+    test('a round mixes all three and is worth 140', () {
       final round = quizMixRound();
-      expect(round.length, 6);
-      expect(round.where((c) => c.trueFalse != null).length, 4);
-      expect(round.where((c) => c.timeline != null).length, 1);
-      expect(round.where((c) => c.match != null).length, 1);
-      expect(round.fold(0, (s, c) => s + c.maxPoints), 80);
+      expect(round.length, 10);
+      expect(round.where((c) => c.trueFalse != null).length, 6);
+      expect(round.where((c) => c.timeline != null).length, 2);
+      expect(round.where((c) => c.match != null).length, 2);
+      // Never the same timeline or pairs twice in one round.
+      expect(
+        round.map((c) => c.timeline).whereType<Object>().toSet().length,
+        2,
+      );
+      expect(round.map((c) => c.match).whereType<Object>().toSet().length, 2);
+      expect(round.fold(0, (s, c) => s + c.maxPoints), 140);
       expect(matchPoints(0), 20);
       expect(matchPoints(2), 10);
       expect(matchPoints(9), 0);

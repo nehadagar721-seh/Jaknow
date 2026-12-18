@@ -433,7 +433,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
   English + Hindi, own words; 4 clues hardest first, answer + 3 wrong, a
-  bonus fact). A round = 5 random puzzles; points 40/30/20/10 by clues seen
+  bonus fact). A round = 10 random puzzles (`whoAmIRoundSize`; the user's choice, was 5); points 40/30/20/10 by clues seen
   (`whoAmIPoints`), wrong = 0; Boojho says the answer + fact. Practice only
   (no XP); best score on the phone (`WhoAmIBest`).
 - QUIZ MIX (`quiz_mix_screen.dart`, Home's green "🎲 Quiz mix" card under
@@ -441,8 +441,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `trueFalseQuestions` (32; explanation starts True/False, सही/ग़लत),
   `timelineSets` (12 × 4 events, OLDEST FIRST in the list; tap oldest →
   newest, tap a number again to take it back), `matchSets` (12 × 4 pairs;
-  tap left then right). A round (`quizMixRound`): TF, TF, timeline, TF,
-  match, TF = 80 points (TF 10; timeline 5 per right place; match 20 − 5 per
+  tap left then right). A round (`quizMixRound`, 10 challenges, the user's
+  choice, was 6): 6 TF, 2 different timelines, 2 different match sets =
+  140 points (TF 10; timeline 5 per right place; match 20 − 5 per
   wrong try). Practice only; best on the phone (`QuizMixBest`). Home is
   long now: tests `ensureVisible` cards before tapping.
 - ON THIS DAY (`on_this_day_screen.dart`, Home's white "📅 ON THIS DAY ·
@@ -465,8 +466,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `stateAt` (smallest area first, so tiny states beat big neighbours; a
   tap within 12 map units of a border counts). `lib/data/map_quiz.dart`
   `mapPlaces` (28 states + J&K + Ladakh; capital / famous place / culture,
-  English + Hindi; no capital question for shared Chandigarh). Round = 8
-  states, 10 points each; pinch to zoom (InteractiveViewer). Practice only;
+  English + Hindi; no capital question for shared Chandigarh). Round = 10
+  states (`mapRoundSize`, was 8), 10 points each; pinch to zoom (InteractiveViewer). Practice only;
   best on the phone (`MapGameBest`).
 - STORIES. Home's "📖 STORIES · YOU WERE THERE" row (round circles under
   "Ready to sharpen your mind?") opens CHAT STORIES (the user's choice from
@@ -500,7 +501,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `lib/data/challenge.dart`. `Challenge(seed, score, seconds)` ↔ a 9-letter
   CODE (`code` / `fromCode`, Crockford letters, last letter = check for
   typos; plain sums not bit shifts so it works on web). `challengeQuestions
-  (seed)` = 5 questions from `challengeCourseIds` (GK + Bharat Ko Jano, the
+  (seed)` = 10 questions (`challengeSize`, was 5; the code keeps the
+  score in a 0–15 slot: `(seed * 16 + score) * 1024 + seconds`) from `challengeCourseIds` (GK + Bharat Ko Jano, the
   finished courses; NEVER reorder, add new ones at the END) with answers
   shuffled by the same Random, so a code gives the same questions (also in
   Hindi). Play (timer counts up, 0.9 s green/red then next) → code + "Send

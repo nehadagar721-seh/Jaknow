@@ -252,6 +252,51 @@ class League {
   final List<LeaderboardEntry> rows;
 }
 
+/// A group of friends, a class, a family, an office… with its own weekly
+/// leaderboard (supabase/groups.sql). Others join with its [code].
+class StudyGroup {
+  const StudyGroup({
+    required this.id,
+    required this.name,
+    required this.code,
+    required this.members,
+    required this.isOwner,
+  });
+
+  final int id;
+  final String name;
+
+  /// 6 letters/numbers, e.g. "K7QM2X".
+  final String code;
+  final int members;
+
+  /// You made it.
+  final bool isOwner;
+
+  static StudyGroup fromRow(dynamic row) => StudyGroup(
+    id: (row['id'] as num).toInt(),
+    name: row['name'] as String? ?? '',
+    code: row['code'] as String? ?? '',
+    members: (row['members'] as num?)?.toInt() ?? 1,
+    isOwner: row['is_owner'] as bool? ?? false,
+  );
+
+  /// Messages for the server's 'group:…' errors (shown with tr()).
+  static const errorMessages = {
+    'group:login': 'Please log in to use groups.',
+    'group:name': 'Give your group a name of 2 to 40 letters.',
+    'group:too_many':
+        'You can be in up to 10 groups. Leave one to join another.',
+    'group:too_many_today': 'You’ve made 5 groups today. Try again tomorrow.',
+    'group:not_found': 'No group has that code. Check it and try again.',
+    'group:full': 'That group is full (200 people).',
+  };
+
+  /// Cleans a typed code: "k7q-m2x " → "K7QM2X".
+  static String cleanCode(String text) =>
+      text.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
+}
+
 /// Something went wrong, with a message that can be shown to the user.
 class BackendException implements Exception {
   const BackendException(this.message);
@@ -381,6 +426,21 @@ abstract class Backend {
 
   /// XP this week for players in your class only (top 50 + you).
   Future<List<LeaderboardEntry>> classLeaderboard();
+
+  /// The groups you're in, newest first.
+  Future<List<StudyGroup>> myGroups();
+
+  /// Makes a group (you're its first member) and gives it a join code.
+  Future<StudyGroup> createGroup(String name);
+
+  /// Joins the group with [code]; throws if there's no such group.
+  Future<StudyGroup> joinGroup(String code);
+
+  /// Leaves a group (the last one out deletes it).
+  Future<void> leaveGroup(int groupId);
+
+  /// This week's XP for everyone in one of your groups.
+  Future<List<LeaderboardEntry>> groupLeaderboard(int groupId);
 
   /// All courses and lessons from the server, or null if there's no server
   /// (test mode) or it can't be reached: then the app uses its built-in copy.
@@ -737,6 +797,57 @@ class SupabaseBackend implements Backend {
   Future<List<LeaderboardEntry>> classLeaderboard() async {
     _requireProfile();
     final rows = await _guard(() => _client.rpc('get_class_leaderboard'));
+    return [for (final row in rows as List) _entryFromRow(row)];
+  }
+
+  /// Like _guard, but the server's 'group:…' errors become their message.
+  Future<T> _groupGuard<T>(Future<T> Function() call) async {
+    _requireProfile();
+    try {
+      return await call();
+    } on PostgrestException catch (e) {
+      final message = StudyGroup.errorMessages[e.message];
+      if (message != null) throw BackendException(message);
+      return _guard(() => Future<T>.error(e));
+    } catch (e) {
+      return _guard(() => Future<T>.error(e));
+    }
+  }
+
+  @override
+  Future<List<StudyGroup>> myGroups() async {
+    final rows = await _groupGuard(() => _client.rpc('my_groups'));
+    return [for (final row in rows as List) StudyGroup.fromRow(row)];
+  }
+
+  @override
+  Future<StudyGroup> createGroup(String name) async {
+    final rows = await _groupGuard(
+      () => _client.rpc('create_group', params: {'p_name': name}),
+    );
+    return StudyGroup.fromRow((rows as List).first);
+  }
+
+  @override
+  Future<StudyGroup> joinGroup(String code) async {
+    final rows = await _groupGuard(
+      () => _client.rpc('join_group', params: {'p_code': code}),
+    );
+    return StudyGroup.fromRow((rows as List).first);
+  }
+
+  @override
+  Future<void> leaveGroup(int groupId) async {
+    await _groupGuard(
+      () => _client.rpc('leave_group', params: {'p_group': groupId}),
+    );
+  }
+
+  @override
+  Future<List<LeaderboardEntry>> groupLeaderboard(int groupId) async {
+    final rows = await _groupGuard(
+      () => _client.rpc('get_group_leaderboard', params: {'p_group': groupId}),
+    );
     return [for (final row in rows as List) _entryFromRow(row)];
   }
 
@@ -1323,6 +1434,114 @@ class MemoryBackend implements Backend {
           xp: e.xp,
           streak: e.streak,
           isMe: e.isMe,
+        ),
+    ];
+  }
+
+  /// Test mode groups: id → (name, code, owner mobile, member mobiles).
+  final Map<int, (String, String, String, List<String>)> _groups = {};
+  int _groupCodeSeed = 0;
+
+  StudyGroup _groupFor(int id, String me) {
+    final g = _groups[id]!;
+    return StudyGroup(
+      id: id,
+      name: g.$1,
+      code: g.$2,
+      members: g.$4.length,
+      isOwner: g.$3 == me,
+    );
+  }
+
+  @override
+  Future<List<StudyGroup>> myGroups() async {
+    final me = _requireProfile().mobile;
+    return [
+      for (final id in _groups.keys.toList().reversed)
+        if (_groups[id]!.$4.contains(me)) _groupFor(id, me),
+    ];
+  }
+
+  @override
+  Future<StudyGroup> createGroup(String name) async {
+    final me = _requireProfile().mobile;
+    final clean = name.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (clean.length < 2 || clean.length > 40) {
+      throw BackendException(StudyGroup.errorMessages['group:name']!);
+    }
+    if ((await myGroups()).length >= 10) {
+      throw BackendException(StudyGroup.errorMessages['group:too_many']!);
+    }
+    final id = _groups.length + 1;
+    // Same letters as the server's codes (no 0/O, 1/I/L, U).
+    const letters = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+    var n = 7919 * ++_groupCodeSeed + 104729;
+    var code = '';
+    for (var i = 0; i < 6; i++) {
+      code += letters[n % letters.length];
+      n = n ~/ letters.length + 31 * i;
+    }
+    _groups[id] = (clean, code, me, [me]);
+    return _groupFor(id, me);
+  }
+
+  @override
+  Future<StudyGroup> joinGroup(String code) async {
+    final me = _requireProfile().mobile;
+    final clean = StudyGroup.cleanCode(code);
+    final id = _groups.keys.where((k) => _groups[k]!.$2 == clean).firstOrNull;
+    if (id == null) {
+      throw BackendException(StudyGroup.errorMessages['group:not_found']!);
+    }
+    final members = _groups[id]!.$4;
+    if (!members.contains(me)) {
+      if ((await myGroups()).length >= 10) {
+        throw BackendException(StudyGroup.errorMessages['group:too_many']!);
+      }
+      members.add(me);
+    }
+    return _groupFor(id, me);
+  }
+
+  @override
+  Future<void> leaveGroup(int groupId) async {
+    final me = _requireProfile().mobile;
+    final g = _groups[groupId];
+    if (g == null) return;
+    g.$4.remove(me);
+    if (g.$4.isEmpty) _groups.remove(groupId);
+  }
+
+  @override
+  Future<List<LeaderboardEntry>> groupLeaderboard(int groupId) async {
+    final me = _requireProfile();
+    final members = _groups[groupId]?.$4 ?? const <String>[];
+    if (!members.contains(me.mobile)) return [];
+    final now = DateTime.now();
+    final monday = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(Duration(days: now.weekday - 1));
+    final scores = [
+      for (final mobile in members)
+        if (_accounts[mobile] case final account?)
+          (
+            account.$2,
+            _xpLog
+                .where((e) => e.$1 == mobile && !e.$3.isBefore(monday))
+                .fold<int>(0, (sum, e) => sum + e.$2),
+          ),
+    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    return [
+      for (final (profile, xp) in scores)
+        LeaderboardEntry(
+          rank: scores.indexWhere((e) => e.$2 == xp) + 1,
+          name: LeaderboardEntry.displayName(profile.name),
+          studentClass: profile.studentClass,
+          xp: xp,
+          streak: profile.currentStreak(now),
+          isMe: profile.mobile == me.mobile,
         ),
     ];
   }

@@ -64,6 +64,7 @@ void main() {
       'lib/screens/level_screen.dart',
       'lib/screens/features_screen.dart',
       'lib/screens/leaderboard_screen.dart',
+      'lib/widgets/groups_panel.dart',
       'lib/screens/news_approve_screen.dart',
       'lib/widgets/coming_soon.dart',
       'lib/widgets/step_indicator.dart',

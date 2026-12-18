@@ -194,6 +194,8 @@ void main() {
       expect(find.text('Neha D. (you)'), findsOneWidget);
       expect(find.text('50 XP'), findsOneWidget);
 
+      await tester.tap(find.byKey(const Key('board-everyone')));
+      await settle(tester);
       await tester.tap(find.text('All time'));
       await settle(tester);
       expect(find.text('20 XP'), findsOneWidget);
@@ -241,7 +243,7 @@ void main() {
       expect(find.text('Neha D. (you)'), findsOneWidget);
       expect(find.text('Asha R.'), findsNothing); // Class 6
 
-      await tester.tap(find.byKey(const Key('board-thisWeek')));
+      await tester.tap(find.byKey(const Key('board-everyone')));
       await settle(tester);
       expect(find.text('Asha R.'), findsOneWidget);
     });

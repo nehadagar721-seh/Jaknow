@@ -5,13 +5,15 @@ import '../services/backend.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
+import '../widgets/groups_panel.dart';
 import '../l10n/language.dart';
 
 /// The four boards a player can switch between.
-enum Board { league, myClass, thisWeek, allTime }
+enum Board { league, groups, myClass, everyone }
 
-/// Your weekly league (Bronze → Diamond, groups of up to 20), your class
-/// this week, and everyone this week or all time.
+/// Your weekly league (Bronze → Diamond, groups of up to 20), your own
+/// groups (GroupsPanel), your class this week, and everyone this week or
+/// all time.
 /// Only first name + last initial, class, streak and XP are shown.
 /// (No design yet: it follows the app's card style.)
 class LeaderboardScreen extends StatefulWidget {
@@ -27,6 +29,9 @@ class LeaderboardScreen extends StatefulWidget {
 class _LeaderboardScreenState extends State<LeaderboardScreen> {
   final Backend _backend = Backend.instance;
   late Board _board = widget.board;
+
+  /// On the Everyone tab: all time instead of this week.
+  bool _allTime = false;
   late Future<({League? league, List<LeaderboardEntry> rows})> _rows = _load();
 
   Future<({League? league, List<LeaderboardEntry> rows})> _load() async {
@@ -36,11 +41,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         return (league: league, rows: league.rows);
       case Board.myClass:
         return (league: null, rows: await _backend.classLeaderboard());
-      case Board.thisWeek:
-      case Board.allTime:
-        final rows = await _backend.leaderboard(
-          thisWeek: _board == Board.thisWeek,
-        );
+      case Board.groups: // GroupsPanel loads its own boards
+        return (league: null, rows: <LeaderboardEntry>[]);
+      case Board.everyone:
+        final rows = await _backend.leaderboard(thisWeek: !_allTime);
         return (league: null, rows: rows);
     }
   }
@@ -49,6 +53,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     if (board == _board) return;
     setState(() {
       _board = board;
+      _rows = _load();
+    });
+  }
+
+  void _switchTime(bool allTime) {
+    if (allTime == _allTime) return;
+    setState(() {
+      _allTime = allTime;
       _rows = _load();
     });
   }
@@ -68,7 +80,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               'No one in your class has XP yet this week. Finish today’s '
               'quiz to get on the board!',
             ),
-    Board.allTime => tr('No XP yet. Finish a quiz to get on the board!'),
+    Board.everyone when _allTime => tr(
+      'No XP yet. Finish a quiz to get on the board!',
+    ),
     _ => tr('No XP yet this week. Finish today’s quiz to get on the board!'),
   };
 
@@ -76,9 +90,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Widget build(BuildContext context) {
     final tabs = [
       (Board.league, tr('League')),
+      (Board.groups, tr('Groups')),
       (Board.myClass, tr('My class')),
-      (Board.thisWeek, tr('This week')),
-      (Board.allTime, tr('All time')),
+      (Board.everyone, tr('Everyone')),
     ];
     return Scaffold(
       body: SafeArea(
@@ -122,11 +136,32 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         onTap: () => _switchTo(board),
                       ),
                     ),
-                    if (board != Board.allTime) const SizedBox(width: 6),
+                    if (board != Board.everyone) const SizedBox(width: 6),
                   ],
                 ],
               ),
             ),
+            if (_board == Board.everyone) ...[
+              const SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  children: [
+                    _SmallSwitch(
+                      label: tr('This week'),
+                      selected: !_allTime,
+                      onTap: () => _switchTime(false),
+                    ),
+                    const SizedBox(width: 6),
+                    _SmallSwitch(
+                      label: tr('All time'),
+                      selected: _allTime,
+                      onTap: () => _switchTime(true),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             Expanded(
               child: _backend.currentProfile == null
@@ -136,6 +171,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         'rank against other learners.',
                       ),
                     )
+                  : _board == Board.groups
+                  ? const GroupsPanel()
                   : FutureBuilder<
                       ({League? league, List<LeaderboardEntry> rows})
                     >(
@@ -290,6 +327,40 @@ class _ZoneLabel extends StatelessWidget {
           fontSize: 12.5,
           letterSpacing: 0.8,
           color: color,
+        ),
+      ),
+    );
+  }
+}
+
+/// "This week" / "All time" under the Everyone tab.
+class _SmallSwitch extends StatelessWidget {
+  const _SmallSwitch({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Text(
+          label,
+          style: AppTextStyles.cardTitle.copyWith(
+            fontSize: 13.5,
+            color: selected ? AppColors.indigo : AppColors.muted,
+            decoration: selected ? TextDecoration.underline : null,
+            decorationColor: AppColors.indigo,
+            decorationThickness: 2,
+          ),
         ),
       ),
     );

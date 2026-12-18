@@ -716,4 +716,46 @@ const Map<String, String> hindiWords = {
   'No one in your class has XP yet this week. Finish today’s quiz to get on the board!': 'इस हफ़्ते तुम्हारी कक्षा में अभी किसी के पास XP नहीं है। आज का क्विज़ पूरा करो और बोर्ड पर आओ!',
   '{league} · earn XP to climb!': '{league} · XP कमाओ, ऊपर चढ़ो!',
   '{league} · #{rank} · {xp} XP': '{league} · #{rank} · {xp} XP',
+  'Groups': 'ग्रुप',
+  'Everyone': 'सभी',
+  'Please log in to use groups.': 'ग्रुप इस्तेमाल करने के लिए लॉग इन करो।',
+  'Give your group a name of 2 to 40 letters.':
+      'अपने ग्रुप को 2 से 40 अक्षरों का नाम दो।',
+  'You can be in up to 10 groups. Leave one to join another.': 'तुम ज़्यादा से ज़्यादा 10 ग्रुप में रह सकते हो। नया जोड़ने के लिए एक छोड़ो।',
+  'You’ve made 5 groups today. Try again tomorrow.':
+      'आज तुम 5 ग्रुप बना चुके हो। कल फिर कोशिश करो।',
+  'No group has that code. Check it and try again.':
+      'इस कोड का कोई ग्रुप नहीं है। कोड जाँचो और फिर कोशिश करो।',
+  'That group is full (200 people).': 'यह ग्रुप भर गया है (200 लोग)।',
+  'Something went wrong. Please try again.':
+      'कुछ गड़बड़ हो गई। फिर से कोशिश करो।',
+  'Make a group': 'ग्रुप बनाओ',
+  'e.g. Class 8B, Sharma family, Office quiz club':
+      'जैसे कक्षा 8B, शर्मा परिवार, ऑफ़िस क्विज़ क्लब',
+  'Make group': 'ग्रुप बनाओ',
+  'Group made! Share the code {code} so others can join.':
+      'ग्रुप बन गया! कोड {code} भेजो ताकि दूसरे जुड़ सकें।',
+  'Join a group': 'ग्रुप से जुड़ो',
+  'Type the 6-letter code': '6 अक्षरों का कोड लिखो',
+  'Join': 'जुड़ो',
+  'You joined {name}! 🎉': 'तुम {name} से जुड़ गए! 🎉',
+  'Join my group "{name}" on JaKnow! Open JaKnow → 🏆 Leaderboard → Groups → Join with a code, and type: {code}': 'JaKnow पर मेरे ग्रुप "{name}" से जुड़ो! JaKnow खोलो → 🏆 लीडरबोर्ड → ग्रुप → कोड से जुड़ो, और लिखो: {code}',
+  'Invite copied. Paste it in any chat.':
+      'न्योता कॉपी हो गया। किसी भी चैट में पेस्ट करो।',
+  'Leave {name}?': '{name} छोड़ना है?',
+  'You’re the only one in it, so the group will be deleted.':
+      'इसमें सिर्फ़ तुम हो, इसलिए ग्रुप मिट जाएगा।',
+  'You can join again later with its code.':
+      'तुम बाद में इसके कोड से फिर जुड़ सकते हो।',
+  'Join with a code': 'कोड से जुड़ो',
+  'THIS WEEK': 'इस हफ़्ते',
+  'Only you so far. Invite people with the code!':
+      'अभी सिर्फ़ तुम हो। कोड भेजकर लोगों को बुलाओ!',
+  'Play with your own people': 'अपने लोगों के साथ खेलो',
+  'Make a group for your class, school, family, office or friends. Share its code, and everyone in it gets a weekly leaderboard.': 'अपनी कक्षा, स्कूल, परिवार, ऑफ़िस या दोस्तों का ग्रुप बनाओ। उसका कोड भेजो, और ग्रुप के सभी लोगों को हर हफ़्ते का लीडरबोर्ड मिलेगा।',
+  '1 member': '1 सदस्य',
+  '{n} members': '{n} सदस्य',
+  'JOIN CODE': 'जुड़ने का कोड',
+  'Invite on WhatsApp': 'WhatsApp पर बुलाओ',
+  'Copy the invite': 'न्योता कॉपी करो',
 };

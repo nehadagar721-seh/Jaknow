@@ -125,8 +125,11 @@ class _QuizResultsViewState extends State<QuizResultsView>
 
   void _openLeaderboard() {
     _voice.stop();
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const LeaderboardScreen()));
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const LeaderboardScreen(board: Board.everyone),
+      ),
+    );
   }
 
   // Confetti showers: one for half or more right, a second for a

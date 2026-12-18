@@ -420,8 +420,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
 - MORE FUN (the user's choice, done one step at a time, in this order):
   1 Who am I? (done), 2 new quiz types (done: Quiz mix), 3 This day in history (done), 4 map games (done), 5 lesson stories (done), 6 news →
   related lesson (done), 7 challenge a friend on WhatsApp (done), 8 weekly leagues +
-  class/school leagues (8a weekly leagues + My class done; 8b school leagues
-  next: ask the user how schools are added).
+  class/school leagues (8a weekly leagues + My class done; 8b done as
+  GROUPS instead of school leagues, the user's choice so adults can play).
 - WHO AM I? (`who_am_i_screen.dart`, Home's indigo "🕵️ Who am I?" card
   under the speed round): `lib/data/who_am_i.dart` `whoAmIPuzzles` (24,
   English + Hindi, own words; 4 clues hardest first, answer + 3 wrong, a
@@ -515,6 +515,20 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   "Top N move up to X", last week's move; ▲ MOVING UP / SAFE / ▼ MOVING
   DOWN zones), My class, This week, All time (keys `board-<name>`). Home's
   🏆 card shows "🥉 Bronze League · #N · X XP".
+- GROUPS (step 8b, `supabase/groups.sql`, applied): anyone makes a group
+  (class, school, family, coaching, office, friends) with a 6-letter join
+  code (no 0/O/1/I/L/U); tables `study_groups` + `group_members` (RLS on,
+  no policies). Functions `my_groups`, `create_group` (2–40 letters; max 10
+  groups each, 5 made a day), `join_group` (case/spaces/dashes ignored, max
+  200 members), `leave_group` (last one out deletes it),
+  `get_group_leaderboard` (members only, this week's XP). Errors are keys
+  `group:…` → `StudyGroup.errorMessages` (shown with tr()). App:
+  `Backend.myGroups/createGroup/joinGroup/leaveGroup/groupLeaderboard`;
+  `widgets/groups_panel.dart` (`GroupsPanel`, keys group-create, group-join,
+  group-chip-<id>, group-code, group-invite, group-copy, group-leave):
+  invite = WhatsApp via `ChallengeScreen.openLink`. Leaderboard tabs are now
+  League · Groups · My class · Everyone (This week / All time switch inside;
+  quiz results' "See full leaderboard" opens Everyone).
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

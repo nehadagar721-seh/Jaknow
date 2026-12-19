@@ -42,7 +42,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   image_picker: ^1.2.4
-  speech_to_text: ^7.5.0
+  speech_to_text: 7.4.0 # NOT 7.5+: those need builtInKotlin=true and break the Android build
 
 dev_dependencies:
   flutter_test:

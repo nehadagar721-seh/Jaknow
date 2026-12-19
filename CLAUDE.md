@@ -265,7 +265,11 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     sample (`chooseVoice`, `preview`). Saved per language on the phone
     ('boojho_voice_en' / '_hi'; `chosenVoice`); `_pickClearestVoice` uses it
     if the phone still has it. Tests use `BoojhoVoice.testVoices`. ASK BY VOICE (the user's
-    choice; package `speech_to_text`, the phone's own free recognition):
+    choice; package `speech_to_text` PINNED to 7.4.0, the phone's own free
+    recognition; 7.5+ rely on AGP's built-in Kotlin, but our
+    gradle.properties has android.builtInKotlin=false, so they break the
+    Android build. Any new plugin must `apply plugin: 'kotlin-android'`
+    itself, check its android/build.gradle before adding it):
     `boojho_ears.dart` `BoojhoEars.instance` (tests swap in a fake):
     `listen(language, onWords, onEnd)` (en_IN / hi_IN, 20 s max, stops
     after 3 quiet s), `stop`, `cancel`, `isListening`. Chat's 🎤 (key

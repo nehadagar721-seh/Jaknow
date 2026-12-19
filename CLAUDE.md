@@ -548,6 +548,20 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   invite = WhatsApp via `ChallengeScreen.openLink`. Leaderboard tabs are now
   League · Groups · My class · Everyone (This week / All time switch inside;
   quiz results' "See full leaderboard" opens Everyone).
+- PAHELI TIME (the user's idea; sample `design/paheli-time-sample.png`):
+  after the FIRST daily quiz of each India day (Home's `_openQuiz`, after
+  the score is saved; `PaheliDays.showToday()` on the phone), `paheli_screen.dart`
+  pops up: blue intro "🧩 Paheli time!" (Let's go! / Not now), then 3 GK
+  pahelis (`gkPahelisFor(day)`, answers are GK things from our lessons),
+  then "🧩 7 more pahelis" about everyday things (`morePahelisFor(day)`:
+  home, food, nature, body). `lib/data/pahelis.dart`: `gkPahelis` (30) and
+  `everydayPahelis` (35), English + Hindi, our own words; the card always
+  shows the rhyming Hindi riddle "बूझो तो जानें!" (+ English meaning when
+  the app is English), 🔊 reads it, hint = 10 points instead of 20, 4
+  shuffled options, Boojho says "Boojh liya! 🎉" + a real fact. Same
+  pahelis all day, no repeats until the pool is used up. Paheli streak on
+  the phone (`PaheliDays`, days in a row with the 3 done). Practice only:
+  no XP. Not after lesson / picture quizzes.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

@@ -7,9 +7,13 @@ import 'package:jaknow/data/quiz_questions.dart';
 import 'package:jaknow/screens/home_screen.dart';
 import 'package:jaknow/screens/quiz_screen.dart';
 import 'package:jaknow/theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUp(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    SharedPreferences.setMockInitialValues({});
+  });
 
   void tallScreen(WidgetTester tester) {
     tester.view.physicalSize = const Size(390, 1300);
@@ -190,8 +194,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    // …and Continue goes back to Home with the streak now at 1.
+    // …Continue first pops up Paheli time (once a day); "Not now" closes
+    // it and goes back to Home with the streak now at 1.
     await tester.tap(find.text('Continue'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('🧩 Paheli time!'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('paheli-skip')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Ready to sharpen your mind?'), findsOneWidget);

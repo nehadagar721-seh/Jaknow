@@ -38,6 +38,7 @@ import 'challenge_screen.dart';
 import 'story_screen.dart';
 import '../data/chat_stories.dart';
 import 'chat_story_screen.dart';
+import 'paheli_screen.dart';
 import '../data/avatars.dart';
 import '../l10n/language.dart';
 import '../services/reminders.dart';
@@ -317,6 +318,14 @@ class _HomeScreenState extends State<HomeScreen>
     if (!mounted) return;
     setState(() {}); // redraw with the new streak
     _refreshRank();
+
+    // 🧩 Paheli time pops up after the first daily quiz of the day.
+    if (await PaheliDays.showToday()) {
+      if (!mounted) return;
+      await Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const PaheliScreen()));
+      if (!mounted) return;
+    }
 
     // The results screen already told them the score.
     if (wasDoneToday) {

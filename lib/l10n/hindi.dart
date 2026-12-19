@@ -765,4 +765,30 @@ const Map<String, String> hindiWords = {
   'Find the states': 'राज्य ढूँढो',
   'On WhatsApp': 'WhatsApp पर',
   'NEW': 'नई',
+  // Paheli time
+  'Paheli time! Let’s see if you can guess these.':
+      'पहेली का समय! देखते हैं, तुम इन्हें बूझ पाते हो या नहीं।',
+  'Boojh liya! 🎉 It’s {answer}.': 'बूझ लिया! 🎉 जवाब है {answer}।',
+  'Almost! The answer is {answer}.': 'लगभग! सही जवाब है {answer}।',
+  'You guessed {n} of {total}! {points} points.':
+      'तुमने {total} में से {n} बूझीं! {points} अंक।',
+  '🧩 Paheli time!': '🧩 पहेली का समय!',
+  'Great quiz! Now {n} quick riddles from Boojho. Guess the answer, use a hint if you’re stuck.': 'बढ़िया क्विज़! अब बूझो की {n} छोटी पहेलियाँ। जवाब बूझो, अटक जाओ तो संकेत ले लो।',
+  'Let’s go!': 'चलो शुरू करें!',
+  'Not now': 'अभी नहीं',
+  'Leave Paheli time': 'पहेली का समय छोड़ें',
+  'Paheli {n} of {total}': 'पहेली {n} / {total}',
+  '💡 Show a hint (−10 points)': '💡 संकेत दिखाओ (−10 अंक)',
+  'Next paheli': 'अगली पहेली',
+  'See how I did': 'देखो मैंने कैसा किया',
+  'Right answer: 20 points, or 10 with the hint':
+      'सही जवाब: 20 अंक, संकेत के साथ 10',
+  'Paheli champion! 🏆': 'पहेली चैंपियन! 🏆',
+  'Pahelis done!': 'पहेलियाँ पूरी!',
+  'Want more? I have {n} pahelis about everyday things: home, food, nature…': 'और चाहिए? मेरे पास रोज़ की चीज़ों पर {n} पहेलियाँ हैं: घर, खाना, प्रकृति…',
+  'Pahelis are for fun: no XP.': 'पहेलियाँ मज़े के लिए हैं: कोई XP नहीं।',
+  '🧩 {n} more pahelis': '🧩 {n} और पहेलियाँ',
+  '🔥 Paheli streak: 1 day': '🔥 पहेली स्ट्रीक: 1 दिन',
+  '🔥 Paheli streak: {n} days': '🔥 पहेली स्ट्रीक: {n} दिन',
+  'Hear it': 'सुनो',
 };

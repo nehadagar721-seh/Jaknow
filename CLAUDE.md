@@ -268,8 +268,17 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     desugaring + compileSdk 37 + the two receivers in the manifest. Tests
     never call `setUp`, so it does nothing there.
   - `boojho_brain.dart`: Boojho's hand-written GK facts and small talk.
-  - BOOJHO AI (the user's choice: real AI, FREE tier, answers only from the
-    app's lessons). `lesson_finder.dart` (`LessonFinder.find`) picks the 3
+  - BOOJHO AI (the user's choice: real AI, FREE tier; LESSONS FIRST, and
+    since Dec 2026 also general questions + chat memory, the user's choice).
+    The AI uses the matched lessons first; when they don't have the answer,
+    or no lesson matched (lessonIds may be empty), it answers from general
+    knowledge only when sure, kid-safe, no news (points to the News tab),
+    and starts with a [GENERAL] tag that the function strips, replying
+    `{answer, fromLesson: false}` → no "From the lesson" link.
+    `askBoojho` returns `BoojhoAnswer?` = (text, fromLesson). A question with
+    no new lesson match re-sends the LAST answer's lessons, and the last 10
+    chat messages go as history, so follow-ups ("where was he born?") work.
+    Without the AI everything falls back as below. `lesson_finder.dart` (`LessonFinder.find`) picks the 3
     best lessons for a question on the phone (English + Hindi; needs a
     title/key-point/Remember word and most of the question's words).
     `Backend.askBoojho(question, language, lessonIds, history)` calls Edge
@@ -278,7 +287,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     optional GEMINI_MODEL; OR, when secret GROQ_API_KEY is saved, Groq's free
     plan first (OpenAI-style API, GROQ_MODEL default openai/gpt-oss-120b),
     because the user's Google account gets new "AQ." keys that Google
-    refuses with 401 ACCESS_TOKEN_TYPE_UNSUPPORTED; answer ONLY from the notes, plain text, 2–5
+    refuses with 401 ACCESS_TOKEN_TYPE_UNSUPPORTED; notes first, plain text, 2–5
     sentences, Hindi if the app is Hindi). Returns null when the AI is
     unavailable (no key, free limit used up): the chat then uses
     Boojho's own fact if one matches, else the lesson's sentences that best

@@ -800,4 +800,7 @@ const Map<String, String> hindiWords = {
   'Tap below for 7 new ones!': 'नीचे टैप करो, 7 नई पहेलियों के लिए!',
   'More pahelis': 'और पहेलियाँ',
   'Everyday riddles': 'रोज़ की पहेलियाँ',
+  // Boojho AI
+  'I can’t think that through right now. Please try again in a little while!':
+      'अभी मैं इस पर सोच नहीं पा रहा। थोड़ी देर बाद फिर से पूछना!',
 };

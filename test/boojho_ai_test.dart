@@ -124,5 +124,55 @@ void main() {
       );
       expect(find.text('Read the lesson →'), findsOneWidget);
     });
+
+    testWidgets('no lesson fits: the AI answers from general knowledge', (
+      tester,
+    ) async {
+      List<String>? sent;
+      Backend.instance = MemoryBackend()
+        ..boojhoAi = (question, ids) {
+          sent = ids;
+          return 'Sunlight scatters, and blue scatters most.';
+        };
+      const question = 'Why do cats purr so much?';
+      expect(LessonFinder.find(question, builtInCourses), isEmpty);
+      await openChat(tester, question);
+      expect(sent, isEmpty);
+      expect(
+        find.text('Sunlight scatters, and blue scatters most.'),
+        findsOneWidget,
+      );
+      // Not from a lesson: no lesson link.
+      expect(find.textContaining('From the lesson:'), findsNothing);
+      expect(find.text('Read the lesson →'), findsNothing);
+    });
+
+    testWidgets('a follow-up keeps the last lesson and sends the chat', (
+      tester,
+    ) async {
+      final sent = <List<String>>[];
+      final backend = MemoryBackend()
+        ..boojhoAi = (question, ids) {
+          sent.add(ids);
+          return 'Answer to: $question';
+        };
+      Backend.instance = backend;
+      await openChat(tester, 'Who founded the Mughal empire?');
+      await tester.enterText(find.byType(TextField), 'zzqx yyvw?');
+      await tester.testTextInput.receiveAction(TextInputAction.send);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      expect(sent.length, 2);
+      expect(sent[1], sent[0]); // same lessons as before
+      expect(find.text('Answer to: zzqx yyvw?'), findsOneWidget);
+      expect(
+        backend.lastBoojhoHistory.map((m) => m.$2),
+        containsAllInOrder([
+          'Who founded the Mughal empire?',
+          'Answer to: Who founded the Mughal empire?',
+        ]),
+      );
+    });
   });
 }

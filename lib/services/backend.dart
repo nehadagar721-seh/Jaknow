@@ -478,13 +478,16 @@ abstract class Backend {
     int sort = 0,
   });
 
-  /// Boojho's AI answer to [question], using only the lessons with
-  /// [lessonIds] (best match first), in [language] ('en' or 'hi').
-  /// [history] is the chat so far: (true if Boojho said it, text).
+  /// Boojho's AI answer to [question], from the lessons with [lessonIds]
+  /// first (best match first; may be empty), in [language] ('en' or 'hi').
+  /// When the lessons don't have it, the AI answers from general knowledge
+  /// (only when sure) and `fromLesson` is false.
+  /// [history] is the chat so far: (true if Boojho said it, text), so
+  /// follow-up questions make sense.
   /// Returns null if the AI can't answer right now (no internet, not set
   /// up, free daily limit used up, or test mode); the chat then answers
   /// from the lesson itself.
-  Future<String?> askBoojho({
+  Future<BoojhoAnswer?> askBoojho({
     required String question,
     required String language,
     required List<String> lessonIds,
@@ -496,6 +499,10 @@ abstract class Backend {
   /// sent to it.
   static String loginEmail(String mobile) => '$mobile@phone.jaknow.app';
 }
+
+/// Boojho's AI answer, and whether it came from the lessons sent (only
+/// then does the chat show "From the lesson").
+typedef BoojhoAnswer = ({String text, bool fromLesson});
 
 // ---------- The real backend: Supabase ----------
 
@@ -955,13 +962,12 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<String?> askBoojho({
+  Future<BoojhoAnswer?> askBoojho({
     required String question,
     required String language,
     required List<String> lessonIds,
     List<(bool, String)> history = const [],
   }) async {
-    if (lessonIds.isEmpty) return null;
     try {
       final res = await _client.functions
           .invoke(
@@ -979,9 +985,11 @@ class SupabaseBackend implements Backend {
           .timeout(const Duration(seconds: 30));
       final data = res.data;
       final answer = data is Map ? data['answer'] : null;
-      return answer is String && answer.trim().isNotEmpty
-          ? answer.trim()
-          : null;
+      if (answer is! String || answer.trim().isEmpty) return null;
+      return (
+        text: answer.trim(),
+        fromLesson: data['fromLesson'] != false && lessonIds.isNotEmpty,
+      );
     } catch (error) {
       debugPrint('JaKnow: Boojho AI unavailable ($error).');
       return null;
@@ -1185,15 +1193,23 @@ class MemoryBackend implements Backend {
   }
 
   /// Tests can set this to play Boojho's AI; null = AI unavailable.
+  /// Its answer counts as "from the lesson" when lesson ids were sent.
   String? Function(String question, List<String> lessonIds)? boojhoAi;
 
+  /// The history sent with the last AI question (tests).
+  List<(bool, String)> lastBoojhoHistory = const [];
+
   @override
-  Future<String?> askBoojho({
+  Future<BoojhoAnswer?> askBoojho({
     required String question,
     required String language,
     required List<String> lessonIds,
     List<(bool, String)> history = const [],
-  }) async => boojhoAi?.call(question, lessonIds);
+  }) async {
+    lastBoojhoHistory = history;
+    final text = boojhoAi?.call(question, lessonIds);
+    return text == null ? null : (text: text, fromLesson: lessonIds.isNotEmpty);
+  }
 
   @override
   Future<bool> isNewsAdmin() async => newsAdmin;

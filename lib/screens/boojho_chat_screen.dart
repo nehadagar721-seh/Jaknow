@@ -133,50 +133,72 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
       if (m.quiz == null) (m.fromBoojho, m.text),
   ];
 
-  /// Answers [question] from the Library's lessons: the AI answers from
-  /// the best matching lessons; without the AI, Boojho reads out the best
-  /// lesson's key points. No matching lesson: his own GK facts, or "I
-  /// don't know".
+  /// Answers [question]: the AI answers from the best matching lessons,
+  /// or from the lessons of the last answer (a follow-up such as "who was
+  /// his wife?"), or from general knowledge when no lesson fits. Without
+  /// the AI, Boojho reads out the best lesson's sentences, or his own GK
+  /// facts, or says "I don't know".
   Future<void> _answer(String question) async {
     setState(() => _thinking = true);
     _scrollToEnd();
-    var lessons = const <LessonMatch>[];
+    var found = const <LessonMatch>[];
     try {
-      lessons = LessonFinder.find(
+      found = LessonFinder.find(
         question,
         await LibraryService.instance.courses(),
       );
     } catch (_) {}
     final fact = _brain.find(question);
-    if (lessons.isEmpty) {
+    // No new lesson: keep talking about the last one (follow-ups).
+    final send = found.isNotEmpty ? found : _lessons;
+    final history = _history();
+    final ai = await Backend.instance.askBoojho(
+      question: question,
+      language: Language.current.value,
+      lessonIds: [for (final m in send) m.lesson.id],
+      history: history.take(history.length - 1).toList(),
+    );
+    if (!mounted) return;
+    if (ai != null) {
+      _lessons = send;
+      _topic = null;
+      _general = !ai.fromLesson;
+      _reply(
+        _Message.boojho(
+          ai.text,
+          lesson: ai.fromLesson && send.isNotEmpty ? send.first : null,
+        ),
+      );
+      return;
+    }
+    // No AI right now.
+    _general = false;
+    if (found.isEmpty) {
       _topic = fact;
       _lessons = const [];
       _reply(_Message.boojho(fact?.answer ?? BoojhoBrain.dontKnow));
       return;
     }
-    final history = _history();
-    final ai = await Backend.instance.askBoojho(
-      question: question,
-      language: Language.current.value,
-      lessonIds: [for (final m in lessons) m.lesson.id],
-      history: history.take(history.length - 1).toList(),
-    );
-    if (!mounted) return;
-    _lessons = lessons;
+    _lessons = found;
     _topic = null;
-    final best = lessons.first;
+    final best = found.first;
+    // One of Boojho's own facts if it fits, else the lesson's sentences
+    // that best match the question.
     final answer =
-        ai ??
-        // No AI: one of Boojho's own facts if it fits, else the lesson's
-        // sentences that best match the question.
-        fact?.answer ??
-        LessonFinder.bestSentences(question, best.lesson);
-    if (ai == null && fact != null) _topic = fact;
-    _reply(_Message.boojho(answer, lesson: best), pause: ai == null);
+        fact?.answer ?? LessonFinder.bestSentences(question, best.lesson);
+    if (fact != null) _topic = fact;
+    _reply(_Message.boojho(answer, lesson: best), pause: true);
   }
 
-  /// A follow-up ("Explain simply", "Tell me more") about the last lesson
-  /// answer, asked to the AI; [offline] is used when the AI can't answer.
+  /// True when the last answer came from the AI's general knowledge (not
+  /// from a lesson): "Explain simply" / "Tell me more" ask the AI again.
+  bool _general = false;
+
+  /// "Explain simply" / "Tell me more" can ask the AI about the last answer.
+  bool get _canFollowUp => _topic == null && (_lessons.isNotEmpty || _general);
+
+  /// A follow-up ("Explain simply", "Tell me more") about the last answer,
+  /// asked to the AI; [offline] is used when the AI can't answer.
   Future<void> _followUp(String request, String offline) async {
     setState(() => _thinking = true);
     _scrollToEnd();
@@ -188,8 +210,13 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
       history: history.take(history.length - 1).toList(),
     );
     if (!mounted) return;
+    final lesson = _lessons.isEmpty
+        ? null
+        : ai == null || ai.fromLesson
+        ? _lessons.first
+        : null;
     _reply(
-      _Message.boojho(ai ?? offline, lesson: _lessons.first),
+      _Message.boojho(ai?.text ?? offline, lesson: lesson),
       pause: ai == null,
     );
   }
@@ -210,12 +237,17 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
     );
   }
 
+  /// Said when the AI can't be reached for a general follow-up.
+  String get _aiAway => tr(
+    'I can’t think that through right now. Please try again in a little while!',
+  );
+
   void _explainSimply() {
     setState(() => _messages.add(_Message.user(tr('Explain simply'))));
-    if (_topic == null && _lessons.isNotEmpty) {
+    if (_canFollowUp) {
       _followUp(
         'Please explain that more simply, in very easy words.',
-        _lessons.first.lesson.remember,
+        _lessons.isEmpty ? _aiAway : _lessons.first.lesson.remember,
       );
       return;
     }
@@ -229,10 +261,12 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
 
   void _tellMeMore() {
     setState(() => _messages.add(_Message.user(tr('Tell me more'))));
-    if (_topic == null && _lessons.isNotEmpty) {
+    if (_canFollowUp) {
       _followUp(
         'Please tell me more about that, with other details.',
-        _lessons.first.lesson.keyPoints.skip(2).join(' '),
+        _lessons.isEmpty
+            ? _aiAway
+            : _lessons.first.lesson.keyPoints.skip(2).join(' '),
       );
       return;
     }

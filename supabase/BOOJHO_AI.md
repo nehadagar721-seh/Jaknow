@@ -3,8 +3,11 @@
 Boojho answers chat questions from the app's own lessons with Google
 Gemini's **free tier**. The app finds the 3 best-matching lessons on the
 phone (`lib/services/lesson_finder.dart`); the Edge Function `ask-boojho`
-(`supabase/functions/ask-boojho/`) reads those lessons and asks Gemini to
-answer ONLY from them, in English or Hindi.
+(`supabase/functions/ask-boojho/`) reads those lessons and asks the AI to
+answer from them first, in English or Hindi. When the lessons don't have
+the answer (or no lesson matches), it answers from general knowledge, only
+when sure, and the app then shows no "From the lesson" link. The last few
+chat messages are sent too, so follow-up questions make sense.
 
 If the AI is not set up, or the free daily limit is used up, the app still
 answers: from Boojho's own facts or from the lesson's key points, with a

@@ -1,10 +1,13 @@
 // ask-boojho: Boojho's AI answers.
 //
 // The app finds the (up to 3) lessons that best match a question and sends
-// their ids here with the question. This function reads those lessons from
-// the `lessons` table and asks Google Gemini to answer ONLY from them, as
-// Boojho, in English or Hindi. If the answer is not in the lessons, Boojho
-// says he doesn't know yet (no made-up facts).
+// their ids here with the question (or none, when no lesson matches). This
+// function reads those lessons from the `lessons` table and asks the AI to
+// answer as Boojho, in English or Hindi: from the lessons first; when they
+// don't have the answer (or there are none), from general knowledge, only
+// when sure, kid-safe. Such answers come back with fromLesson: false, so
+// the app doesn't show "From the lesson". The chat history lets follow-up
+// questions ("who was his wife?") make sense.
 //
 // The Gemini key is a Supabase secret (GEMINI_API_KEY), never in the app.
 // It is a FREE key from Google AI Studio: as long as billing is not turned
@@ -17,16 +20,17 @@
 // Setup steps: supabase/BOOJHO_AI.md.
 //
 // Request (POST, JSON):
-//   { question: string, language: "en" | "hi", lessonIds: string[],
-//     history?: { from: "user" | "boojho", text: string }[] }
-// Reply: { answer: string } or { error: string } (the app then falls back).
+//   { question: string, language: "en" | "hi", lessonIds: string[] (may be
+//     empty), history?: { from: "user" | "boojho", text: string }[] }
+// Reply: { answer: string, fromLesson: boolean } or { error: string }
+// (the app then falls back).
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const MAX_QUESTION = 300; // characters
 const MAX_LESSONS = 3;
-const MAX_HISTORY = 6; // messages
+const MAX_HISTORY = 10; // messages (5 questions and answers)
 const MAX_HISTORY_TEXT = 600; // characters per message
 
 const CORS = {
@@ -64,20 +68,41 @@ function notes(l: LessonRow): string {
   return parts.join("\n");
 }
 
-function instructions(language: string): string {
+/// The tag the AI puts first when its answer is NOT from the lesson notes.
+const GENERAL_TAG = /^\s*\[general\]\s*/i;
+
+function instructions(language: string, hasLessons: boolean): string {
   const lang = language === "hi"
     ? "Answer in simple Hindi, written in Devanagari script (the lesson notes are in English; translate what you use)."
     : "Answer in simple English.";
+  const source = hasLessons
+    ? [
+      "Use the lesson notes given below first, and stay true to them.",
+      "If the notes don't have the answer, you may answer from your own general knowledge, but ONLY if you are sure it is correct. In that case begin your reply with the tag [GENERAL] (the app removes it).",
+    ]
+    : [
+      "No lesson in the app matched this question. Answer from your own general knowledge, but ONLY if you are sure it is correct. Begin your reply with the tag [GENERAL] (the app removes it).",
+    ];
   return [
-    "You are Boojho, the friendly cartoon guide of JaKnow, a general knowledge app for Indian school students (Class 5 to 12) and exam learners.",
-    "Answer the student's question using ONLY the lesson notes given below. Do not add facts, dates or names that are not in the notes.",
-    "If the notes do not contain the answer, say kindly that you don't know that one yet, and mention what your lessons do cover. Never guess.",
+    "You are Boojho, the friendly cartoon guide of JaKnow, a general knowledge app for Indian school students (Class 5 to 12), exam learners and curious adults.",
+    ...source,
+    "If you are not sure, say kindly that you don't know that one, and never guess dates, numbers or names.",
+    "Your knowledge stops at some point in the past: for very recent events or today's news, say so and suggest the app's News tab. Never invent news.",
+    "The chat so far is included: use it to understand follow-up questions such as 'who was his wife?' or 'why?'.",
     "The student cannot see the notes: call them 'my lessons' or 'the lesson', never 'notes' or 'the notes you gave me'.",
-    "If the question is not about studies, or is unkind or unsafe, gently bring the student back to learning.",
+    "Be safe for children: if a question is unkind, unsafe, about adult topics, or asks for medical, legal or money advice for a real person, gently say you can't help with that and bring the talk back to learning. Small talk is fine, but keep it short and friendly.",
     lang,
     "Keep it short: 2 to 5 short sentences, warm and encouraging, like a friendly older student. Plain text only: no lists, no bullet points, no markdown, no emojis, because your answer is also read aloud.",
-    "When the student asks to explain simply, use very easy words and one small example from the notes. When they ask for more, give other details from the notes.",
+    "When the student asks to explain simply, use very easy words and one small example. When they ask for more, give other details.",
   ].join("\n");
+}
+
+/// The AI's text → the app's reply (tag removed, plain text).
+function finish(raw: string, hasLessons: boolean) {
+  let text = raw.replace(/[*#_`]/g, "").trim();
+  const general = !hasLessons || GENERAL_TAG.test(text);
+  text = text.replace(GENERAL_TAG, "").trim();
+  return { answer: text, fromLesson: !general };
 }
 
 Deno.serve(async (req) => {
@@ -112,26 +137,26 @@ Deno.serve(async (req) => {
   const history = Array.isArray(body.history)
     ? (body.history as Record<string, unknown>[]).slice(-MAX_HISTORY)
     : [];
-  if (!question || ids.length === 0) {
-    return reply({ error: "Need a question and at least one lesson." }, 400);
-  }
+  if (!question) return reply({ error: "Need a question." }, 400);
 
   // Only real lessons from our own Library are used as notes.
-  const db = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
-  const { data, error } = await db
-    .from("lessons")
-    .select("id, title, key_points, remember, sections")
-    .in("id", ids);
-  if (error || !data || data.length === 0) {
-    return reply({ error: "Those lessons were not found." }, 404);
+  let lessons: LessonRow[] = [];
+  if (ids.length > 0) {
+    const db = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const { data, error } = await db
+      .from("lessons")
+      .select("id, title, key_points, remember, sections")
+      .in("id", ids);
+    if (error) return reply({ error: "Could not read the lessons." }, 500);
+    // Keep the app's order (best match first).
+    lessons = ((data ?? []) as LessonRow[]).sort((a, b) =>
+      ids.indexOf(a.id) - ids.indexOf(b.id)
+    );
   }
-  // Keep the app's order (best match first).
-  const lessons = (data as LessonRow[]).sort((a, b) =>
-    ids.indexOf(a.id) - ids.indexOf(b.id)
-  );
+  const hasLessons = lessons.length > 0;
 
   const contents = [
     ...history.map((m) => ({
@@ -141,9 +166,11 @@ Deno.serve(async (req) => {
     {
       role: "user",
       parts: [{
-        text: `LESSON NOTES:\n\n${
-          lessons.map(notes).join("\n\n")
-        }\n\nSTUDENT'S QUESTION: ${question}`,
+        text: hasLessons
+          ? `LESSON NOTES:\n\n${
+            lessons.map(notes).join("\n\n")
+          }\n\nSTUDENT'S QUESTION: ${question}`
+          : `STUDENT'S QUESTION: ${question}`,
       }],
     },
   ];
@@ -162,7 +189,7 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             model: Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-120b",
             messages: [
-              { role: "system", content: instructions(language) },
+              { role: "system", content: instructions(language, hasLessons) },
               ...contents.map((c) => ({
                 role: c.role === "model" ? "assistant" : "user",
                 content: c.parts.map((p) => p.text).join(""),
@@ -181,11 +208,12 @@ Deno.serve(async (req) => {
         return reply({ error: `AI unavailable (${res.status}).` }, 502);
       }
       const out = await res.json();
-      const answer = String(out?.choices?.[0]?.message?.content ?? "")
-        .replace(/[*#_`]/g, "")
-        .trim();
-      if (!answer) return reply({ error: "Empty answer." }, 502);
-      return reply({ answer });
+      const result = finish(
+        String(out?.choices?.[0]?.message?.content ?? ""),
+        hasLessons,
+      );
+      if (!result.answer) return reply({ error: "Empty answer." }, 502);
+      return reply(result);
     } catch (e) {
       console.log("Groq call failed", String(e));
       return reply({ error: "AI unavailable." }, 502);
@@ -196,7 +224,7 @@ Deno.serve(async (req) => {
     const url =
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const payload = JSON.stringify({
-      systemInstruction: { parts: [{ text: instructions(language) }] },
+      systemInstruction: { parts: [{ text: instructions(language, hasLessons) }] },
       contents,
       generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
     });
@@ -238,11 +266,10 @@ Deno.serve(async (req) => {
     const answer = (out?.candidates?.[0]?.content?.parts ?? [])
       .filter((p: Record<string, unknown>) => !p.thought)
       .map((p: Record<string, unknown>) => String(p.text ?? ""))
-      .join("")
-      .replace(/[*#_`]/g, "")
-      .trim();
-    if (!answer) return reply({ error: "Empty answer." }, 502);
-    return reply({ answer });
+      .join("");
+    const result = finish(answer, hasLessons);
+    if (!result.answer) return reply({ error: "Empty answer." }, 502);
+    return reply(result);
   } catch (e) {
     console.log("Gemini call failed", String(e));
     return reply({ error: "AI unavailable." }, 502);

@@ -831,4 +831,9 @@ const Map<String, String> hindiWords = {
   'natural': 'असली जैसी',
   'male': 'पुरुष',
   'female': 'महिला',
+  'Boojho can’t hear you. Please allow the microphone for JaKnow in your phone’s settings.': 'बूझो आपको सुन नहीं पा रहा। फ़ोन की सेटिंग में जाKnow के लिए माइक्रोफ़ोन की अनुमति दें।',
+  'I didn’t hear anything. Tap 🎤 and try again.':
+      'मुझे कुछ सुनाई नहीं दिया। 🎤 दबाकर फिर से बोलें।',
+  'Listening… ask your question': 'सुन रहा हूँ… अपना सवाल पूछो',
+  'Stop listening': 'सुनना बंद करें',
 };

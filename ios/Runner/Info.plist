@@ -79,6 +79,10 @@
 	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>JaKnow uses a photo you choose as your profile picture.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>JaKnow uses the microphone so you can ask Boojho questions by voice.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>JaKnow turns your spoken question into text for Boojho.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>JaKnow uses the camera to take your profile picture.</string>
 </dict>

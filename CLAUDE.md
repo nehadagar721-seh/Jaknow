@@ -264,7 +264,16 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     30; Android "-network" voices +20 in `voiceScore`). Tap = pick + hear a
     sample (`chooseVoice`, `preview`). Saved per language on the phone
     ('boojho_voice_en' / '_hi'; `chosenVoice`); `_pickClearestVoice` uses it
-    if the phone still has it. Tests use `BoojhoVoice.testVoices`. Pitch 1.25 and
+    if the phone still has it. Tests use `BoojhoVoice.testVoices`. ASK BY VOICE (the user's
+    choice; package `speech_to_text`, the phone's own free recognition):
+    `boojho_ears.dart` `BoojhoEars.instance` (tests swap in a fake):
+    `listen(language, onWords, onEnd)` (en_IN / hi_IN, 20 s max, stops
+    after 3 quiet s), `stop`, `cancel`, `isListening`. Chat's 🎤 (key
+    chat-mic, red while listening) fills the box as words are heard and
+    sends when the user stops; a SPOKEN question makes Boojho read his
+    answers aloud with `sayNow` (`_voiceChat`), even when he doesn't talk
+    by himself. Needs RECORD_AUDIO + the RecognitionService query
+    (AndroidManifest) and the microphone/speech texts in Info.plist. Pitch 1.25 and
     normal speed, to sound like a young boy (closer to a voice sample the
     user sent; real voice cloning would need a paid online service).
     Lip sync: `mouthOpenness(t)` opens the mouth once per syllable of each

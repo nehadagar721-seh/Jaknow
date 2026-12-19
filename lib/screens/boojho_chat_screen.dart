@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/quiz_questions.dart';
 import '../services/backend.dart';
 import '../services/boojho_brain.dart';
+import '../services/boojho_ears.dart';
 import '../services/boojho_voice.dart';
 import '../services/lesson_finder.dart';
 import '../services/library_service.dart';
@@ -10,7 +11,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho.dart';
-import '../widgets/coming_soon.dart';
 import '../l10n/language.dart';
 import 'lesson_screen.dart';
 
@@ -77,6 +77,11 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
   KnowledgeItem? _topic;
   bool _thinking = false; // shows "…" while Boojho "thinks"
 
+  /// True when the last question was SPOKEN (🎤): then Boojho reads his
+  /// answers out loud, even if "Boojho talks by himself" is off.
+  bool _voiceChat = false;
+  final BoojhoEars _ears = BoojhoEars.instance;
+
   @override
   void initState() {
     super.initState();
@@ -92,6 +97,7 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
 
   @override
   void dispose() {
+    _ears.cancel();
     _voice.stop();
     _clock.dispose();
     _input.dispose();
@@ -110,12 +116,67 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
       _messages.add(message);
     });
     _scrollToEnd();
-    _voice.say(message.text);
+    if (_voiceChat) {
+      _voice.sayNow(message.text);
+    } else {
+      _voice.say(message.text);
+    }
   }
 
-  void _ask(String question) {
+  /// The 🎤 button: listens to the question, shows the words in the box
+  /// as they are heard, and sends them when the user stops talking.
+  /// Tapping it again while listening stops and sends.
+  Future<void> _listen() async {
+    if (_ears.isListening.value) {
+      await _ears.stop();
+      return;
+    }
+    await _voice.stop(); // so the microphone doesn't hear Boojho
+    _input.clear();
+    final ok = await _ears.listen(
+      language: Language.current.value,
+      onWords: (words, done) {
+        if (!mounted) return;
+        _input.text = words;
+        if (!done) return;
+        if (words.trim().isEmpty) {
+          _didNotHear();
+        } else {
+          _voiceChat = true;
+          _ask(words, byVoice: true);
+        }
+      },
+      onEnd: () {
+        if (mounted && _input.text.trim().isEmpty) _didNotHear();
+      },
+    );
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            tr(
+              'Boojho can’t hear you. Please allow the microphone for JaKnow in your phone’s settings.',
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
+  void _didNotHear() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(tr('I didn’t hear anything. Tap 🎤 and try again.')),
+        ),
+      );
+  }
+
+  void _ask(String question, {bool byVoice = false}) {
     final text = question.trim();
     if (text.isEmpty) return;
+    _voiceChat = byVoice;
     _input.clear();
     setState(() => _messages.add(_Message.user(text)));
 
@@ -389,11 +450,17 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
                   const SizedBox(height: 12),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _InputRow(
-                      controller: _input,
-                      onSend: () => _ask(_input.text),
-                      onMic: () =>
-                          showComingSoon(context, tr('Talking to Boojho')),
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: _ears.isListening,
+                      builder: (context, listening, _) => _InputRow(
+                        controller: _input,
+                        listening: listening,
+                        onSend: () {
+                          if (listening) _ears.cancel();
+                          _ask(_input.text);
+                        },
+                        onMic: _listen,
+                      ),
                     ),
                   ),
                 ],
@@ -793,9 +860,11 @@ class _InputRow extends StatelessWidget {
     required this.controller,
     required this.onSend,
     required this.onMic,
+    this.listening = false,
   });
 
   final TextEditingController controller;
+  final bool listening;
   final VoidCallback onSend;
   final VoidCallback onMic;
 
@@ -810,23 +879,31 @@ class _InputRow extends StatelessWidget {
             textInputAction: TextInputAction.send,
             onSubmitted: (_) => onSend(),
             decoration: InputDecoration(
-              hintText: tr('Ask Boojho anything'),
+              hintText: listening
+                  ? tr('Listening… ask your question')
+                  : tr('Ask Boojho anything'),
               contentPadding: const EdgeInsets.fromLTRB(18, 15, 4, 15),
               suffixIcon: Padding(
                 padding: const EdgeInsets.all(5),
                 child: Material(
-                  color: AppColors.cream,
+                  // Red while the microphone is on.
+                  color: listening ? AppColors.error : AppColors.cream,
                   shape: const CircleBorder(),
                   child: InkWell(
+                    key: const Key('chat-mic'),
                     customBorder: const CircleBorder(),
                     onTap: onMic,
                     child: Tooltip(
-                      message: tr('Speak to Boojho'),
+                      message: listening
+                          ? tr('Stop listening')
+                          : tr('Speak to Boojho'),
                       child: SizedBox.square(
                         dimension: 40,
                         child: Icon(
-                          Icons.mic_none_rounded,
-                          color: AppColors.ink,
+                          listening
+                              ? Icons.mic_rounded
+                              : Icons.mic_none_rounded,
+                          color: listening ? AppColors.white : AppColors.ink,
                           size: 22,
                         ),
                       ),

@@ -59,8 +59,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
     if (_voice.isSpeaking.value) {
       _voice.stop();
     } else {
-      _voice.setMuted(false); // pressing play always turns the sound on
-      _voice.say(_message);
+      _voice.sayNow(_message);
     }
   }
 

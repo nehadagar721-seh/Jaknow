@@ -2,12 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Boojho's voice. Uses the device's built-in text-to-speech to read
 /// text out loud.
 ///
 /// There is only one voice for the whole app, shared by every screen:
-///   BoojhoVoice.instance.say('Hello!');
+///   BoojhoVoice.instance.say('Hello!');     // Boojho talks by himself
+///   BoojhoVoice.instance.sayNow('Hello!');  // the user tapped 🔊
+///
+/// [talksByHimself] is the user's setting (Profile → Study settings): when
+/// it's off, [say] stays quiet and only [sayNow] speaks.
 ///
 /// Screens can listen to [isSpeaking] (to move Boojho's mouth) and
 /// [isMuted] (to show the right speaker icon).
@@ -72,6 +77,31 @@ class BoojhoVoice {
   /// True when the user has turned Boojho's voice off.
   final ValueNotifier<bool> isMuted = ValueNotifier(false);
 
+  /// The user's setting: does Boojho speak by himself (when a screen
+  /// opens, after an answer…)? When false he only speaks when tapped.
+  /// Saved on the phone.
+  final ValueNotifier<bool> talksByHimself = ValueNotifier(true);
+
+  static const _talksKey = 'boojho_talks_by_himself';
+
+  /// Reads the saved setting (called at start-up by [warmUp]).
+  Future<void> loadSettings() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      talksByHimself.value = prefs.getBool(_talksKey) ?? true;
+    } catch (_) {}
+  }
+
+  /// Changes and saves [talksByHimself].
+  Future<void> setTalksByHimself(bool on) async {
+    talksByHimself.value = on;
+    if (!on) stop();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_talksKey, on);
+    } catch (_) {}
+  }
+
   FlutterTts? _tts;
 
   /// 'en' or 'hi': the language Boojho speaks (follows the app's language).
@@ -98,6 +128,7 @@ class BoojhoVoice {
   /// opening animation plays), so Boojho can talk the moment a screen
   /// appears instead of first spending a second or two setting up.
   Future<void> warmUp() async {
+    await loadSettings();
     await _voice();
   }
 
@@ -235,13 +266,24 @@ class BoojhoVoice {
       .where((s) => s.isNotEmpty)
       .toList();
 
-  /// Boojho reads [text] out loud, unless the voice is muted.
-  /// Anything he was already saying is stopped first.
-  ///
+  /// Boojho reads [text] out loud BY HIMSELF (a screen opened, an answer
+  /// was picked…), unless the voice is muted or the user turned
+  /// [talksByHimself] off. Anything he was already saying is stopped first.
+  Future<void> say(String text) async {
+    if (isMuted.value || !talksByHimself.value) return;
+    await _speak(text);
+  }
+
+  /// Boojho reads [text] because the user ASKED (tapped 🔊 or his face):
+  /// always speaks, and turns the mute off.
+  Future<void> sayNow(String text) async {
+    if (isMuted.value) isMuted.value = false;
+    await _speak(text);
+  }
+
   /// To sound more natural he says one sentence at a time, with a short
   /// pause in between, the way people talk.
-  Future<void> say(String text) async {
-    if (isMuted.value) return;
+  Future<void> _speak(String text) async {
     final tts = await _voice();
     if (tts == null) return;
     final myTurn = ++_turn;

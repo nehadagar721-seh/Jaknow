@@ -111,12 +111,11 @@ class _LessonScreenState extends State<LessonScreen>
       _voice.stop();
       return;
     }
-    _voice.setMuted(false);
     final l = _lesson;
     // Read whichever version is on screen.
     if (_fullRead) {
       final parts = [for (final s in l.sections) '${s.heading}. ${s.text}'];
-      _voice.say(
+      _voice.sayNow(
         '${l.title}. ${parts.join(' ')} ${tr('Remember:')} ${l.remember}',
       );
       return;
@@ -125,7 +124,7 @@ class _LessonScreenState extends State<LessonScreen>
       for (var i = 0; i < l.keyPoints.length; i++)
         '${tr('Point {n}.', {'n': i + 1})} ${l.keyPoints[i]}',
     ];
-    _voice.say(
+    _voice.sayNow(
       '${l.title}. ${points.join(' ')} ${tr('Remember:')} ${l.remember}',
     );
   }
@@ -312,7 +311,7 @@ class _LessonScreenState extends State<LessonScreen>
                           text: readFirst,
                           animation: _clock,
                           isSpeaking: speaking,
-                          onTap: () => _voice.say(readFirst),
+                          onTap: () => _voice.sayNow(readFirst),
                         ),
                       ),
                       const SizedBox(height: 12),

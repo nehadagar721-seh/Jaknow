@@ -181,7 +181,7 @@ class _OnThisDayScreenState extends State<OnThisDayScreen>
                   ValueListenableBuilder<bool>(
                     valueListenable: _voice.isSpeaking,
                     builder: (context, speaking, _) => GestureDetector(
-                      onTap: () => _voice.say('${e.year}. ${e.text}'),
+                      onTap: () => _voice.sayNow('${e.year}. ${e.text}'),
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
                         decoration: BoxDecoration(

@@ -115,7 +115,7 @@ class _LogInScreenState extends State<LogInScreen>
                       message: _message,
                       animation: _clock,
                       isSpeaking: speaking,
-                      onTap: () => _voice.say(_message),
+                      onTap: () => _voice.sayNow(_message),
                     ),
                   ),
                   const SizedBox(height: 22),

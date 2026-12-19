@@ -803,4 +803,10 @@ const Map<String, String> hindiWords = {
   // Boojho AI
   'I can’t think that through right now. Please try again in a little while!':
       'अभी मैं इस पर सोच नहीं पा रहा। थोड़ी देर बाद फिर से पूछना!',
+  // Boojho's voice setting
+  'Boojho talks by himself': 'बूझो ख़ुद बोले',
+  'He speaks when screens open and after answers':
+      'स्क्रीन खुलने पर और जवाब के बाद बोलता है',
+  'He only speaks when you tap 🔊 or his face':
+      'सिर्फ़ तब बोलेगा जब तुम 🔊 या उसके चेहरे पर टैप करो',
 };

@@ -221,12 +221,11 @@ class _NewsScreenState extends State<NewsScreen>
     }
     final stories = _shown;
     if (stories.isEmpty) return;
-    _voice.setMuted(false);
     final lines = [
       for (var i = 0; i < stories.length; i++)
         '${tr('Story {n}, {category}.', {'n': i + 1, 'category': tr(stories[i].category)})} ${stories[i].headline}.',
     ];
-    _voice.say(lines.join(' '));
+    _voice.sayNow(lines.join(' '));
   }
 
   Future<void> _openStory(NewsStory story) async {
@@ -1105,8 +1104,7 @@ class _StorySheet extends StatelessWidget {
                   icon: Icons.volume_up_outlined,
                   dark: false,
                   onPressed: () {
-                    voice.setMuted(false);
-                    voice.say(
+                    voice.sayNow(
                       '${story.headline}. ${story.paragraphs.join(' ')}',
                     );
                   },

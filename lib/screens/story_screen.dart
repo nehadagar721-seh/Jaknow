@@ -103,7 +103,7 @@ class _StoryScreenState extends State<StoryScreen> {
     });
     _checkSeen();
     if (_readAloud) {
-      _voice.say(widget.slides[_index].text);
+      _voice.sayNow(widget.slides[_index].text);
     } else {
       _voice.stop();
     }
@@ -114,8 +114,7 @@ class _StoryScreenState extends State<StoryScreen> {
       _readAloud = !_readAloud;
     });
     if (_readAloud) {
-      _voice.setMuted(false);
-      _voice.say(widget.slides[_index].text);
+      _voice.sayNow(widget.slides[_index].text);
     } else {
       _voice.stop();
     }

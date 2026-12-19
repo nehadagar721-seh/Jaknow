@@ -193,11 +193,12 @@ class _HomeScreenState extends State<HomeScreen>
     super.dispose();
   }
 
-  /// Boojho shows [line] in his bubble and says it out loud.
-  void _boojhoSays(String line) {
+  /// Boojho shows [line] in his bubble and says it out loud ([asked]: the
+  /// user tapped to hear it, so he speaks even when he doesn't talk by
+  /// himself).
+  void _boojhoSays(String line, {bool asked = false}) {
     setState(() => _boojhoLine = line);
-    _voice.setMuted(false);
-    _voice.say(line);
+    asked ? _voice.sayNow(line) : _voice.say(line);
   }
 
   void _onBoojhoTapped() {
@@ -751,10 +752,10 @@ class _HomeScreenState extends State<HomeScreen>
                       padding: const EdgeInsets.only(top: 12),
                       child: _FunFactCard(
                         fact: fact,
-                        onListen: () {
-                          _voice.setMuted(false);
-                          _boojhoSays('${tr('Did you know?')} ${fact.text}');
-                        },
+                        onListen: () => _boojhoSays(
+                          '${tr('Did you know?')} ${fact.text}',
+                          asked: true,
+                        ),
                         onRead: () => _openFactLesson(fact),
                       ),
                     );

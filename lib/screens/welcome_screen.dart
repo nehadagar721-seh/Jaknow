@@ -58,12 +58,11 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   ///   - quiet (not off) → speak again
   void _toggleSound() {
     if (_voice.isMuted.value) {
-      _voice.setMuted(false);
-      _voice.say(_message);
+      _voice.sayNow(_message);
     } else if (_voice.isSpeaking.value) {
       _voice.setMuted(true);
     } else {
-      _voice.say(_message);
+      _voice.sayNow(_message);
     }
   }
 

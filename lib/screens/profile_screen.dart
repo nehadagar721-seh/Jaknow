@@ -678,6 +678,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   .name,
               onTap: _changeLanguage,
             ),
+            const Divider(height: 1, color: AppColors.track),
+            const _BoojhoTalksRow(),
           ],
         ),
       ),
@@ -1060,6 +1062,48 @@ class _SettingRow extends StatelessWidget {
             const SizedBox(width: 4),
             const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Boojho talks by himself" on/off. Off: he only speaks when you tap 🔊
+/// or his face.
+class _BoojhoTalksRow extends StatelessWidget {
+  const _BoojhoTalksRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final voice = BoojhoVoice.instance;
+    return ValueListenableBuilder<bool>(
+      valueListenable: voice.talksByHimself,
+      // Its own Material: list tiles paint on the nearest Material, and the
+      // white card would hide that.
+      builder: (context, on, _) => Material(
+        type: MaterialType.transparency,
+        child: SwitchListTile(
+          key: const Key('boojho-talks-switch'),
+          value: on,
+          onChanged: voice.setTalksByHimself,
+          activeThumbColor: AppColors.white,
+          activeTrackColor: AppColors.indigo,
+          contentPadding: const EdgeInsets.fromLTRB(16, 2, 10, 2),
+          secondary: const Icon(
+            Icons.record_voice_over_outlined,
+            color: AppColors.indigo,
+            size: 22,
+          ),
+          title: Text(
+            tr('Boojho talks by himself'),
+            style: AppTextStyles.cardTitle.copyWith(fontSize: 15),
+          ),
+          subtitle: Text(
+            on
+                ? tr('He speaks when screens open and after answers')
+                : tr('He only speaks when you tap 🔊 or his face'),
+            style: AppTextStyles.subtitle.copyWith(fontSize: 13),
+          ),
         ),
       ),
     );

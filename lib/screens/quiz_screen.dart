@@ -342,7 +342,7 @@ class _QuizScreenState extends State<QuizScreen>
                               animation: _clock,
                               isSpeaking: speaking,
                               hop: gotItRight ? _cheers : 0,
-                              onSpeaker: () => _voice.say(_spokenLine),
+                              onSpeaker: () => _voice.sayNow(_spokenLine),
                             ),
                           ),
                           const SizedBox(height: 16),

@@ -180,8 +180,7 @@ class _ChatStoryScreenState extends State<ChatStoryScreen> {
         return _FactCard(
           text: b.text,
           onListen: () {
-            _voice.setMuted(false);
-            _voice.say(b.text);
+            _voice.sayNow(b.text);
           },
         );
       case ChatKind.them:

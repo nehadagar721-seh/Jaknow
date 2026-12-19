@@ -345,8 +345,7 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
                             onListen: i == 0
                                 ? null
                                 : () {
-                                    _voice.setMuted(false);
-                                    _voice.say(m.text);
+                                    _voice.sayNow(m.text);
                                   },
                           )
                         : _QuizInChat(

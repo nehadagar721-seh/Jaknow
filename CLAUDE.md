@@ -250,7 +250,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     mouth only moves while he talks. Stop the voice when leaving a screen.
     It picks the clearest English voice on the device (`voiceScore`,
     small preference for a MALE voice: the user does not want a female
-    voice) and says "JaKnow" as "Jaa Know" (`forSpeech`). Pitch 1.25 and
+    voice) and says "JaKnow" as "Jaa Know" (`forSpeech`). TWO WAYS TO
+    SPEAK (the user's choice, he talked too much): `say(text)` = Boojho
+    talks BY HIMSELF (screen opens, after answers); `sayNow(text)` = the
+    user TAPPED 🔊 / his face / Listen (always speaks, un-mutes). Setting
+    `talksByHimself` (Profile → Study settings → "Boojho talks by
+    himself", key boojho-talks-switch, saved on the phone as
+    'boojho_talks_by_himself', loaded by `warmUp`): off = `say` is silent.
+    New tap-to-hear buttons must use `sayNow`. Pitch 1.25 and
     normal speed, to sound like a young boy (closer to a voice sample the
     user sent; real voice cloning would need a paid online service).
     Lip sync: `mouthOpenness(t)` opens the mouth once per syllable of each

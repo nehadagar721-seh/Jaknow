@@ -117,7 +117,7 @@ class _ClassScreenState extends State<ClassScreen>
                           message: _boojhoLine,
                           animation: _clock,
                           isSpeaking: speaking,
-                          onTap: () => _voice.say(_boojhoLine),
+                          onTap: () => _voice.sayNow(_boojhoLine),
                         ),
                       ),
                       const SizedBox(height: 22),

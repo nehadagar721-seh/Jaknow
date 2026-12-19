@@ -249,7 +249,7 @@ class _PaheliScreenState extends State<PaheliScreen>
     'points': _score,
   });
 
-  void _speakRiddle() => _voice.say(_text.riddle.replaceAll('\n', ' '));
+  void _speakRiddle() => _voice.sayNow(_text.riddle.replaceAll('\n', ' '));
 
   @override
   Widget build(BuildContext context) {
@@ -492,7 +492,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                         speaking: speaking,
                         hop: _gotIt ? _celebrate : 0,
                         line: _boojhoLine(),
-                        onTap: () => _voice.say(_boojhoLine()),
+                        onTap: () => _voice.sayNow(_boojhoLine()),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -620,7 +620,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                                   {'n': _more.length},
                                 )
                               : _summaryLine(),
-                          onTap: () => _voice.say(_summaryLine()),
+                          onTap: () => _voice.sayNow(_summaryLine()),
                         ),
                       ),
                       const SizedBox(height: 10),

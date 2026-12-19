@@ -680,6 +680,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const Divider(height: 1, color: AppColors.track),
             const _BoojhoTalksRow(),
+            const Divider(height: 1, color: AppColors.track),
+            const _BoojhoVoiceRow(),
           ],
         ),
       ),
@@ -1029,6 +1031,7 @@ class _SectionLabel extends StatelessWidget {
 /// One tappable setting: icon, name, current value, and an arrow.
 class _SettingRow extends StatelessWidget {
   const _SettingRow({
+    super.key,
     required this.icon,
     required this.title,
     required this.value,
@@ -1103,6 +1106,217 @@ class _BoojhoTalksRow extends StatelessWidget {
                 ? tr('He speaks when screens open and after answers')
                 : tr('He only speaks when you tap 🔊 or his face'),
             style: AppTextStyles.subtitle.copyWith(fontSize: 13),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Boojho's voice": opens a list of the phone's voices. Tapping one plays
+/// a sample and picks it; "Automatic" lets the app pick the best one.
+class _BoojhoVoiceRow extends StatelessWidget {
+  const _BoojhoVoiceRow();
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: BoojhoVoice.instance.chosenVoice,
+      builder: (context, chosen, _) => Material(
+        type: MaterialType.transparency,
+        child: _SettingRow(
+          key: const Key('boojho-voice-row'),
+          icon: Icons.graphic_eq_rounded,
+          title: tr('Boojho’s voice'),
+          value: chosen == null ? tr('Automatic') : tr('Your pick'),
+          onTap: () => showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: AppColors.cream,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            builder: (_) => const BoojhoVoicePicker(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The list of the phone's voices (best first), each with ▶ to hear it.
+class BoojhoVoicePicker extends StatefulWidget {
+  const BoojhoVoicePicker({super.key});
+
+  @override
+  State<BoojhoVoicePicker> createState() => _BoojhoVoicePickerState();
+}
+
+class _BoojhoVoicePickerState extends State<BoojhoVoicePicker> {
+  final _voice = BoojhoVoice.instance;
+  late final Future<List<Map<String, String>>> _voices = _voice
+      .voicesForLanguage();
+
+  @override
+  void dispose() {
+    _voice.stop();
+    super.dispose();
+  }
+
+  Future<void> _pick(Map<String, String>? voice) async {
+    await _voice.chooseVoice(voice);
+    if (voice == null) {
+      _voice.sayNow(tr('Hi! I’m Boojho. Let’s learn something new today!'));
+    } else {
+      _voice.preview(voice);
+    }
+  }
+
+  Widget _tile({
+    required Key key,
+    required String title,
+    required String subtitle,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: selected ? AppColors.indigo : AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          key: key,
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.play_circle_fill_rounded,
+                  size: 30,
+                  color: selected ? AppColors.amber : AppColors.indigo,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: AppTextStyles.cardTitle.copyWith(
+                          fontSize: 15,
+                          color: selected ? AppColors.white : AppColors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: AppTextStyles.subtitle.copyWith(
+                          fontSize: 12.5,
+                          color: selected
+                              ? AppColors.white.withValues(alpha: 0.85)
+                              : AppColors.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (selected)
+                  const Icon(
+                    Icons.check_circle_rounded,
+                    color: AppColors.amber,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.8,
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr('Boojho’s voice'),
+                style: AppTextStyles.display.copyWith(fontSize: 22),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                tr('Tap a voice to hear it. The one you tap is kept.'),
+                style: AppTextStyles.subtitle.copyWith(fontSize: 13.5),
+              ),
+              const SizedBox(height: 14),
+              Flexible(
+                child: FutureBuilder<List<Map<String, String>>>(
+                  future: _voices,
+                  builder: (context, snap) {
+                    if (!snap.hasData) {
+                      return const Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.indigo,
+                          ),
+                        ),
+                      );
+                    }
+                    final voices = snap.data!;
+                    return ValueListenableBuilder<String?>(
+                      valueListenable: _voice.chosenVoice,
+                      builder: (context, chosen, _) => ListView(
+                        shrinkWrap: true,
+                        children: [
+                          _tile(
+                            key: const Key('voice-automatic'),
+                            title: tr('Automatic'),
+                            subtitle: tr('JaKnow picks the clearest voice'),
+                            selected: chosen == null,
+                            onTap: () => _pick(null),
+                          ),
+                          for (final (i, v) in voices.indexed)
+                            _tile(
+                              key: Key('voice-${v['name']}'),
+                              title: BoojhoVoice.voiceLabel(v, i + 1),
+                              subtitle: BoojhoVoice.voiceDetails(v),
+                              selected: chosen == v['name'],
+                              onTap: () => _pick(v),
+                            ),
+                          if (voices.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Text(
+                                tr('This phone has no other voices to choose.'),
+                                style: AppTextStyles.subtitle,
+                              ),
+                            ),
+                          const SizedBox(height: 8),
+                          Text(
+                            tr(
+                              'Tip: add more voices in your phone’s Settings → Text-to-speech.',
+                            ),
+                            style: AppTextStyles.subtitle.copyWith(
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),

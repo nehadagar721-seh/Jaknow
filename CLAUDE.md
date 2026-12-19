@@ -257,7 +257,14 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     `talksByHimself` (Profile → Study settings → "Boojho talks by
     himself", key boojho-talks-switch, saved on the phone as
     'boojho_talks_by_himself', loaded by `warmUp`): off = `say` is silent.
-    New tap-to-hear buttons must use `sayNow`. Pitch 1.25 and
+    New tap-to-hear buttons must use `sayNow`. VOICE PICKER (the user's choice,
+    free, no package): Profile → Study settings → "Boojho's voice"
+    (key boojho-voice-row) opens `BoojhoVoicePicker`: "Automatic" + the
+    phone's voices for the language, best first (`voicesForLanguage`, max
+    30; Android "-network" voices +20 in `voiceScore`). Tap = pick + hear a
+    sample (`chooseVoice`, `preview`). Saved per language on the phone
+    ('boojho_voice_en' / '_hi'; `chosenVoice`); `_pickClearestVoice` uses it
+    if the phone still has it. Tests use `BoojhoVoice.testVoices`. Pitch 1.25 and
     normal speed, to sound like a young boy (closer to a voice sample the
     user sent; real voice cloning would need a paid online service).
     Lip sync: `mouthOpenness(t)` opens the mouth once per syllable of each

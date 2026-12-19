@@ -809,4 +809,26 @@ const Map<String, String> hindiWords = {
       'स्क्रीन खुलने पर और जवाब के बाद बोलता है',
   'He only speaks when you tap 🔊 or his face':
       'सिर्फ़ तब बोलेगा जब तुम 🔊 या उसके चेहरे पर टैप करो',
+  'Boojho’s voice': 'बूझो की आवाज़',
+  'Automatic': 'अपने-आप',
+  'Your pick': 'आपकी पसंद',
+  'Hi! I’m Boojho. Let’s learn something new today!':
+      'नमस्ते! मैं बूझो हूँ। चलो कुछ नया सीखें!',
+  'Tap a voice to hear it. The one you tap is kept.':
+      'आवाज़ सुनने के लिए उस पर टैप करें। जिस पर टैप करेंगे, वही रहेगी।',
+  'JaKnow picks the clearest voice': 'जाKnow सबसे साफ़ आवाज़ चुनता है',
+  'This phone has no other voices to choose.':
+      'इस फ़ोन में चुनने के लिए और आवाज़ें नहीं हैं।',
+  'Tip: add more voices in your phone’s Settings → Text-to-speech.':
+      'सुझाव: फ़ोन की सेटिंग → टेक्स्ट-टू-स्पीच में और आवाज़ें जोड़ें।',
+  'Voice {n}': 'आवाज़ {n}',
+  'Indian English': 'भारतीय अंग्रेज़ी',
+  'British English': 'ब्रिटिश अंग्रेज़ी',
+  'American English': 'अमेरिकी अंग्रेज़ी',
+  'Australian English': 'ऑस्ट्रेलियाई अंग्रेज़ी',
+  'Hindi': 'हिन्दी',
+  'natural, needs internet': 'असली जैसी, इंटरनेट चाहिए',
+  'natural': 'असली जैसी',
+  'male': 'पुरुष',
+  'female': 'महिला',
 };

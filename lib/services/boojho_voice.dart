@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/language.dart';
+
 /// Boojho's voice. Uses the device's built-in text-to-speech to read
 /// text out loud.
 ///
@@ -84,12 +86,141 @@ class BoojhoVoice {
 
   static const _talksKey = 'boojho_talks_by_himself';
 
-  /// Reads the saved setting (called at start-up by [warmUp]).
+  /// Reads the saved settings (called at start-up by [warmUp]).
   Future<void> loadSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       talksByHimself.value = prefs.getBool(_talksKey) ?? true;
+      for (final code in ['en', 'hi']) {
+        _chosen[code] = prefs.getString('$_voiceKey$code');
+      }
+      chosenVoice.value = _chosen[_language];
     } catch (_) {}
+  }
+
+  // ---- The voice the user picked ("Boojho's voice" in Profile) ----
+
+  static const _voiceKey = 'boojho_voice_';
+
+  /// The name of the voice the user picked for each language
+  /// ('en' / 'hi'); null = pick the best one automatically.
+  final Map<String, String?> _chosen = {};
+
+  /// The picked voice's name for the current language (null = automatic).
+  final ValueNotifier<String?> chosenVoice = ValueNotifier(null);
+
+  /// Tests set this instead of asking the phone for its voices.
+  @visibleForTesting
+  static List<Map<String, String>>? testVoices;
+
+  /// The phone's voices for the current language, best first (the same
+  /// order [voiceScore] would pick them in). At most 30.
+  Future<List<Map<String, String>>> voicesForLanguage() async {
+    final all = testVoices ?? await _phoneVoices();
+    final usable = [
+      for (final v in all)
+        if (voiceScore(v, language: _language) > 0) v,
+    ];
+    usable.sort(
+      (a, b) => voiceScore(
+        b,
+        language: _language,
+      ).compareTo(voiceScore(a, language: _language)),
+    );
+    return usable.take(30).toList();
+  }
+
+  Future<List<Map<String, String>>> _phoneVoices() async {
+    final tts = await _voice();
+    if (tts == null) return [];
+    try {
+      var voices = await tts.getVoices as List<dynamic>? ?? [];
+      // Web browsers load their voice list a moment after the page opens.
+      if (voices.isEmpty && kIsWeb) {
+        await Future<void>.delayed(const Duration(milliseconds: 600));
+        voices = await tts.getVoices as List<dynamic>? ?? [];
+      }
+      return [
+        for (final raw in voices)
+          Map<String, String>.from(
+            (raw as Map).map((k, v) => MapEntry('$k', '$v')),
+          ),
+      ];
+    } catch (error) {
+      debugPrint('Could not list the voices: $error');
+      return [];
+    }
+  }
+
+  /// Uses [voice] from now on (null = automatic, the best voice) and saves
+  /// the choice for the current language.
+  Future<void> chooseVoice(Map<String, String>? voice) async {
+    final name = voice?['name'];
+    _chosen[_language] = name;
+    chosenVoice.value = name;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (name == null) {
+        await prefs.remove('$_voiceKey$_language');
+      } else {
+        await prefs.setString('$_voiceKey$_language', name);
+      }
+    } catch (_) {}
+    final tts = _tts;
+    if (tts != null) await _pickClearestVoice(tts);
+  }
+
+  /// A friendly name for a voice in the list. iPhone voices have real
+  /// names (Rishi, Veena); Android ones are codes ("en-in-x-ene-network"),
+  /// so those become "Voice 1", "Voice 2"…
+  static String voiceLabel(Map<String, String> voice, int number) {
+    final name = voice['name'] ?? '';
+    final isCode =
+        name.contains('-x-') || !RegExp(r'[a-zA-Z]{3}').hasMatch(name);
+    if (isCode || name.length > 28) return tr('Voice {n}', {'n': '$number'});
+    return name;
+  }
+
+  /// "Indian English · natural, needs internet" and so on.
+  static String voiceDetails(Map<String, String> voice) {
+    final name = (voice['name'] ?? '').toLowerCase();
+    final locale = (voice['locale'] ?? '').toLowerCase().replaceAll('_', '-');
+    final accent = switch (locale) {
+      'en-in' => tr('Indian English'),
+      'en-gb' => tr('British English'),
+      'en-us' => tr('American English'),
+      'en-au' => tr('Australian English'),
+      'hi-in' => tr('Hindi'),
+      _ => locale,
+    };
+    final parts = [accent];
+    if (name.contains('network')) {
+      parts.add(tr('natural, needs internet'));
+    } else if (name.contains('natural') ||
+        name.contains('neural') ||
+        name.contains('premium') ||
+        name.contains('enhanced')) {
+      parts.add(tr('natural'));
+    }
+    final gender = (voice['gender'] ?? '').toLowerCase();
+    if (gender == 'male') parts.add(tr('male'));
+    if (gender == 'female') parts.add(tr('female'));
+    return parts.join(' · ');
+  }
+
+  /// Plays a short sample in [voice] (when the user taps it in the list).
+  Future<void> preview(Map<String, String> voice) async {
+    final tts = await _voice();
+    if (tts == null) return;
+    await stop();
+    await _try(
+      'voice',
+      () => tts.setVoice({'name': voice['name']!, 'locale': voice['locale']!}),
+    );
+    final sample = _language == 'hi'
+        ? 'नमस्ते! मैं बूझो हूँ। चलो कुछ नया सीखें!'
+        : 'Hi! I’m Boojho. Let’s learn something new today!';
+    await _speak(sample, keepVoice: true);
   }
 
   /// Changes and saves [talksByHimself].
@@ -104,6 +235,9 @@ class BoojhoVoice {
 
   FlutterTts? _tts;
 
+  /// False right after a [preview] put another voice on for a moment.
+  bool _voiceIsSet = true;
+
   /// 'en' or 'hi': the language Boojho speaks (follows the app's language).
   String _language = 'en';
 
@@ -111,6 +245,7 @@ class BoojhoVoice {
   Future<void> useLanguage(String code) async {
     if (code == _language) return;
     _language = code;
+    chosenVoice.value = _chosen[code];
     final tts = _tts;
     if (tts == null) return; // set up with this language when first needed
     await stop();
@@ -177,9 +312,11 @@ class BoojhoVoice {
     }
   }
 
-  /// Looks at every voice on the device and uses the one with the best
+  /// Uses the voice the user picked, if the phone still has it; otherwise
+  /// looks at every voice on the device and uses the one with the best
   /// [voiceScore]. If anything goes wrong, the device's default voice is kept.
   Future<void> _pickClearestVoice(FlutterTts tts) async {
+    _voiceIsSet = true;
     try {
       var voices = await tts.getVoices as List<dynamic>? ?? [];
       // Web browsers load their voice list a moment after the page opens.
@@ -190,10 +327,15 @@ class BoojhoVoice {
 
       Map<String, String>? best;
       var bestScore = 0;
+      final picked = _chosen[_language];
       for (final raw in voices) {
         final voice = Map<String, String>.from(
           (raw as Map).map((k, v) => MapEntry('$k', '$v')),
         );
+        if (picked != null && voice['name'] == picked) {
+          best = voice;
+          break;
+        }
         final score = voiceScore(voice, language: _language);
         if (score > bestScore) {
           best = voice;
@@ -234,6 +376,8 @@ class BoojhoVoice {
     if (quality == 'very high') score += 20;
     if (quality == 'high') score += 15;
     if (name.contains('google')) score += 25;
+    // Android's online Google voices ("…-network") sound the most human.
+    if (name.contains('network')) score += 20;
     // Old robotic-sounding voices.
     if (name.contains('espeak') || name.contains('compact')) score -= 40;
     if (quality == 'low' || quality == 'very low') score -= 20;
@@ -283,9 +427,12 @@ class BoojhoVoice {
 
   /// To sound more natural he says one sentence at a time, with a short
   /// pause in between, the way people talk.
-  Future<void> _speak(String text) async {
+  Future<void> _speak(String text, {bool keepVoice = false}) async {
     final tts = await _voice();
     if (tts == null) return;
+    // After a preview, go back to the chosen voice.
+    if (!keepVoice && !_voiceIsSet) await _pickClearestVoice(tts);
+    _voiceIsSet = !keepVoice;
     final myTurn = ++_turn;
     try {
       if (isSpeaking.value) {

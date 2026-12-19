@@ -93,7 +93,15 @@ enum _Stage { intro, playing, summary }
 /// 🧩 Paheli time: pops up after the daily quiz. 3 GK pahelis first, then
 /// "7 more pahelis" about everyday things. Practice only: no XP.
 class PaheliScreen extends StatefulWidget {
-  const PaheliScreen({super.key, this.gk, this.more});
+  const PaheliScreen({super.key, this.gk, this.more}) : anyTime = false;
+
+  /// From Home's 🧩 strip, any time: straight into 7 everyday pahelis,
+  /// and "7 more pahelis" keeps giving new ones (no streak, no intro).
+  const PaheliScreen.anyTime({super.key, this.more})
+    : gk = null,
+      anyTime = true;
+
+  final bool anyTime;
 
   /// The pahelis to play (tests pass their own); otherwise today's.
   final List<Paheli>? gk;
@@ -112,7 +120,18 @@ class _PaheliScreenState extends State<PaheliScreen>
   )..repeat();
 
   late final List<Paheli> _gk = widget.gk ?? gkPahelisFor();
-  late final List<Paheli> _more = widget.more ?? morePahelisFor();
+  late final List<Paheli> _more =
+      widget.more ?? (widget.anyTime ? _nextBatch() : morePahelisFor());
+
+  /// Everyday pahelis already played on this screen (any-time mode).
+  final Set<String> _played = {};
+
+  /// A new batch of everyday pahelis, none played yet on this screen.
+  List<Paheli> _nextBatch() {
+    final batch = randomEverydayPahelis(exclude: _played);
+    _played.addAll(batch.map((p) => p.id));
+    return batch;
+  }
 
   _Stage _stage = _Stage.intro;
   bool _playingMore = false;
@@ -138,6 +157,12 @@ class _PaheliScreenState extends State<PaheliScreen>
     PaheliDays.streak().then((s) {
       if (mounted) setState(() => _streak = s);
     });
+    if (widget.anyTime) {
+      _played.addAll(_more.map((p) => p.id));
+      _start(_more, more: true);
+      _voice.say(tr('बूझो तो जानें! Here are some everyday pahelis.'));
+      return;
+    }
     _voice.say(tr('Paheli time! Let’s see if you can guess these.'));
   }
 
@@ -519,7 +544,7 @@ class _PaheliScreenState extends State<PaheliScreen>
 
   Widget _summary() {
     final total = _set.length * paheliPoints(right: true, usedHint: false);
-    final canMore = !_playingMore && !_moreDone;
+    final canMore = widget.anyTime || (!_playingMore && !_moreDone);
     return Stack(
       children: [
         Padding(
@@ -586,7 +611,9 @@ class _PaheliScreenState extends State<PaheliScreen>
                           clock: _clock,
                           speaking: speaking,
                           hop: _right > 0 ? 1 : 0,
-                          line: canMore
+                          line: widget.anyTime
+                              ? '${_summaryLine()} ${tr('Tap below for 7 new ones!')}'
+                              : canMore
                               ? tr(
                                   'Want more? I have {n} pahelis about '
                                   'everyday things: home, food, nature…',
@@ -619,7 +646,10 @@ class _PaheliScreenState extends State<PaheliScreen>
                       shape: const StadiumBorder(),
                       textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                     ),
-                    onPressed: () => _start(_more, more: true),
+                    onPressed: () => _start(
+                      widget.anyTime ? _nextBatch() : _more,
+                      more: true,
+                    ),
                     child: Text(tr('🧩 {n} more pahelis', {'n': _more.length})),
                   ),
                 ),

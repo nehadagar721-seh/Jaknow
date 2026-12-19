@@ -346,6 +346,13 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
+  /// The 🧩 strip: everyday pahelis any time (more after each 7).
+  Future<void> _openPahelis() async {
+    _voice.stop();
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const PaheliScreen.anyTime()));
+  }
+
   /// Opens the profile; redraw afterwards in case anything changed there.
   Future<void> _openProfile() async {
     _voice.stop();
@@ -786,6 +793,8 @@ class _HomeScreenState extends State<HomeScreen>
                     onTap: _openLeaderboard,
                   ),
                 ),
+                const SizedBox(height: 10),
+                _PaheliStrip(onTap: _openPahelis),
                 const SizedBox(height: 22),
                 Text(
                   tr('BROWSE TOPICS'),
@@ -1866,6 +1875,60 @@ class _ProfileButton extends StatelessWidget {
                       color: AppColors.indigo,
                     ),
                   ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A slim indigo strip under the 🏆 card: everyday pahelis, any time.
+class _PaheliStrip extends StatelessWidget {
+  const _PaheliStrip({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      key: const Key('paheli-strip'),
+      color: AppColors.indigo,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 11, 12, 11),
+          child: Row(
+            children: [
+              const Text('🧩', style: TextStyle(fontSize: 20)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: tr('More pahelis'),
+                        style: AppTextStyles.cardTitle.copyWith(
+                          color: AppColors.white,
+                          fontSize: 15,
+                        ),
+                      ),
+                      TextSpan(
+                        text: '  ·  ${tr('Everyday riddles')}',
+                        style: AppTextStyles.cardBody.copyWith(
+                          color: AppColors.white.withValues(alpha: 0.75),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.amber),
+            ],
           ),
         ),
       ),

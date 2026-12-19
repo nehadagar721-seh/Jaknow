@@ -794,4 +794,10 @@ const Map<String, String> hindiWords = {
   // News sections
   '🌍 WORLD NEWS': '🌍 विश्व समाचार',
   '🇮🇳 INDIA NEWS': '🇮🇳 भारत समाचार',
+  // Paheli strip
+  'बूझो तो जानें! Here are some everyday pahelis.':
+      'बूझो तो जानें! ये रहीं रोज़ की चीज़ों की पहेलियाँ।',
+  'Tap below for 7 new ones!': 'नीचे टैप करो, 7 नई पहेलियों के लिए!',
+  'More pahelis': 'और पहेलियाँ',
+  'Everyday riddles': 'रोज़ की पहेलियाँ',
 };

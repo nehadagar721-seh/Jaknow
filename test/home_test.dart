@@ -35,6 +35,24 @@ void main() {
     expect(find.text('History'), findsOneWidget);
   });
 
+  testWidgets('the 🧩 strip under the leaderboard opens more pahelis', (
+    tester,
+  ) async {
+    await openHome(tester);
+    final strip = find.byKey(const Key('paheli-strip'));
+    await tester.ensureVisible(strip);
+    await tester.pump();
+    expect(find.text('Leaderboard'), findsOneWidget);
+    expect(
+      tester.getTopLeft(strip).dy,
+      greaterThan(tester.getTopLeft(find.text('Leaderboard')).dy),
+    );
+    await tester.tap(strip);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Paheli 1 of 7'), findsOneWidget);
+  });
+
   testWidgets('every topic card shows its picture', (tester) async {
     await openHome(tester);
     for (final name in [

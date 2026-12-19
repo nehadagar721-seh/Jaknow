@@ -71,7 +71,7 @@ void main() {
   );
 
   testWidgets('play 3 GK pahelis, then 7 more', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.binding.setSurfaceSize(const Size(390, 1800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final gk = gkPahelis.take(3).toList();
     final more = everydayPahelis.take(7).toList();
@@ -91,11 +91,6 @@ void main() {
       await tester.ensureVisible(find.text(text));
       await tester.tap(find.text(text));
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('paheli-next')),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
       await tester.ensureVisible(find.byKey(const Key('paheli-next')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('paheli-next')));
@@ -135,6 +130,55 @@ void main() {
     // After the 7 more, only Done is left.
     expect(find.byKey(const Key('paheli-more')), findsNothing);
     expect(find.byKey(const Key('paheli-done')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  test('random everyday batches skip the ones already played', () {
+    final first = randomEverydayPahelis();
+    expect(first.length, 7);
+    final second = randomEverydayPahelis(
+      exclude: first.map((p) => p.id).toSet(),
+    );
+    expect(second.length, 7);
+    expect(second.toSet().intersection(first.toSet()), isEmpty);
+    // Too few left: starts again from the whole pool.
+    final almostAll = everydayPahelis.skip(3).map((p) => p.id).toSet();
+    expect(randomEverydayPahelis(exclude: almostAll).length, 7);
+  });
+
+  testWidgets('any time: straight into 7 everyday pahelis, then 7 new ones', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final more = everydayPahelis.take(7).toList();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: PaheliScreen.anyTime(more: more),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('🧩 Paheli time!'), findsNothing); // no intro
+    expect(find.text('Paheli 1 of 7'), findsOneWidget);
+    for (final p in more) {
+      await tester.ensureVisible(find.text(p.en.answer));
+      await tester.tap(find.text(p.en.answer));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.ensureVisible(find.byKey(const Key('paheli-next')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('paheli-next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    expect(find.text('Paheli champion! 🏆'), findsOneWidget);
+    // "7 more" keeps coming, with new pahelis.
+    await tester.tap(find.byKey(const Key('paheli-more')));
+    await tester.pump();
+    expect(find.text('Paheli 1 of 7'), findsOneWidget);
+    for (final p in more) {
+      expect(find.text(p.hi.riddle), findsNothing);
+    }
     await tester.pump(const Duration(seconds: 3));
   });
 }

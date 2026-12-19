@@ -77,6 +77,19 @@ List<Paheli> gkPahelisFor([DateTime? day]) =>
 List<Paheli> morePahelisFor([DateTime? day]) =>
     _forDay(everydayPahelis, paheliMoreCount, 19122026, day);
 
+/// [count] random everyday pahelis, leaving out the ids in [exclude]
+/// (when too few are left, it starts again from the whole pool).
+List<Paheli> randomEverydayPahelis({
+  int count = paheliMoreCount,
+  Set<String> exclude = const {},
+  math.Random? random,
+}) {
+  var pool = everydayPahelis.where((p) => !exclude.contains(p.id)).toList();
+  if (pool.length < count) pool = [...everydayPahelis];
+  pool.shuffle(random ?? math.Random());
+  return pool.take(count).toList();
+}
+
 /// GK pahelis: the answers are things from our lessons (symbols, places,
 /// people, science). Written for JaKnow in our own words.
 const List<Paheli> gkPahelis = [

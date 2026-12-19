@@ -567,7 +567,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   shuffled options, Boojho says "Boojh liya! 🎉" + a real fact. Same
   pahelis all day, no repeats until the pool is used up. Paheli streak on
   the phone (`PaheliDays`, days in a row with the 3 done). Practice only:
-  no XP. Not after lesson / picture quizzes.
+  no XP. Not after lesson / picture quizzes. ANY TIME (the user's choice):
+  a slim indigo "🧩 More pahelis · Everyday riddles" strip under Home's 🏆
+  Leaderboard card (`_PaheliStrip`, key paheli-strip) opens
+  `PaheliScreen.anyTime()`: no intro, 7 random everyday pahelis
+  (`randomEverydayPahelis`, none repeated on that screen until the pool runs
+  out), then "🧩 7 more pahelis" again and again; no streak change.
 - DAILY FUN FACT: `lib/data/fun_fact.dart` `funFactFor(courses)` picks one
   lesson's "Remember" fact per India day (fixed shuffled order, no repeats
   until all are shown). Home's amber "💡 DID YOU KNOW?" card (under the

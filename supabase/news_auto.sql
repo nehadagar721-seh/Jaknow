@@ -1,16 +1,16 @@
--- JaKnow: publish the day's 5 news stories AUTOMATICALLY (no AI, no one
+-- JaKnow: publish the day's 10 news stories (5 world + 5 India) AUTOMATICALLY (no AI, no one
 -- needs to approve). Safe to run more than once.
 --
 -- The collect-news job saves fresh headlines as drafts, then calls
 -- auto_publish_news(), which:
 --   1. leaves out stories that don't suit students (crime, violence,
 --      gossip, live blogs, photo/video posts, opinion pieces);
---   2. takes the best story from each area in turn: National, World,
---      Economy, Science, Sports;
+--   2. takes 5 WORLD stories, then 5 INDIA stories (the best of National,
+--      Economy, Science, Sports in turn, one each first);
 --   3. prefers exam-useful stories (ISRO, courts, Parliament, RBI,
 --      schemes, summits, awards, records, medals…);
---   4. tops up to 5 if an area had nothing.
--- If 5 stories are already published for the day (e.g. picked by hand in
+--   4. tops up to 10 from the other group if one is short.
+-- If 10 stories are already published for the day (e.g. picked by hand in
 -- the app's "Approve news"), it does nothing. The news admin can still
 -- take any story back in the app.
 --
@@ -26,13 +26,17 @@ as $$
 #variable_conflict use_column
 declare
   day date := coalesce(p_date, public.jaknow_today());
-  wanted constant int := 5;
+  -- 10 a day: 5 WORLD stories, then 5 INDIA stories (all other areas).
+  per_group constant int := 5;
+  wanted constant int := 10;
   already int;
-  areas constant text[] := array['National', 'World', 'Economy', 'Science', 'Sports'];
+  world_already int;
+  india_already int;
+  india_areas constant text[] := array['National', 'Economy', 'Science', 'Sports'];
   -- Not for a students' app.
   skip constant text :=
     '\m(murder\w*|rape\w*|gang-?rape\w*|molest\w*|sexual\w*|suicide\w*|'
-    'killed|kills|stabb\w*|shot dead|lynch\w*|kidnap\w*|abduct\w*|assault\w*|'
+    'killed|kills|killing\w*|shooting\w*|gunm[ae]n|stabb\w*|shot dead|lynch\w*|kidnap\w*|abduct\w*|assault\w*|'
     'dead body|bodies|corpse|drugs?|liquor|bigg boss|divorce\w*|affair|'
     'gossip|horoscope|obituary|live updates|live|watch|photos|video|'
     'opinion|editorial|letters|podcast|quiz|crossword)\M';
@@ -48,7 +52,10 @@ declare
     'renewable|solar|railways?|metro|bill|law|amendment|governor|'
     'appointed|minister|india\w*)\M';
 begin
-  select count(*) into already
+  select count(*),
+         count(*) filter (where n.category = 'World'),
+         count(*) filter (where n.category <> 'World')
+    into already, world_already, india_already
     from public.news_items n
    where n.news_date = day and n.status = 'published';
   if already >= wanted then
@@ -58,6 +65,7 @@ begin
   return query
   with candidates as (
     select n.id, n.category, n.headline, n.created_at,
+           (n.category = 'World') as is_world,
            (select count(*)::int
               from regexp_matches(lower(n.headline || ' ' || n.summary),
                                   useful, 'g')) as score
@@ -69,24 +77,46 @@ begin
   ),
   ranked as (
     select c.*,
+           -- Place within its area (for India: one of each area first).
            row_number() over (partition by c.category
                               order by c.score desc, c.created_at desc, c.id)
              as place
       from candidates c
   ),
-  chosen as (
-    select r.id, r.category, r.headline, r.score
+  ordered as (
+    select r.*,
+           row_number() over (
+             partition by r.is_world
+             order by
+               case when r.is_world then 0
+                    when r.place = 1 then 0 else 1 end,
+               case when not r.is_world and r.place = 1
+                    then coalesce(array_position(india_areas, r.category), 99)
+               end,
+               r.score desc, r.created_at desc, r.id
+           ) as in_group
       from ranked r
-     order by
-       -- First the best story of each area (in the order of `areas`),
-       -- then the best of the rest.
-       case when r.place = 1 then 0 else 1 end,
-       case when r.place = 1
-            then coalesce(array_position(areas, r.category), 99) end,
-       r.score desc, r.created_at desc, r.id
-     limit wanted - already
+  ),
+  -- Up to 5 of each group...
+  main as (
+    select o.id, o.category, o.headline, o.score, o.is_world, o.in_group
+      from ordered o
+     where o.in_group <= per_group
+                         - case when o.is_world then world_already
+                                else india_already end
+  ),
+  -- ...and if one group is short, the best of the rest fill up to 10.
+  extra as (
+    select o.id, o.category, o.headline, o.score, o.is_world, o.in_group
+      from ordered o
+     where o.id not in (select m.id from main m)
+     order by o.score desc, o.in_group, o.id
+     limit greatest(0, wanted - already - (select count(*) from main))
   )
-  select c.id, c.category, c.headline, c.score from chosen c;
+  select x.id, x.category, x.headline, x.score
+    from (select * from main union all select * from extra) x
+   -- World first, then India (the app shows them in two sections).
+   order by case when x.is_world then 0 else 1 end, x.in_group;
 end;
 $$;
 

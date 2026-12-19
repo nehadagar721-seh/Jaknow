@@ -100,13 +100,13 @@ void main() {
       MaterialApp(theme: AppTheme.light, home: const NewsApproveScreen()),
     );
     await tester.pump();
-    expect(find.text('0 of 5 picked'), findsOneWidget);
+    expect(find.text('0 of 10 picked'), findsOneWidget);
 
     await tester.tap(find.text('Second story'));
     await tester.pump();
     await tester.tap(find.text('Third story'));
     await tester.pump();
-    expect(find.text('2 of 5 picked'), findsOneWidget);
+    expect(find.text('2 of 10 picked'), findsOneWidget);
     expect(item(2).published && item(2).sort == 0, isTrue); // top story
     expect(item(3).published && item(3).sort == 1, isTrue);
     expect(find.text('★'), findsOneWidget);
@@ -116,6 +116,6 @@ void main() {
     await tester.pump();
     expect(item(2).published, isFalse);
     expect(item(3).published && item(3).sort == 0, isTrue);
-    expect(find.text('1 of 5 picked'), findsOneWidget);
+    expect(find.text('1 of 10 picked'), findsOneWidget);
   });
 }

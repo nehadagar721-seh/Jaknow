@@ -18,7 +18,7 @@ class NewsApproveScreen extends StatefulWidget {
   const NewsApproveScreen({super.key});
 
   /// About this many stories a day look best on the News screen.
-  static const perDay = 5;
+  static const perDay = 10; // 5 world + 5 India
 
   @override
   State<NewsApproveScreen> createState() => _NewsApproveScreenState();

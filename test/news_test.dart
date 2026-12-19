@@ -192,6 +192,51 @@ void main() {
     expect(find.textContaining('Yesterday · '), findsOneWidget);
   });
 
+  testWidgets('Today shows 5 world stories, then 5 India stories', (
+    tester,
+  ) async {
+    tallScreen(tester);
+    NewsStory world(String h) => NewsStory(
+      category: 'World',
+      headline: h,
+      minutes: 1,
+      paragraphs: const ['Summary.'],
+      source: 'The Hindu',
+      url: 'https://example.org/$h',
+      date: indiaToday(),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: NewsScreen(
+          stories: [
+            // Mixed up on purpose, and one too many of each.
+            for (var i = 1; i <= 6; i++) ...[
+              real('India $i', 0),
+              world('World $i'),
+            ],
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('0 of 10 read'), findsOneWidget);
+    expect(find.byKey(const Key('news-world')), findsOneWidget);
+    expect(find.byKey(const Key('news-india')), findsOneWidget);
+    expect(find.text('World 6'), findsNothing);
+    expect(find.text('India 6'), findsNothing);
+    // World first (the top card), India under its own heading.
+    final y = (String t) => tester.getTopLeft(find.text(t)).dy;
+    expect(y('World 1'), lessThan(y('World 5')));
+    expect(
+      y('World 5'),
+      lessThan(tester.getTopLeft(find.byKey(const Key('news-india'))).dy),
+    );
+    await tester.ensureVisible(find.text('India 5'));
+    expect(find.text('India 1'), findsOneWidget);
+    expect(find.text('India 5'), findsOneWidget);
+  });
+
   testWidgets('Today says so when it shows an older day', (tester) async {
     tallScreen(tester);
     await tester.pumpWidget(

@@ -1,8 +1,8 @@
 // collect-news: reads real headlines from PIB and newspaper RSS feeds,
-// saves them in `news_items` as drafts, then PUBLISHES the day's 5 stories
+// saves them in `news_items` as drafts, then PUBLISHES the day's 10 stories
 // automatically with auto_publish_news() (supabase/news_auto.sql: no
-// unsuitable stories, one per area: National, World, Economy, Science,
-// Sports, exam-useful ones first). The news admin can still take a story
+// unsuitable stories; 5 World, then 5 India from National, Economy,
+// Science, Sports; exam-useful ones first). The news admin can still take a story
 // back in the app's "Approve news".
 //
 // Only a short summary from the feed is kept (never the whole article,
@@ -55,6 +55,11 @@ const FEEDS: Feed[] = [
     source: "The Indian Express",
     category: "National",
     url: "https://indianexpress.com/section/india/feed/",
+  },
+  {
+    source: "The Indian Express",
+    category: "World",
+    url: "https://indianexpress.com/section/world/feed/",
   },
 ];
 
@@ -211,7 +216,7 @@ Deno.serve(async (req) => {
     saved = data?.length ?? 0;
   }
 
-  // Publish today's 5 stories (does nothing if 5 are already published).
+  // Publish today's 10 stories (does nothing if 10 are already published).
   const { data: published, error: publishError } = await db.rpc(
     "auto_publish_news",
     { p_date: today },

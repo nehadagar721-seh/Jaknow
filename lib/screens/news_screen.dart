@@ -18,7 +18,8 @@ import '../widgets/app_bottom_bar.dart';
 import '../widgets/boojho.dart';
 import '../l10n/language.dart';
 
-/// Current affairs: today's 5 stories, explained simply by Boojho.
+/// Current affairs: today's 10 stories (5 world, then 5 India), explained
+/// simply by Boojho.
 ///
 /// Without [stories], it loads the newest published stories from Supabase
 /// (`news_items`), and shows the labelled samples until there are some.
@@ -29,6 +30,9 @@ class NewsScreen extends StatefulWidget {
   const NewsScreen({super.key, this.stories});
 
   final List<NewsStory>? stories;
+
+  /// Stories a day in each section: 5 world + 5 India.
+  static const perSection = 5;
 
   @override
   State<NewsScreen> createState() => _NewsScreenState();
@@ -61,17 +65,24 @@ class _NewsScreenState extends State<NewsScreen>
   static bool _sameDay(DateTime? a, DateTime b) =>
       a != null && a.year == b.year && a.month == b.month && a.day == b.day;
 
+  /// A day's stories: world news first, then India news.
   List<NewsStory> _on(DateTime day) =>
-      _all.where((s) => _sameDay(s.date, day)).toList();
+      _worldFirst(_all.where((s) => _sameDay(s.date, day)));
 
-  /// Today's stories (up to 5). If none are approved yet today, the newest
-  /// day's instead (see [_todayIsOlder]). Samples have no date.
+  /// Today's stories: up to 5 world + up to 5 India. If none are published
+  /// yet today, the newest day's instead (see [_todayIsOlder]). Samples have
+  /// no date.
   List<NewsStory> get _today {
-    if (_all.every((s) => s.date == null)) return _all.take(5).toList();
+    if (_all.every((s) => s.date == null)) return _fiveEach(_all);
     final todays = _on(indiaToday());
-    if (todays.isNotEmpty) return todays.take(5).toList();
-    return _on(_all.firstWhere((s) => s.date != null).date!).take(5).toList();
+    if (todays.isNotEmpty) return _fiveEach(todays);
+    return _fiveEach(_on(_all.firstWhere((s) => s.date != null).date!));
   }
+
+  static List<NewsStory> _fiveEach(List<NewsStory> stories) => [
+    ...stories.where(isWorldNews).take(NewsScreen.perSection),
+    ...stories.where((s) => !isWorldNews(s)).take(NewsScreen.perSection),
+  ];
 
   /// The date of the stories shown under Today, when it isn't today.
   DateTime? get _todayIsOlder {
@@ -323,6 +334,7 @@ class _NewsScreenState extends State<NewsScreen>
 
   List<Widget> _todayTab() {
     final stories = _today;
+    final worldCount = stories.where(isWorldNews).length;
     final older = _todayIsOlder;
     return [
       _ReadProgress(
@@ -343,6 +355,11 @@ class _NewsScreenState extends State<NewsScreen>
         ),
         const SizedBox(height: 12),
       ],
+      _SectionHeading(
+        key: Key(worldCount > 0 ? 'news-world' : 'news-india'),
+        title: worldCount > 0 ? tr('🌍 WORLD NEWS') : tr('🇮🇳 INDIA NEWS'),
+      ),
+      const SizedBox(height: 10),
       ValueListenableBuilder<bool>(
         valueListenable: _voice.isSpeaking,
         builder: (context, speaking, _) => _TopStoryCard(
@@ -357,6 +374,14 @@ class _NewsScreenState extends State<NewsScreen>
       ),
       const SizedBox(height: 12),
       for (var i = 1; i < stories.length; i++) ...[
+        if (i == worldCount && worldCount > 0) ...[
+          const SizedBox(height: 10),
+          _SectionHeading(
+            key: const Key('news-india'),
+            title: tr('🇮🇳 INDIA NEWS'),
+          ),
+          const SizedBox(height: 10),
+        ],
         _StoryRow(
           number: i + 1,
           story: stories[i],
@@ -368,7 +393,7 @@ class _NewsScreenState extends State<NewsScreen>
     ];
   }
 
-  /// Numbered rows, as for stories 2 to 5 on Today.
+  /// Numbered rows, as for stories 2 to 10 on Today.
   List<Widget> _rows(List<NewsStory> stories) => [
     for (var i = 0; i < stories.length; i++) ...[
       _StoryRow(
@@ -585,6 +610,40 @@ class _ReadProgress extends StatelessWidget {
 }
 
 // ---------- Stories ----------
+
+/// World news (the server's 'World' area); everything else is India news.
+bool isWorldNews(NewsStory story) => story.category == 'World';
+
+/// World stories first, then India, keeping the order inside each.
+List<NewsStory> _worldFirst(Iterable<NewsStory> stories) => [
+  ...stories.where(isWorldNews),
+  ...stories.where((s) => !isWorldNews(s)),
+];
+
+/// "🌍 WORLD NEWS" / "🇮🇳 INDIA NEWS" above each half of Today.
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading({super.key, required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          title,
+          style: AppTextStyles.label.copyWith(
+            color: AppColors.indigo,
+            fontSize: 14,
+            letterSpacing: 1.3,
+          ),
+        ),
+        const SizedBox(width: 10),
+        const Expanded(child: Divider(color: AppColors.cardBorder)),
+      ],
+    );
+  }
+}
 
 /// Small rounded category label, e.g. "Science".
 class _CategoryChip extends StatelessWidget {

@@ -791,4 +791,7 @@ const Map<String, String> hindiWords = {
   '🔥 Paheli streak: 1 day': '🔥 पहेली स्ट्रीक: 1 दिन',
   '🔥 Paheli streak: {n} days': '🔥 पहेली स्ट्रीक: {n} दिन',
   'Hear it': 'सुनो',
+  // News sections
+  '🌍 WORLD NEWS': '🌍 विश्व समाचार',
+  '🇮🇳 INDIA NEWS': '🇮🇳 भारत समाचार',
 };

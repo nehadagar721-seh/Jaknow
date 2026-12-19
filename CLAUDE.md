@@ -186,7 +186,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (India), status 'draft' → 'published' (the app can only read published
   rows). `Backend.fetchNews()` gives the last 7 days of published stories
   (India dates, `indiaToday()` from `daily_quiz.dart`). News tabs: Today
-  (today's, up to 5; if none yet, the newest day's with an "aren't ready
+  (today's, up to 10; if none yet, the newest day's with an "aren't ready
   yet" note), Yesterday, This week (grouped by day), Saved (🔖 in the
   story sheet, logged-in users and real stories only; table `news_saves`,
   `supabase/news_saves.sql`, RLS: own rows, published stories only;
@@ -202,10 +202,16 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   NEWS IS NOW AUTOMATIC (the user's choice: approving by hand every day
   isn't possible): after saving drafts, collect-news calls
   `auto_publish_news(day)` (`supabase/news_auto.sql`, service role only),
-  which publishes 5 stories via `news_picks(day)`: skips crime/violence/
-  gossip/live/photo/video/opinion headlines, takes the best of National,
-  World, Economy, Science, Sports (scored by exam-useful words), tops up to
-  5; does nothing if 5 are already published. `?dry=1` shows the picks.
+  which publishes 10 stories via `news_picks(day)`: WORLD + INDIA (the
+  user's choice): 5 'World' stories (feeds: The Hindu international +
+  Indian Express world), then 5 India stories (best of National, Economy,
+  Science, Sports, one each first; scored by exam-useful words); skips
+  crime/violence/gossip/live/photo/video/opinion headlines; if one group is
+  short the other tops up to 10; does nothing if 10 are already published.
+  News's Today tab shows "🌍 WORLD NEWS" (keys news-world) then "🇮🇳 INDIA
+  NEWS" (news-india), up to 5 each (`NewsScreen.perSection`,
+  `isWorldNews` = category 'World'); other tabs list world first per day.
+  Approve news aims for 10 a day (`NewsApproveScreen.perDay`). `?dry=1` shows the picks.
   "Approve news" still lets the admin take a story back.
   How to run/approve: `supabase/NEWS.md`. APPROVING IN THE APP:
   `news_approve_screen.dart` (Profile → "Approve news", shown only to

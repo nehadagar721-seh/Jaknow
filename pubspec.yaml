@@ -43,6 +43,7 @@ dependencies:
   timezone: ^0.11.2
   image_picker: ^1.2.4
   speech_to_text: 7.4.0 # NOT 7.5+: those need builtInKotlin=true and break the Android build
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,8 @@ flutter:
     - assets/pictures/
     - assets/topics/
     - assets/icon/app_logo.png
+    - assets/voice/en/
+    - assets/voice/hi/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

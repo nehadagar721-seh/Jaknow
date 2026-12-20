@@ -296,10 +296,17 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     style 0.15, speaker boost; write "JaKnow" as "Jaano" (others sounded
     wrong). Hindi: model eleven_v3, language_code "hi", stability 0.5,
     similarity 0.75, style 0 (multilingual_v2 stressed the Hindi words too
-    much); "JaKnow" = "जा-नो". NEXT, Step 2: FIXED lines (intro, greetings,
-    "Read first", cheers…) made ONCE with these settings and played from
-    sound files with `just_audio` (the user OK'd it; its Android part is
-    plain Java, a real Android build with it passed). Step 3: changing text
+    much); "JaKnow" = "जा-नो". STEP 2 (in progress, one line at a time):
+    FIXED lines made ONCE with `tool/make_voice_lines.py <name> <en|hi>
+    "<text>"` (has the voice id + settings) → `assets/voice/<en|hi>/<name>.mp3`,
+    then listed in `BoojhoVoice.recordedLines` (name → EXACT English text the
+    screen says; Hindi = its `hindiWords` entry). `_speak` checks
+    `recordingFor(text, language)` first and plays the file with `just_audio`
+    0.10.6 (its Android part is Java; its `audio_session` applies
+    kotlin-android itself; mouth uses `talkingRhythm`), else phone TTS. So
+    screens need no change; say/sayNow/mute/talksByHimself work the same.
+    Done: 'intro' (Welcome). Next: greetings, "Read first", cheers.
+    `test/boojho_recordings_test.dart` checks every line has both files. Step 3: changing text
     (AI answers, lessons, news) stays on the phone voice: the free plan
     (~10 min a month) can't cover it live.
   - `reminders.dart`: phone notifications (`flutter_local_notifications`

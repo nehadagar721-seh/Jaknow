@@ -1,0 +1,34 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jaknow/l10n/hindi.dart';
+import 'package:jaknow/services/boojho_voice.dart';
+
+void main() {
+  const intro = 'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
+      'quiz you, share the news and teach you something new.';
+
+  test('the Welcome intro plays from its recording', () {
+    expect(BoojhoVoice.recordingFor(intro, 'en'), 'assets/voice/en/intro.mp3');
+    expect(
+      BoojhoVoice.recordingFor(hindiWords[intro]!, 'hi'),
+      'assets/voice/hi/intro.mp3',
+    );
+  });
+
+  test('lines without a recording use text-to-speech', () {
+    expect(BoojhoVoice.recordingFor('Read first', 'en'), isNull);
+    // English text while the app is Hindi: no Hindi recording of it.
+    expect(BoojhoVoice.recordingFor(intro, 'hi'), isNull);
+  });
+
+  test('every recorded line has Hindi and both sound files', () {
+    for (final line in BoojhoVoice.recordedLines.entries) {
+      expect(hindiWords[line.value], isNotNull, reason: line.key);
+      for (final language in ['en', 'hi']) {
+        final file = File('assets/voice/$language/${line.key}.mp3');
+        expect(file.existsSync(), isTrue, reason: file.path);
+      }
+    }
+  });
+}

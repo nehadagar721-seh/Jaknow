@@ -307,7 +307,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     screens need no change; say/sayNow/mute/talksByHimself work the same.
     Done: 'intro' (Welcome; logged-in users never see it),
     'read_first' (a lesson opens). Spoken text may differ from the screen
-    text ("Read first!"). Quiz cheers are only shown, not spoken (Boojho
+    text ("Read first."). SHORT English lines use the script's `en-short`
+    setting (stability 0.8, style 0, speed 0.9; the user found the normal
+    one unclear for "Read first"). Quiz cheers are only shown, not spoken (Boojho
     says "Correct!" + the explanation). In DEBUG runs main.dart sets
     `BoojhoVoice.debugNote`: a snackbar says if a recording played or why
     not (remove when all lines work). The user's PC works on main: tell

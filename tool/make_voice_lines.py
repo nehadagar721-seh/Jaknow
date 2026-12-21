@@ -4,8 +4,11 @@ Run in a Claude cloud session: the ElevenLabs key is a network secret that
 the proxy adds to requests to api.elevenlabs.io (no key in this file).
 
     python3 tool/make_voice_lines.py intro en "Namaste! I'm Boojho, ..."
+    python3 tool/make_voice_lines.py read_first en-short "Read first."
 
-writes assets/voice/<en|hi>/<name>.mp3. Write "JaKnow" as "Jaano" in English
+writes assets/voice/<en|hi>/<name>.mp3. Use en-short for SHORT English
+lines (a few words): steadier and a little slower, so they're clear (the
+user's choice for "Read first"). Write "JaKnow" as "Jaano" in English
 and "जा-नो" in Hindi (the spelling the voice says correctly). Then add the
 line to BoojhoVoice.recordedLines (lib/services/boojho_voice.dart).
 """
@@ -21,6 +24,10 @@ SETTINGS = {
     "en": {"model_id": "eleven_multilingual_v2",
            "voice_settings": {"stability": 0.55, "similarity_boost": 0.75,
                               "style": 0.15, "use_speaker_boost": True}},
+    "en-short": {"model_id": "eleven_multilingual_v2",
+                 "voice_settings": {"stability": 0.8, "similarity_boost": 0.75,
+                                    "style": 0.0, "use_speaker_boost": True,
+                                    "speed": 0.9}},
     "hi": {"model_id": "eleven_v3", "language_code": "hi",
            "voice_settings": {"stability": 0.5, "similarity_boost": 0.75,
                               "style": 0.0, "use_speaker_boost": True}},
@@ -38,7 +45,7 @@ def main():
     )
     with urllib.request.urlopen(request) as response:
         audio = response.read()
-    path = f"assets/voice/{language}/{name}.mp3"
+    path = f"assets/voice/{language.split('-')[0]}/{name}.mp3"
     with open(path, "wb") as f:
         f.write(audio)
     print(f"{path}: {len(audio)} bytes")

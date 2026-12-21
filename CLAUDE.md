@@ -306,7 +306,11 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     kotlin-android itself; mouth uses `talkingRhythm`), else phone TTS. So
     screens need no change; say/sayNow/mute/talksByHimself work the same.
     Done: 'intro' (Welcome; logged-in users never see it),
-    'read_first' (a lesson opens). Spoken text may differ from the screen
+    'read_first' (a lesson opens), 'ready_go' (Speed round),
+    'paheli_time' + 'everyday_pahelis' (Paheli screen), 'full_marks' (Quiz
+    mix). A test checks each line is still in its screen's code (new line:
+    add it to that test's `screens` map too). Lines with names/numbers stay
+    on the phone voice. Spoken text may differ from the screen
     text ("Read first."). SHORT English lines use the script's `en-short`
     setting (stability 0.8, style 0, speed 0.9; the user found the normal
     one unclear for "Read first"). Quiz cheers are only shown, not spoken (Boojho

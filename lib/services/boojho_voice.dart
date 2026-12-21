@@ -427,6 +427,10 @@ class BoojhoVoice {
         'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
         'quiz you, share the news and teach you something new.',
     'read_first': 'Read first', // a lesson opens
+    'ready_go': 'Ready? Go!', // Speed round starts
+    'paheli_time': 'Paheli time! Let’s see if you can guess these.',
+    'everyday_pahelis': 'बूझो तो जानें! Here are some everyday pahelis.',
+    'full_marks': 'Perfect! Full marks!', // Quiz mix, every answer right
   };
 
   /// The sound file for [text] in [language] ('en' / 'hi'), or null if

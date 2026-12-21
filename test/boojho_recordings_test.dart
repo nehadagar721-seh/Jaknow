@@ -27,6 +27,30 @@ void main() {
     );
   });
 
+  test('each recorded line is still said by its screen', () {
+    // If a screen's words change, its recording must be made again.
+    const screens = {
+      'intro': 'lib/screens/welcome_screen.dart',
+      'read_first': 'lib/screens/lesson_screen.dart',
+      'ready_go': 'lib/screens/speed_round_screen.dart',
+      'paheli_time': 'lib/screens/paheli_screen.dart',
+      'everyday_pahelis': 'lib/screens/paheli_screen.dart',
+      'full_marks': 'lib/screens/quiz_mix_screen.dart',
+    };
+    expect(screens.keys.toSet(), BoojhoVoice.recordedLines.keys.toSet());
+    for (final line in screens.entries) {
+      // Join the screen's split strings ('...' '...') back together.
+      final code = File(line.value)
+          .readAsStringSync()
+          .replaceAll(RegExp(r"'\s*\n\s*'"), '');
+      expect(
+        code.contains(BoojhoVoice.recordedLines[line.key]!),
+        isTrue,
+        reason: '${line.key} not found in ${line.value}',
+      );
+    }
+  });
+
   test('lines without a recording use text-to-speech', () {
     expect(BoojhoVoice.recordingFor('Read the lesson', 'en'), isNull);
     // English text while the app is Hindi: no Hindi recording of it.

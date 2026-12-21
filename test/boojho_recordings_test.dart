@@ -16,8 +16,19 @@ void main() {
     );
   });
 
+  test('"Read first" plays from its recording when a lesson opens', () {
+    expect(
+      BoojhoVoice.recordingFor('Read first', 'en'),
+      'assets/voice/en/read_first.mp3',
+    );
+    expect(
+      BoojhoVoice.recordingFor('पहले पढ़ो', 'hi'),
+      'assets/voice/hi/read_first.mp3',
+    );
+  });
+
   test('lines without a recording use text-to-speech', () {
-    expect(BoojhoVoice.recordingFor('Read first', 'en'), isNull);
+    expect(BoojhoVoice.recordingFor('Read the lesson', 'en'), isNull);
     // English text while the app is Hindi: no Hindi recording of it.
     expect(BoojhoVoice.recordingFor(intro, 'hi'), isNull);
   });

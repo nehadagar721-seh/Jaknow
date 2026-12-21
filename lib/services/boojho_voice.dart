@@ -426,6 +426,7 @@ class BoojhoVoice {
     'intro':
         'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
         'quiz you, share the news and teach you something new.',
+    'read_first': 'Read first', // a lesson opens
   };
 
   /// The sound file for [text] in [language] ('en' / 'hi'), or null if

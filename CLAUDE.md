@@ -305,7 +305,13 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     0.10.6 (its Android part is Java; its `audio_session` applies
     kotlin-android itself; mouth uses `talkingRhythm`), else phone TTS. So
     screens need no change; say/sayNow/mute/talksByHimself work the same.
-    Done: 'intro' (Welcome). Next: greetings, "Read first", cheers.
+    Done: 'intro' (Welcome; logged-in users never see it),
+    'read_first' (a lesson opens). Spoken text may differ from the screen
+    text ("Read first!"). Quiz cheers are only shown, not spoken (Boojho
+    says "Correct!" + the explanation). In DEBUG runs main.dart sets
+    `BoojhoVoice.debugNote`: a snackbar says if a recording played or why
+    not (remove when all lines work). The user's PC works on main: tell
+    them to switch branch / merge before testing.
     `test/boojho_recordings_test.dart` checks every line has both files. Step 3: changing text
     (AI answers, lessons, news) stays on the phone voice: the free plan
     (~10 min a month) can't cover it live.

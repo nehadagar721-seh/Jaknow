@@ -63,7 +63,7 @@ void main() {
       }
     });
 
-    test('a new batch appears only after every earlier story is read', () {
+    test('each story read brings one new story', () {
       final first = chatStoryBatches.first;
       expect(chatStoryBatches.length, greaterThanOrEqualTo(2));
       for (final batch in chatStoryBatches) {
@@ -74,15 +74,21 @@ void main() {
       expect(now.stories, first);
       expect(now.newest, isEmpty); // no NEW tags on the first batch
 
-      // All but one read: still only batch 1.
-      final almost = {for (final s in first.skip(1)) s.id};
-      expect(unlockedStories(almost).stories, first);
+      // 3 read: the first 3 stories of batch 2 appear, tagged NEW.
+      final three = {for (final s in first.take(3)) s.id};
+      now = unlockedStories(three);
+      expect(now.stories, [...first, ...chatStoryBatches[1].take(3)]);
+      expect(now.newest, chatStoryBatches[1].take(3).toList());
+      // ...so 10 unread stories are still on show.
+      expect(now.stories.where((s) => !three.contains(s.id)).length, 10);
 
-      // All read: batch 2 appears, tagged NEW.
-      final allRead = {for (final s in first) s.id};
-      now = unlockedStories(allRead);
-      expect(now.stories.length, 20);
-      expect(now.newest, chatStoryBatches[1]);
+      // Reading a NEW one brings the next one too.
+      final four = {...three, chatStoryBatches[1].first.id};
+      expect(unlockedStories(four).stories.length, 14);
+
+      // All read: everything is shown, nothing more to add.
+      final allRead = {for (final s in chatStories) s.id};
+      expect(unlockedStories(allRead).stories, chatStories);
     });
 
     test('every story opens a lesson that exists', () {
@@ -209,7 +215,7 @@ void main() {
   });
 
   // Last, because it marks every batch-1 story as read.
-  testWidgets('Home shows the new batch, tagged NEW, once all are read', (
+  testWidgets('Home shows new stories, tagged NEW, as stories are read', (
     tester,
   ) async {
     bigScreen(tester);
@@ -218,7 +224,9 @@ void main() {
     );
     await tester.pump();
     final next = chatStoryBatches[1].first;
-    expect(find.byKey(Key('story-${next.id}')), findsNothing);
+    // (Earlier tests may have read a story or two, so check the last one.)
+    final last = chatStoryBatches[1].last;
+    expect(find.byKey(Key('story-${last.id}')), findsNothing);
 
     for (final s in chatStoryBatches.first) {
       await SeenStories.markSeen(s.id);

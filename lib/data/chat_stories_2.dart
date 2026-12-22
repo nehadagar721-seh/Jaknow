@@ -1,7 +1,7 @@
 import 'chat_stories.dart';
 
-/// 💬 Batch 2 of the chat stories. They appear on Home by themselves once
-/// every story in batch 1 has been read (see `unlockedStories`).
+/// 💬 Batch 2 of the chat stories. They appear on Home one by one: each
+/// story read to the end brings the next one (see `unlockedStories`).
 /// The people are made up; the events are real. Written for JaKnow in our
 /// own words.
 const List<ChatStory> chatStoriesBatch2 = [

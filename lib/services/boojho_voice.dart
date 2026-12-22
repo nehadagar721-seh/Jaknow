@@ -446,11 +446,6 @@ class BoojhoVoice {
     return null;
   }
 
-  /// For checking recordings on a phone: main.dart sets this in DEBUG
-  /// builds only (flutter run), to show what happened as a message at the
-  /// bottom of the screen. Never set in the real app.
-  static void Function(String message)? debugNote;
-
   /// Plays recorded lines (made the first time one is needed).
   AudioPlayer? _player;
 
@@ -463,13 +458,11 @@ class BoojhoVoice {
       if (myTurn != _turn || isMuted.value) return true;
       _wordStart = null; // no word timings: the mouth uses talkingRhythm
       isSpeaking.value = true;
-      debugNote?.call('🎙 Playing Boojho\'s recording: $asset');
       // Finishes when the line ends or is stopped (never waits over 30 s).
       await player.play().timeout(const Duration(seconds: 30));
       return true;
     } catch (error) {
       debugPrint('Boojho could not play $asset: $error');
-      debugNote?.call('❌ Boojho could not play $asset: $error');
       return false;
     } finally {
       if (myTurn == _turn) isSpeaking.value = false;

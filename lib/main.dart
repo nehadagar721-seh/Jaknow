@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'l10n/language.dart';
@@ -25,17 +24,6 @@ Future<void> main() async {
   // Get Boojho's voice ready now (not awaited: it finishes while the
   // opening plays), so he starts talking as soon as the first screen shows.
   BoojhoVoice.instance.warmUp();
-  // DEBUG builds only (flutter run): say on screen whether Boojho's
-  // recorded voice played, to find out why a phone uses the phone voice.
-  if (kDebugMode) {
-    BoojhoVoice.debugNote = (message) =>
-        appMessenger.currentState?.showSnackBar(
-          SnackBar(
-            content: Text(message),
-            duration: const Duration(seconds: 8),
-          ),
-        );
-  }
   // Reminders: get notifications ready and move the "come back" reminder
   // to 2 days from today (it only shows if the app isn't opened by then).
   await Reminders.instance.setUp();

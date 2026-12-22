@@ -296,7 +296,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     style 0.15, speaker boost; write "JaKnow" as "Jaano" (others sounded
     wrong). Hindi: model eleven_v3, language_code "hi", stability 0.5,
     similarity 0.75, style 0 (multilingual_v2 stressed the Hindi words too
-    much); "JaKnow" = "जा-नो". STEP 2 (in progress, one line at a time):
+    much); "JaKnow" = "जा-नो". STEP 2:
     FIXED lines made ONCE with `tool/make_voice_lines.py <name> <en|hi>
     "<text>"` (has the voice id + settings) → `assets/voice/<en|hi>/<name>.mp3`,
     then listed in `BoojhoVoice.recordedLines` (name → EXACT English text the
@@ -314,10 +314,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     text ("Read first."). SHORT English lines use the script's `en-short`
     setting (stability 0.8, style 0, speed 0.9; the user found the normal
     one unclear for "Read first"). Quiz cheers are only shown, not spoken (Boojho
-    says "Correct!" + the explanation). In DEBUG runs main.dart sets
-    `BoojhoVoice.debugNote`: a snackbar says if a recording played or why
-    not (remove when all lines work). The user's PC works on main: tell
-    them to switch branch / merge before testing.
+    says "Correct!" + the explanation). STEP 2 DONE (all fixed lines; a failed
+    recording only prints "Boojho could not play …" in the flutter run
+    log and falls back to the phone voice). The user's PC works on main:
+    new work must be merged (pull request) before they can test it.
     `test/boojho_recordings_test.dart` checks every line has both files. Step 3: changing text
     (AI answers, lessons, news) stays on the phone voice: the free plan
     (~10 min a month) can't cover it live.

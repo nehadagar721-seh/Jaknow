@@ -308,9 +308,21 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     Done: 'intro' (Welcome; logged-in users never see it),
     'read_first' (a lesson opens), 'ready_go' (Speed round),
     'paheli_time' + 'everyday_pahelis' (Paheli screen), 'full_marks' (Quiz
-    mix). A test checks each line is still in its screen's code (new line:
-    add it to that test's `screens` map too). Lines with names/numbers stay
-    on the phone voice. Spoken text may differ from the screen
+    mix). SHORT REACTIONS (the user's choice instead of a paid plan for
+    all content): 17 one-sentence lines inside changing text ('correct',
+    'not_quite', quiz results' 'perfect_score' / 'well_done' /
+    'good_effort' / 'every_mistake' / 'lesson_complete' / 'try_another_set'
+    / 'ready_next_lesson' / 'come_back_tomorrow', games' 'new_best' and
+    'again_*', Home's 'start_streak', 'lesson_done'). `_speak` checks each
+    SENTENCE (`sentences`) for a recording, so "Correct!" plays in his voice
+    and the explanation after it in the phone voice. A reaction that is only
+    part of a tr() phrase gets its Hindi in `recordedHindi` ('not_quite' =
+    थोड़ा चूक गए।). A test checks each line is still in its screen's code (new line:
+    add it to that test's `screens` map too) and has the same number of
+    sentences in English and Hindi. Lines with names/numbers stay
+    on the phone voice. Recording ALL content (2,604 quiz questions +
+    explanations ≈ 470,000 letters EN+HI, plus key points/facts) would need a
+    paid plan + server storage: the user said no for now. Spoken text may differ from the screen
     text ("Read first."). SHORT English lines use the script's `en-short`
     setting (stability 0.8, style 0, speed 0.9; the user found the normal
     one unclear for "Read first"). Quiz cheers are only shown, not spoken (Boojho

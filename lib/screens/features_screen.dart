@@ -78,18 +78,13 @@ class _FeaturesScreenState extends State<FeaturesScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      const JaKnowLogo(size: 23),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () => openHome(context),
-                        child: Text(
-                          tr('Skip'),
-                          style: AppTextStyles.link.copyWith(fontSize: 16),
-                        ),
-                      ),
-                    ],
+                  // Same height as before, when a "Skip" button sat here.
+                  const SizedBox(
+                    height: 48,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: JaKnowLogo(size: 23),
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Text(

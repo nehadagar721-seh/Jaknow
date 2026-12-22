@@ -8,7 +8,6 @@ import '../theme/app_text_styles.dart';
 import '../widgets/boojho.dart';
 import '../widgets/jaknow_logo.dart';
 import 'features_screen.dart';
-import 'home_screen.dart';
 import '../l10n/language.dart';
 
 /// The first screen: Boojho says hello and explains the app.
@@ -143,11 +142,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   child: Text(tr('Let’s begin')),
                 ),
               ),
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: () => openHome(context),
-                child: Text(tr('Skip intro'), style: AppTextStyles.link),
-              ),
+              const SizedBox(height: 16),
             ],
           ),
         ),

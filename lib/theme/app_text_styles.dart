@@ -102,7 +102,7 @@ class AppTextStyles {
     color: AppColors.ink,
   );
 
-  // Text-only links, e.g. "Skip intro"
+  // Text-only links, e.g. "Log in"
   static TextStyle get link => _jakarta(
     fontSize: 15,
     fontWeight: FontWeight.w700,

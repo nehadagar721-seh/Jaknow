@@ -447,7 +447,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (results say "Lesson complete!", no streak); then "Next lesson".
   Home's Boojho tab and "Ask Boojho anything" open the chat
   (`boojho_chat_screen.dart`, `design/10-boojho-chat.png`).
-  "Skip" buttons and Level's Continue open Home via
+  NO SKIP BUTTONS (the user's choice, Dec 2026): Welcome's "Skip intro",
+  Features' "Skip" and Sign up's "Skip" were removed, so everyone signs up
+  or logs in (tests check they stay gone). Level's Continue opens Home via
   `openHome(context, name: ..., dailyGoal: ...)`, which clears the intro screens behind it.
 - PICTURE QUIZ (the user's idea; audio questions and current-affairs
   pictures come later). Bottom bar has a 6th tab, Pictures

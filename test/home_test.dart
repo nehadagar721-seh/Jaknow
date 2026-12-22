@@ -18,13 +18,13 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('"Skip intro" opens Home', (tester) async {
+  testWidgets('Welcome has no skip button (the user\'s choice)', (
+    tester,
+  ) async {
     await tester.pumpWidget(const JaKnowApp(showSplash: false));
     await tester.pump();
-    await tester.tap(find.text('Skip intro'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Ready to sharpen your mind?'), findsOneWidget);
+    expect(find.text('Skip intro'), findsNothing);
+    expect(find.text('Skip'), findsNothing);
   });
 
   testWidgets('Home shows the streak, quiz and topics', (tester) async {

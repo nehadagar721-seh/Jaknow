@@ -32,7 +32,6 @@ const Map<String, String> hindiWords = {
       'नमस्ते! मैं बूझो हूँ, JaKnow में तुम्हारा साथी। मैं हर दिन तुमसे क्विज़ '
       'पूछूँगा, समाचार बताऊँगा और कुछ नया सिखाऊँगा।',
   'Let’s begin': 'चलो शुरू करें',
-  'Skip intro': 'परिचय छोड़ें',
   'Mute Boojho': 'बूझो की आवाज़ बंद करें',
   'Unmute Boojho': 'बूझो की आवाज़ चालू करें',
   'BOOJHO IS SPEAKING': 'बूझो बोल रहा है',
@@ -457,7 +456,6 @@ const Map<String, String> hindiWords = {
   'Hear Boojho': 'बूझो को सुनें',
   'Stop Boojho': 'बूझो को रोकें',
   'Get started': 'शुरू करें',
-  'Skip': 'छोड़ें',
   'Back': 'वापस',
 
   // ---------- Sign up and log in ----------

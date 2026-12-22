@@ -5,7 +5,8 @@ import 'package:jaknow/l10n/hindi.dart';
 import 'package:jaknow/services/boojho_voice.dart';
 
 void main() {
-  const intro = 'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
+  const intro =
+      'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
       'quiz you, share the news and teach you something new.';
 
   test('the Welcome intro plays from its recording', () {
@@ -36,6 +37,23 @@ void main() {
       'paheli_time': 'lib/screens/paheli_screen.dart',
       'everyday_pahelis': 'lib/screens/paheli_screen.dart',
       'full_marks': 'lib/screens/quiz_mix_screen.dart',
+      'correct': 'lib/screens/quiz_screen.dart',
+      'not_quite': 'lib/screens/quiz_screen.dart',
+      'lesson_complete': 'lib/screens/quiz_results_screen.dart',
+      'try_another_set': 'lib/screens/quiz_results_screen.dart',
+      'ready_next_lesson': 'lib/screens/quiz_results_screen.dart',
+      'come_back_tomorrow': 'lib/screens/quiz_results_screen.dart',
+      'perfect_score': 'lib/screens/quiz_results_screen.dart',
+      'well_done': 'lib/screens/quiz_results_screen.dart',
+      'good_effort': 'lib/screens/quiz_results_screen.dart',
+      'every_mistake': 'lib/screens/quiz_results_screen.dart',
+      'new_best': 'lib/screens/map_game_screen.dart',
+      'again_states': 'lib/screens/map_game_screen.dart',
+      'again_mix': 'lib/screens/quiz_mix_screen.dart',
+      'again_beat_best': 'lib/screens/speed_round_screen.dart',
+      'again_puzzles': 'lib/screens/who_am_i_screen.dart',
+      'start_streak': 'lib/screens/home_screen.dart',
+      'lesson_done': 'lib/screens/lesson_screen.dart',
     };
     expect(screens.keys.toSet(), BoojhoVoice.recordedLines.keys.toSet());
     for (final line in screens.entries) {
@@ -51,6 +69,31 @@ void main() {
     }
   });
 
+  test('a reaction plays from its recording, the rest uses the phone', () {
+    final english = BoojhoVoice.sentences(
+      'Not quite. The answer is Delhi. The Red Fort is in Delhi.',
+    );
+    expect(english.map((s) => BoojhoVoice.recordingFor(s, 'en')), [
+      'assets/voice/en/not_quite.mp3',
+      null,
+      null,
+    ]);
+    final hindi = BoojhoVoice.sentences(
+      hindiWords['Not quite. The answer is {answer}.']!.replaceAll(
+        '{answer}',
+        'दिल्ली',
+      ),
+    );
+    expect(hindi.map((s) => BoojhoVoice.recordingFor(s, 'hi')), [
+      'assets/voice/hi/not_quite.mp3',
+      null,
+    ]);
+    expect(
+      BoojhoVoice.recordingFor('Correct!', 'en'),
+      'assets/voice/en/correct.mp3',
+    );
+  });
+
   test('lines without a recording use text-to-speech', () {
     expect(BoojhoVoice.recordingFor('Read the lesson', 'en'), isNull);
     // English text while the app is Hindi: no Hindi recording of it.
@@ -59,7 +102,17 @@ void main() {
 
   test('every recorded line has Hindi and both sound files', () {
     for (final line in BoojhoVoice.recordedLines.entries) {
-      expect(hindiWords[line.value], isNotNull, reason: line.key);
+      final hindi =
+          BoojhoVoice.recordedHindi[line.key] ?? hindiWords[line.value];
+      expect(hindi, isNotNull, reason: line.key);
+      // A one-sentence line (a reaction like "Correct!") is found sentence
+      // by sentence inside longer lines, so its Hindi must be one sentence
+      // too. Longer lines (the intro) are only matched whole.
+      expect(
+        BoojhoVoice.sentences(hindi!).length,
+        BoojhoVoice.sentences(line.value).length,
+        reason: line.key,
+      );
       for (final language in ['en', 'hi']) {
         final file = File('assets/voice/$language/${line.key}.mp3');
         expect(file.existsSync(), isTrue, reason: file.path);

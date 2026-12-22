@@ -431,6 +431,32 @@ class BoojhoVoice {
     'paheli_time': 'Paheli time! Let’s see if you can guess these.',
     'everyday_pahelis': 'बूझो तो जानें! Here are some everyday pahelis.',
     'full_marks': 'Perfect! Full marks!', // Quiz mix, every answer right
+    // SHORT REACTIONS: whole sentences inside longer, changing lines
+    // ("Correct! <explanation>"). Only that sentence plays from the
+    // recording; the changing rest is read by the phone voice.
+    'correct': 'Correct!', // quiz, right answer
+    'not_quite': 'Not quite.', // quiz, wrong answer (see recordedHindi)
+    'lesson_complete': 'Lesson complete!', // quiz results
+    'try_another_set': 'Try another set!',
+    'ready_next_lesson': 'Ready for the next lesson?',
+    'come_back_tomorrow': 'Come back tomorrow to keep the flame burning.',
+    'perfect_score': 'Perfect score!',
+    'well_done': 'Well done!',
+    'good_effort': 'Good effort!',
+    'every_mistake': 'Every mistake is a lesson.',
+    'new_best': 'That’s a new best!', // game results
+    'again_states': 'Play again for new states!', // Map game
+    'again_mix': 'Play again for a new mix!', // Quiz mix
+    'again_beat_best': 'Try again to beat your best!', // Speed round
+    'again_puzzles': 'Play again for new puzzles!', // Who am I?
+    'start_streak': 'Let’s start your streak today!', // Home greeting
+    'lesson_done': 'Lesson done!', // a lesson's quiz is finished
+  };
+
+  /// The Hindi of recorded lines that are only PART of a translated phrase,
+  /// so `hindiWords` has no entry of their own.
+  static const Map<String, String> recordedHindi = {
+    'not_quite': 'थोड़ा चूक गए।', // from "Not quite. The answer is {answer}."
   };
 
   /// The sound file for [text] in [language] ('en' / 'hi'), or null if
@@ -438,7 +464,9 @@ class BoojhoVoice {
   @visibleForTesting
   static String? recordingFor(String text, String language) {
     for (final line in recordedLines.entries) {
-      final spoken = language == 'hi' ? hindiWords[line.value] : line.value;
+      final spoken = language == 'hi'
+          ? recordedHindi[line.key] ?? hindiWords[line.value]
+          : line.value;
       if (spoken != null && text.trim() == spoken) {
         return 'assets/voice/$language/${line.key}.mp3';
       }
@@ -507,13 +535,20 @@ class BoojhoVoice {
       if (recording != null && await _playRecording(recording, myTurn)) {
         return;
       }
-      for (final sentence in sentences(forSpeech(text))) {
+      for (final sentence in sentences(text)) {
         // Stop if something newer started, or the voice was muted.
         if (myTurn != _turn || isMuted.value) return;
+        // A recorded sentence ("Correct!") plays in Boojho's own voice.
+        final clip = keepVoice ? null : recordingFor(sentence, _language);
+        if (clip != null && await _playRecording(clip, myTurn)) {
+          if (myTurn != _turn) return;
+          await Future<void>.delayed(const Duration(milliseconds: 150));
+          continue;
+        }
         // Waits until the sentence is finished (never longer than 20 s,
         // in case the device forgets to tell us it's done).
         await tts
-            .speak(sentence)
+            .speak(forSpeech(sentence))
             .timeout(const Duration(seconds: 20), onTimeout: () => null);
         if (myTurn != _turn) return;
         await Future<void>.delayed(const Duration(milliseconds: 250));

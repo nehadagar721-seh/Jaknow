@@ -284,17 +284,43 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     word the device reports (`setProgressHandler`), closes between words,
     else follows `talkingRhythm` (about 4 syllables a second, with pauses). It speaks one sentence at a
     time with short pauses (`sentences`), to sound more natural.
-  - NEXT (agreed with the user, not started): ELEVENLABS VOICE for Boojho
-    (the phone voices don't suit the app). Step 1: with the ElevenLabs key
-    (network secret on api.elevenlabs.io, header xi-api-key; never ask for
-    it in chat) make 3-4 short samples of his intro in young-boy voices,
-    English + Hindi, and send them to the user to choose. Step 2: FIXED
-    lines (intro, greetings, "Read first", cheers…) made ONCE in that voice
-    and played from sound files with `just_audio` (the user OK'd it; its
-    Android part is plain Java, a real Android build with it passed). Step 3:
-    changing text (AI answers, lessons, news) stays on the phone voice: the
-    free plan (~10 min a month) can't cover it live. Check the plan's
-    remaining characters (GET /v1/user/subscription) before making audio.
+  - ELEVENLABS VOICE for Boojho (agreed with the user; the phone voices
+    don't suit the app). Key: network secret on api.elevenlabs.io, header
+    xi-api-key (never ask for it in chat). The key has Text to Speech only
+    (no user_read / voices_read / voice_generation), so the plan's remaining
+    characters can't be checked from here: keep batches small. ElevenLabs
+    BLOCKS voice descriptions of children ("boy", ages): the user designed
+    "cartoon character" voices on the website and sent the ids.
+    STEP 1 DONE. CHOSEN VOICE (the user's choice): id UQOBBQqsRQ5yluc18Lyi.
+    English: model eleven_multilingual_v2, stability 0.55, similarity 0.75,
+    style 0.15, speaker boost; write "JaKnow" as "Jaano" (others sounded
+    wrong). Hindi: model eleven_v3, language_code "hi", stability 0.5,
+    similarity 0.75, style 0 (multilingual_v2 stressed the Hindi words too
+    much); "JaKnow" = "जा-नो". STEP 2:
+    FIXED lines made ONCE with `tool/make_voice_lines.py <name> <en|hi>
+    "<text>"` (has the voice id + settings) → `assets/voice/<en|hi>/<name>.mp3`,
+    then listed in `BoojhoVoice.recordedLines` (name → EXACT English text the
+    screen says; Hindi = its `hindiWords` entry). `_speak` checks
+    `recordingFor(text, language)` first and plays the file with `just_audio`
+    0.10.6 (its Android part is Java; its `audio_session` applies
+    kotlin-android itself; mouth uses `talkingRhythm`), else phone TTS. So
+    screens need no change; say/sayNow/mute/talksByHimself work the same.
+    Done: 'intro' (Welcome; logged-in users never see it),
+    'read_first' (a lesson opens), 'ready_go' (Speed round),
+    'paheli_time' + 'everyday_pahelis' (Paheli screen), 'full_marks' (Quiz
+    mix). A test checks each line is still in its screen's code (new line:
+    add it to that test's `screens` map too). Lines with names/numbers stay
+    on the phone voice. Spoken text may differ from the screen
+    text ("Read first."). SHORT English lines use the script's `en-short`
+    setting (stability 0.8, style 0, speed 0.9; the user found the normal
+    one unclear for "Read first"). Quiz cheers are only shown, not spoken (Boojho
+    says "Correct!" + the explanation). STEP 2 DONE (all fixed lines; a failed
+    recording only prints "Boojho could not play …" in the flutter run
+    log and falls back to the phone voice). The user's PC works on main:
+    new work must be merged (pull request) before they can test it.
+    `test/boojho_recordings_test.dart` checks every line has both files. Step 3: changing text
+    (AI answers, lessons, news) stays on the phone voice: the free plan
+    (~10 min a month) can't cover it live.
   - `reminders.dart`: phone notifications (`flutter_local_notifications`
     + `timezone`, all on the phone, no server). COME-BACK REMINDER (the
     user's choice): every app open (main) and every return to the app

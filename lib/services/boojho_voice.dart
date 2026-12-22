@@ -2,8 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/hindi.dart';
 import '../l10n/language.dart';
 
 /// Boojho's voice. Uses the device's built-in text-to-speech to read
@@ -15,6 +17,10 @@ import '../l10n/language.dart';
 ///
 /// [talksByHimself] is the user's setting (Profile → Study settings): when
 /// it's off, [say] stays quiet and only [sayNow] speaks.
+///
+/// Some fixed lines (the Welcome intro…) were recorded once in Boojho's
+/// ElevenLabs voice: see [recordedLines]. Those play from sound files in
+/// `assets/voice/<language>/`; everything else uses text-to-speech.
 ///
 /// Screens can listen to [isSpeaking] (to move Boojho's mouth) and
 /// [isMuted] (to show the right speaker icon).
@@ -410,6 +416,59 @@ class BoojhoVoice {
       .where((s) => s.isNotEmpty)
       .toList();
 
+  /// Lines recorded once in Boojho's ElevenLabs voice (made with
+  /// `tool/make_voice_lines.py`): file name → the EXACT English text the
+  /// screen says. The Hindi recording is of that text's Hindi from
+  /// `hindiWords`. When a screen says one of these, the sound file plays
+  /// instead of text-to-speech. New line: add it here and make its
+  /// `assets/voice/en/<name>.mp3` and `assets/voice/hi/<name>.mp3`.
+  static const Map<String, String> recordedLines = {
+    'intro':
+        'Namaste! I’m Boojho, your guide at JaKnow. Every day I’ll '
+        'quiz you, share the news and teach you something new.',
+    'read_first': 'Read first', // a lesson opens
+    'ready_go': 'Ready? Go!', // Speed round starts
+    'paheli_time': 'Paheli time! Let’s see if you can guess these.',
+    'everyday_pahelis': 'बूझो तो जानें! Here are some everyday pahelis.',
+    'full_marks': 'Perfect! Full marks!', // Quiz mix, every answer right
+  };
+
+  /// The sound file for [text] in [language] ('en' / 'hi'), or null if
+  /// that line wasn't recorded.
+  @visibleForTesting
+  static String? recordingFor(String text, String language) {
+    for (final line in recordedLines.entries) {
+      final spoken = language == 'hi' ? hindiWords[line.value] : line.value;
+      if (spoken != null && text.trim() == spoken) {
+        return 'assets/voice/$language/${line.key}.mp3';
+      }
+    }
+    return null;
+  }
+
+  /// Plays recorded lines (made the first time one is needed).
+  AudioPlayer? _player;
+
+  /// Plays the sound file [asset]. Returns false if it couldn't be played,
+  /// so Boojho can say the line with text-to-speech instead.
+  Future<bool> _playRecording(String asset, int myTurn) async {
+    try {
+      final player = _player ??= AudioPlayer();
+      await player.setAsset(asset);
+      if (myTurn != _turn || isMuted.value) return true;
+      _wordStart = null; // no word timings: the mouth uses talkingRhythm
+      isSpeaking.value = true;
+      // Finishes when the line ends or is stopped (never waits over 30 s).
+      await player.play().timeout(const Duration(seconds: 30));
+      return true;
+    } catch (error) {
+      debugPrint('Boojho could not play $asset: $error');
+      return false;
+    } finally {
+      if (myTurn == _turn) isSpeaking.value = false;
+    }
+  }
+
   /// Boojho reads [text] out loud BY HIMSELF (a screen opened, an answer
   /// was picked…), unless the voice is muted or the user turned
   /// [talksByHimself] off. Anything he was already saying is stopped first.
@@ -436,12 +495,17 @@ class BoojhoVoice {
     final myTurn = ++_turn;
     try {
       if (isSpeaking.value) {
+        await _player?.stop();
         await tts.stop();
         // Web browsers need a moment to finish stopping; if we speak too
         // soon, the new sentence is silently ignored.
         if (kIsWeb) {
           await Future<void>.delayed(const Duration(milliseconds: 300));
         }
+      }
+      final recording = keepVoice ? null : recordingFor(text, _language);
+      if (recording != null && await _playRecording(recording, myTurn)) {
+        return;
       }
       for (final sentence in sentences(forSpeech(text))) {
         // Stop if something newer started, or the voice was muted.
@@ -465,6 +529,7 @@ class BoojhoVoice {
     _turn++; // tells any speech in progress to stop
     isSpeaking.value = false;
     try {
+      await _player?.stop();
       await _tts?.stop();
     } catch (_) {
       // Nothing to stop.

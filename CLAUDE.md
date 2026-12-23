@@ -313,7 +313,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
     'not_quite', quiz results' 'perfect_score' / 'well_done' /
     'good_effort' / 'every_mistake' / 'lesson_complete' / 'try_another_set'
     / 'ready_next_lesson' / 'come_back_tomorrow', games' 'new_best' and
-    'again_*', Home's 'start_streak', 'lesson_done'). `_speak` checks each
+    'again_*', Home's 'start_streak', 'lesson_done', and Paheli's
+    'boojh_liya' + 'almost'; 'boojh_liya' uses the HINDI recording in both
+    languages, the user wanted that word in his voice). `_speak` checks each
     SENTENCE (`sentences`) for a recording, so "Correct!" plays in his voice
     and the explanation after it in the phone voice. A reaction that is only
     part of a tr() phrase gets its Hindi in `recordedHindi` ('not_quite' =

@@ -23,7 +23,7 @@ void main() {
 
     expect(find.text('BOOJHO IS SPEAKING'), findsOneWidget);
     expect(find.text('Let’s begin'), findsOneWidget);
-    expect(find.text('Skip intro'), findsOneWidget);
+    expect(find.text('Skip intro'), findsNothing);
   });
 
   testWidgets('"Let’s begin" opens the features screen', (

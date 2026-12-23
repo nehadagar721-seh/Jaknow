@@ -451,12 +451,18 @@ class BoojhoVoice {
     'again_puzzles': 'Play again for new puzzles!', // Who am I?
     'start_streak': 'Let’s start your streak today!', // Home greeting
     'lesson_done': 'Lesson done!', // a lesson's quiz is finished
+    // Paheli answers. "Boojh liya!" is Hindi, so its English file is the
+    // same Hindi recording (it sounded right only in the Hindi voice).
+    'boojh_liya': 'Boojh liya!',
+    'almost': 'Almost!',
   };
 
   /// The Hindi of recorded lines that are only PART of a translated phrase,
   /// so `hindiWords` has no entry of their own.
   static const Map<String, String> recordedHindi = {
     'not_quite': 'थोड़ा चूक गए।', // from "Not quite. The answer is {answer}."
+    'boojh_liya': 'बूझ लिया!', // from "Boojh liya! 🎉 It’s {answer}."
+    'almost': 'लगभग!', // from "Almost! The answer is {answer}."
   };
 
   /// The sound file for [text] in [language] ('en' / 'hi'), or null if

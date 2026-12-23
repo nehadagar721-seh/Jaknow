@@ -96,23 +96,20 @@ final List<ChatStory> chatStories = [
 ];
 
 /// The stories the user can see now, given the ids they have [seen]:
-/// batch 1, plus each next batch once all earlier ones are read.
-/// [newest] is the latest batch shown (its stories get a "NEW" tag when it
-/// isn't the first batch).
+/// the first batch, plus ONE more story (in order, from the next batches)
+/// for every story read to the end (the user's choice: reading 3 stories
+/// should bring 3 new ones, not wait for the whole batch). So about 10
+/// unread stories are always on show until all of them are used up.
+/// [newest] = the stories shown from the later batches (Home gives the
+/// unread ones a "NEW" tag).
 ({List<ChatStory> stories, List<ChatStory> newest}) unlockedStories(
   Set<String> seen,
 ) {
-  final stories = <ChatStory>[];
-  var newest = <ChatStory>[];
-  for (final batch in chatStoryBatches) {
-    stories.addAll(batch);
-    newest = batch;
-    if (!batch.every((s) => seen.contains(s.id))) break;
-  }
-  return (
-    stories: stories,
-    newest: newest == chatStoryBatches.first ? const [] : newest,
-  );
+  final firstBatch = chatStoryBatches.first;
+  final read = chatStories.where((s) => seen.contains(s.id)).length;
+  final count = firstBatch.length + read;
+  final stories = chatStories.take(count).toList();
+  return (stories: stories, newest: stories.skip(firstBatch.length).toList());
 }
 
 /// Batch 1: the first 10 stories.

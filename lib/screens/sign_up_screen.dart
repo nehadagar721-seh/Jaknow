@@ -148,21 +148,8 @@ class _SignUpScreenState extends State<SignUpScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      BackCircleButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                      const Spacer(),
-                      // Go straight to Home without signing up.
-                      TextButton(
-                        onPressed: () => openHome(context),
-                        child: Text(
-                          tr('Skip'),
-                          style: AppTextStyles.link.copyWith(fontSize: 16),
-                        ),
-                      ),
-                    ],
+                  BackCircleButton(
+                    onPressed: () => Navigator.of(context).pop(),
                   ),
                   const SizedBox(height: 18),
                   ValueListenableBuilder<bool>(

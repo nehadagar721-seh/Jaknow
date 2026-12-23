@@ -54,6 +54,8 @@ void main() {
       'again_puzzles': 'lib/screens/who_am_i_screen.dart',
       'start_streak': 'lib/screens/home_screen.dart',
       'lesson_done': 'lib/screens/lesson_screen.dart',
+      'boojh_liya': 'lib/screens/paheli_screen.dart',
+      'almost': 'lib/screens/paheli_screen.dart',
     };
     expect(screens.keys.toSet(), BoojhoVoice.recordedLines.keys.toSet());
     for (final line in screens.entries) {
@@ -88,6 +90,12 @@ void main() {
       'assets/voice/hi/not_quite.mp3',
       null,
     ]);
+    // A paheli answer: "Boojh liya!" plays, the answer + fact don't.
+    expect(
+      BoojhoVoice.sentences('Boojh liya! 🎉 It’s a coconut.')
+          .map((s) => BoojhoVoice.recordingFor(s, 'en')),
+      ['assets/voice/en/boojh_liya.mp3', null],
+    );
     expect(
       BoojhoVoice.recordingFor('Correct!', 'en'),
       'assets/voice/en/correct.mp3',

@@ -119,12 +119,11 @@ void main() {
       expect(find.text('Which class are you in?'), findsOneWidget);
     });
 
-    testWidgets('"Skip" goes straight to Home', (tester) async {
+    testWidgets('there is no "Skip" button (the user\'s choice)', (
+      tester,
+    ) async {
       await openSignUp(tester);
-      await tester.tap(find.text('Skip'));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Ready to sharpen your mind?'), findsOneWidget);
+      expect(find.text('Skip'), findsNothing);
     });
 
     testWidgets('the eye button shows the password', (tester) async {

@@ -1393,7 +1393,7 @@ class _StoriesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // New batches appear by themselves once every earlier story is read.
+    // Each story read to the end brings one new story (unlockedStories).
     final unlocked = unlockedStories(seen);
     final ordered = [
       ...unlocked.stories.where((s) => !seen.contains(s.id)),

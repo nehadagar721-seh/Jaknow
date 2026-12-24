@@ -834,4 +834,6 @@ const Map<String, String> hindiWords = {
       'मुझे कुछ सुनाई नहीं दिया। 🎤 दबाकर फिर से बोलें।',
   'Listening… ask your question': 'सुन रहा हूँ… अपना सवाल पूछो',
   'Stop listening': 'सुनना बंद करें',
+  'Last updated: {date}': 'अंतिम बदलाव: {date}',
+  'Terms of Use': 'उपयोग की शर्तें',
 };

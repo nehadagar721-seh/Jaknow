@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+
+import '../data/legal.dart';
+import 'legal_screen.dart';
+
 import 'package:flutter/services.dart';
 
 import '../services/boojho_voice.dart';
@@ -7,7 +11,6 @@ import '../theme/app_text_styles.dart';
 import '../widgets/test_mode_note.dart';
 import '../widgets/back_circle_button.dart';
 import '../widgets/boojho_says.dart';
-import '../widgets/coming_soon.dart';
 import '../services/backend.dart';
 import 'home_screen.dart';
 import 'class_screen.dart';
@@ -402,7 +405,8 @@ class _AgreeRow extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () => showComingSoon(context, tr('The Terms page')),
+                key: const Key('signup-terms'),
+                onTap: () => LegalScreen.open(context, termsOfUse),
                 child: Text(tr('Terms'), style: linkStyle),
               ),
               Text(
@@ -410,8 +414,8 @@ class _AgreeRow extends StatelessWidget {
                 style: AppTextStyles.subtitle.copyWith(fontSize: 14),
               ),
               GestureDetector(
-                onTap: () =>
-                    showComingSoon(context, tr('The Privacy Policy page')),
+                key: const Key('signup-privacy'),
+                onTap: () => LegalScreen.open(context, privacyPolicy),
                 child: Text(tr('Privacy Policy'), style: linkStyle),
               ),
             ],

@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import 'legal_screen.dart';
+
 import 'package:image_picker/image_picker.dart';
 
 import '../data/avatars.dart';
@@ -786,6 +789,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           label: Text(tr('Log out')),
         ),
       ),
+      const SizedBox(height: 8),
+      const LegalLinks(),
     ];
   }
 }

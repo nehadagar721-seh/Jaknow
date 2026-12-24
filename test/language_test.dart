@@ -43,6 +43,7 @@ void main() {
       'lib/screens/welcome_screen.dart',
       'lib/screens/home_screen.dart',
       'lib/screens/profile_screen.dart',
+      'lib/screens/legal_screen.dart',
       'lib/screens/quiz_screen.dart',
       'lib/screens/quiz_results_screen.dart',
       'lib/screens/speed_round_screen.dart',

@@ -401,9 +401,25 @@ class BoojhoVoice {
   /// Changes words that text-to-speech says wrongly into spellings it says
   /// right. "JaKnow" should sound like जा + Know ("Jaa Know").
   @visibleForTesting
-  static String forSpeech(String text) => BoojhoVoice.instance._language == 'hi'
-      ? text.replaceAll(RegExp('jaknow', caseSensitive: false), 'जा नो')
-      : _forEnglishSpeech(text);
+  static String forSpeech(String text) {
+    final plain = withoutEmojis(text);
+    return BoojhoVoice.instance._language == 'hi'
+        ? plain.replaceAll(RegExp('jaknow', caseSensitive: false), 'जा नो')
+        : _forEnglishSpeech(plain);
+  }
+
+  /// Takes out emojis ("Boojh liya! 🎉" → "Boojh liya!"), because the phone
+  /// voice reads them out by name ("party popper").
+  static String withoutEmojis(String text) => text
+      .replaceAll(
+        RegExp(
+          r'[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}\u{20E3}\u{1F3FB}-\u{1F3FF}]',
+          unicode: true,
+        ),
+        '',
+      )
+      .replaceAll(RegExp(r'[ \t]{2,}'), ' ')
+      .trim();
 
   static String _forEnglishSpeech(String text) =>
       text.replaceAll(RegExp('jaknow', caseSensitive: false), 'Jaa Know');
@@ -551,6 +567,7 @@ class BoojhoVoice {
           await Future<void>.delayed(const Duration(milliseconds: 150));
           continue;
         }
+        if (withoutEmojis(sentence).isEmpty) continue; // only emojis
         // Waits until the sentence is finished (never longer than 20 s,
         // in case the device forgets to tell us it's done).
         await tts

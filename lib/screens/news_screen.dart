@@ -500,7 +500,7 @@ class _SpeakerButton extends StatelessWidget {
       height: 44,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
+        color: AppColors.card,
         border: Border.all(color: AppColors.line, width: 1.2),
       ),
       child: IconButton(
@@ -545,11 +545,11 @@ class _Tabs extends StatelessWidget {
             child: Ink(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               decoration: ShapeDecoration(
-                color: on ? AppColors.ink : AppColors.white,
+                color: on ? AppColors.inkSurface : AppColors.card,
                 shape: StadiumBorder(
                   side: on
                       ? BorderSide.none
-                      : const BorderSide(color: AppColors.line, width: 1.2),
+                      : BorderSide(color: AppColors.line, width: 1.2),
                 ),
               ),
               child: Center(
@@ -638,7 +638,7 @@ class _SectionHeading extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        const Expanded(child: Divider(color: AppColors.cardBorder)),
+        Expanded(child: Divider(color: AppColors.cardBorder)),
       ],
     );
   }
@@ -694,7 +694,7 @@ class _TopStoryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
-        color: AppColors.ink,
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
@@ -805,8 +805,8 @@ class _CardButton extends StatelessWidget {
       height: 44,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: filled ? AppColors.amber : AppColors.ink,
-          foregroundColor: filled ? AppColors.ink : AppColors.white,
+          backgroundColor: filled ? AppColors.amber : AppColors.inkSurface,
+          foregroundColor: filled ? AppColors.onAmber : AppColors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 8),
           shape: StadiumBorder(
@@ -848,7 +848,7 @@ class _StoryRow extends StatelessWidget {
       child: Ink(
         padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Row(
@@ -862,11 +862,7 @@ class _StoryRow extends StatelessWidget {
                 color: read ? AppColors.amber : AppColors.cream,
               ),
               child: read
-                  ? const Icon(
-                      Icons.check_rounded,
-                      color: AppColors.ink,
-                      size: 20,
-                    )
+                  ? Icon(Icons.check_rounded, color: AppColors.ink, size: 20)
                   : Text(
                       '$number',
                       style: AppTextStyles.cardTitle.copyWith(
@@ -894,11 +890,7 @@ class _StoryRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: AppColors.muted,
-              size: 26,
-            ),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted, size: 26),
           ],
         ),
       ),
@@ -933,7 +925,7 @@ class _EmptyTab extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -1024,7 +1016,7 @@ class _StorySheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
@@ -1139,10 +1131,10 @@ class _LessonLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.cardBorder, width: 1.2),
+        side: BorderSide(color: AppColors.cardBorder, width: 1.2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -1180,7 +1172,7 @@ class _LessonLink extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.indigo),
+              Icon(Icons.chevron_right_rounded, color: AppColors.indigo),
             ],
           ),
         ),
@@ -1270,8 +1262,8 @@ class _FullStoryLink extends StatelessWidget {
       child: OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.indigo,
-          backgroundColor: AppColors.white,
-          side: const BorderSide(color: AppColors.indigo, width: 1.4),
+          backgroundColor: AppColors.card,
+          side: BorderSide(color: AppColors.indigo, width: 1.4),
           shape: const StadiumBorder(),
           textStyle: AppTextStyles.button.copyWith(fontSize: 15.5),
         ),
@@ -1316,11 +1308,7 @@ class _Note extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
-            size: 18,
-            color: AppColors.ink,
-          ),
+          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.ink),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1371,14 +1359,14 @@ class _SheetButton extends StatelessWidget {
       height: 52,
       child: ElevatedButton.icon(
         style: ElevatedButton.styleFrom(
-          backgroundColor: dark ? AppColors.ink : AppColors.white,
+          backgroundColor: dark ? AppColors.inkSurface : AppColors.card,
           foregroundColor: dark ? AppColors.white : AppColors.ink,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           shape: StadiumBorder(
             side: dark
                 ? BorderSide.none
-                : const BorderSide(color: AppColors.line, width: 1.2),
+                : BorderSide(color: AppColors.line, width: 1.2),
           ),
           textStyle: AppTextStyles.button.copyWith(fontSize: 16),
         ),
@@ -1472,7 +1460,7 @@ class _StoryQuizSheetState extends State<_StoryQuizSheet> {
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -1508,7 +1496,7 @@ class _QuickOption extends StatelessWidget {
     final (bg, border) = switch (state) {
       true => (AppColors.successLight, AppColors.success),
       false => (AppColors.errorLight, AppColors.error),
-      null => (AppColors.white, AppColors.line),
+      null => (AppColors.card, AppColors.line),
     };
     return InkWell(
       onTap: onTap,

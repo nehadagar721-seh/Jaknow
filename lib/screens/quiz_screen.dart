@@ -169,7 +169,7 @@ class _QuizScreenState extends State<QuizScreen>
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.card,
         title: Text(
           tr('Leave the quiz?'),
           style: AppTextStyles.display.copyWith(fontSize: 22),
@@ -281,7 +281,7 @@ class _QuizScreenState extends State<QuizScreen>
                             width: double.infinity,
                             padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
                             decoration: BoxDecoration(
-                              color: AppColors.white,
+                              color: AppColors.card,
                               borderRadius: BorderRadius.circular(28),
                             ),
                             child: Column(
@@ -359,7 +359,7 @@ class _QuizScreenState extends State<QuizScreen>
                     height: 56,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.ink,
+                        backgroundColor: AppColors.inkSurface,
                         foregroundColor: AppColors.white,
                         disabledBackgroundColor: AppColors.ink.withValues(
                           alpha: 0.25,
@@ -466,11 +466,11 @@ class _Chip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 13),
       alignment: Alignment.center,
       decoration: ShapeDecoration(
-        color: dark ? AppColors.ink : AppColors.white,
+        color: dark ? AppColors.inkSurface : AppColors.card,
         shape: StadiumBorder(
           side: dark
               ? BorderSide.none
-              : const BorderSide(color: AppColors.cardBorder, width: 1.2),
+              : BorderSide(color: AppColors.cardBorder, width: 1.2),
         ),
       ),
       child: Text(
@@ -506,7 +506,7 @@ class _AnswerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, border, accent) = switch (state) {
-      _AnswerState.normal => (AppColors.white, AppColors.line, AppColors.muted),
+      _AnswerState.normal => (AppColors.card, AppColors.line, AppColors.muted),
       _AnswerState.correct => (
         AppColors.successLight,
         AppColors.success,
@@ -544,7 +544,7 @@ class _AnswerTile extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: marked ? accent : AppColors.white,
+                  color: marked ? accent : AppColors.card,
                   border: marked
                       ? null
                       : Border.all(color: AppColors.line, width: 1.2),
@@ -621,7 +621,7 @@ class _BoojhoExplains extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       decoration: BoxDecoration(
-        color: AppColors.ink,
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -675,7 +675,7 @@ class _BoojhoExplains extends StatelessWidget {
                   dimension: 44,
                   child: Icon(
                     Icons.volume_up_outlined,
-                    color: AppColors.ink,
+                    color: AppColors.onAmber,
                     size: 22,
                   ),
                 ),
@@ -719,7 +719,7 @@ class _CheerPop extends StatelessWidget {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: AppColors.card,
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(color: AppColors.amber, width: 3),
                       boxShadow: [
@@ -746,7 +746,7 @@ class _CheerPop extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.ink,
+                        color: AppColors.inkSurface,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(

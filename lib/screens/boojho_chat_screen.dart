@@ -485,8 +485,8 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final voice = BoojhoVoice.instance;
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: AppColors.white,
+      decoration: BoxDecoration(
+        color: AppColors.card,
         border: Border(bottom: BorderSide(color: AppColors.track)),
       ),
       child: SafeArea(
@@ -577,8 +577,8 @@ class _BoojhoBubble extends StatelessWidget {
           child: Container(
             margin: const EdgeInsets.only(right: 20),
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            decoration: const BoxDecoration(
-              color: AppColors.white,
+            decoration: BoxDecoration(
+              color: AppColors.card,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(6),
                 topRight: Radius.circular(24),
@@ -771,7 +771,7 @@ class _UserBubble extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(left: 40),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.indigo,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(24),
@@ -810,7 +810,7 @@ class _Dots extends StatelessWidget {
             Container(
               width: 7,
               height: 7,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.muted,
                 shape: BoxShape.circle,
               ),
@@ -837,8 +837,8 @@ class _QuickButton extends StatelessWidget {
       customBorder: const StadiumBorder(),
       child: Ink(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: const ShapeDecoration(
-          color: AppColors.white,
+        decoration: ShapeDecoration(
+          color: AppColors.card,
           shape: StadiumBorder(
             side: BorderSide(color: AppColors.line, width: 1.2),
           ),
@@ -916,7 +916,7 @@ class _InputRow extends StatelessWidget {
         ),
         const SizedBox(width: 9),
         Material(
-          color: AppColors.ink,
+          color: AppColors.inkSurface,
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),

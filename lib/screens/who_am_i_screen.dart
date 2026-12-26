@@ -261,10 +261,7 @@ class _WhoAmIScreenState extends State<WhoAmIScreen>
                         onPressed: _nextClue,
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.indigo,
-                          side: const BorderSide(
-                            color: AppColors.indigo,
-                            width: 1.4,
-                          ),
+                          side: BorderSide(color: AppColors.indigo, width: 1.4),
                           shape: const StadiumBorder(),
                           textStyle: AppTextStyles.button.copyWith(
                             fontSize: 15,
@@ -308,7 +305,7 @@ class _WhoAmIScreenState extends State<WhoAmIScreen>
                       child: ElevatedButton(
                         key: const Key('who-next'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.ink,
+                          backgroundColor: AppColors.inkSurface,
                           foregroundColor: AppColors.white,
                           elevation: 0,
                           shape: const StadiumBorder(),
@@ -376,7 +373,7 @@ class _WhoAmIScreenState extends State<WhoAmIScreen>
                         width: 150,
                         height: 150,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.amber,
                           shape: BoxShape.circle,
                         ),
@@ -393,7 +390,7 @@ class _WhoAmIScreenState extends State<WhoAmIScreen>
                             Text(
                               tr('of {n} points', {'n': maxPoints}),
                               style: AppTextStyles.label.copyWith(
-                                color: AppColors.ink,
+                                color: AppColors.onAmber,
                                 fontSize: 12.5,
                               ),
                             ),
@@ -439,7 +436,7 @@ class _WhoAmIScreenState extends State<WhoAmIScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -499,7 +496,7 @@ class _ClueCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: AppColors.cardBorder, width: 1.2),
       ),
@@ -512,7 +509,7 @@ class _ClueCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.amberLight,
                   shape: BoxShape.circle,
                 ),
@@ -642,10 +639,10 @@ class _Choice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, border) = switch (state) {
-      _ChoiceState.normal => (AppColors.white, AppColors.line),
+      _ChoiceState.normal => (AppColors.card, AppColors.line),
       _ChoiceState.right => (AppColors.successLight, AppColors.success),
       _ChoiceState.wrong => (AppColors.errorLight, AppColors.error),
-      _ChoiceState.faded => (AppColors.white, AppColors.cardBorder),
+      _ChoiceState.faded => (AppColors.card, AppColors.cardBorder),
     };
     final tile = Material(
       color: background,
@@ -672,12 +669,9 @@ class _Choice extends StatelessWidget {
                 ),
               ),
               if (state == _ChoiceState.right)
-                const Icon(
-                  Icons.check_circle_rounded,
-                  color: AppColors.success,
-                ),
+                Icon(Icons.check_circle_rounded, color: AppColors.success),
               if (state == _ChoiceState.wrong)
-                const Icon(Icons.cancel_rounded, color: AppColors.error),
+                Icon(Icons.cancel_rounded, color: AppColors.error),
             ],
           ),
         ),

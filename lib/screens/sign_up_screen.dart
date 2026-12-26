@@ -355,7 +355,7 @@ class _CountryCode extends StatelessWidget {
       height: 51,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: AppColors.line, width: 1.2),
       ),
@@ -385,7 +385,7 @@ class _AgreeRow extends StatelessWidget {
             value: agreed,
             onChanged: (value) => onChanged(value ?? false),
             activeColor: AppColors.indigo,
-            side: const BorderSide(color: AppColors.muted, width: 1.2),
+            side: BorderSide(color: AppColors.muted, width: 1.2),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(4),
             ),
@@ -434,7 +434,7 @@ class _OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.line, thickness: 1)),
+        Expanded(child: Divider(color: AppColors.line, thickness: 1)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
@@ -442,7 +442,7 @@ class _OrDivider extends StatelessWidget {
             style: AppTextStyles.subtitle.copyWith(fontSize: 14),
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.line, thickness: 1)),
+        Expanded(child: Divider(color: AppColors.line, thickness: 1)),
       ],
     );
   }
@@ -472,13 +472,13 @@ class _PillButton extends StatelessWidget {
       height: dark ? 56 : 52,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: dark ? AppColors.ink : AppColors.white,
+          backgroundColor: dark ? AppColors.inkSurface : AppColors.card,
           foregroundColor: dark ? AppColors.white : AppColors.ink,
           elevation: 0,
           shape: StadiumBorder(
             side: dark
                 ? BorderSide.none
-                : const BorderSide(color: AppColors.line, width: 1.2),
+                : BorderSide(color: AppColors.line, width: 1.2),
           ),
           textStyle: AppTextStyles.button.copyWith(fontSize: 17),
         ),

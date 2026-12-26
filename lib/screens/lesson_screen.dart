@@ -335,10 +335,7 @@ class _LessonScreenState extends State<LessonScreen>
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.indigo,
-                      side: const BorderSide(
-                        color: AppColors.indigo,
-                        width: 1.2,
-                      ),
+                      side: BorderSide(color: AppColors.indigo, width: 1.2),
                       shape: const StadiumBorder(),
                       textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                     ),
@@ -357,7 +354,7 @@ class _LessonScreenState extends State<LessonScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -434,7 +431,7 @@ class _Chip extends StatelessWidget {
       height: 32,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: ShapeDecoration(
-        color: done ? AppColors.successLight : AppColors.white,
+        color: done ? AppColors.successLight : AppColors.card,
         shape: StadiumBorder(
           side: BorderSide(
             color: done ? AppColors.success : AppColors.cardBorder,
@@ -479,7 +476,7 @@ class _BoojhoIntro extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Row(
@@ -520,7 +517,7 @@ class _KeyPoints extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 4),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
@@ -545,7 +542,7 @@ class _KeyPoints extends StatelessWidget {
                     width: 30,
                     height: 30,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.indigo,
                       shape: BoxShape.circle,
                     ),
@@ -596,11 +593,7 @@ class _RememberBox extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.lightbulb_outline_rounded,
-            color: AppColors.ink,
-            size: 18,
-          ),
+          Icon(Icons.lightbulb_outline_rounded, color: AppColors.ink, size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text.rich(
@@ -645,7 +638,7 @@ class _ModeSwitch extends StatelessWidget {
           child: Ink(
             height: 40,
             decoration: ShapeDecoration(
-              color: on ? AppColors.ink : AppColors.white,
+              color: on ? AppColors.inkSurface : AppColors.card,
               shape: const StadiumBorder(),
             ),
             child: Row(
@@ -678,8 +671,8 @@ class _ModeSwitch extends StatelessWidget {
       // A Material (not a Container): the pills' Ink is painted on it, so
       // the dark "selected" pill shows on top of the white background.
       child: Material(
-        color: AppColors.white,
-        shape: const StadiumBorder(
+        color: AppColors.card,
+        shape: StadiumBorder(
           side: BorderSide(color: AppColors.cardBorder, width: 1.2),
         ),
         child: Padding(
@@ -709,7 +702,7 @@ class _FullRead extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(

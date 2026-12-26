@@ -132,7 +132,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       hintText: tr('Search topics, e.g. Mauryan'),
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.search_rounded,
                         color: AppColors.muted,
                       ),
@@ -148,7 +148,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                   const SizedBox(height: 16),
                   if (courses == null)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.all(40),
                       child: Center(
                         child: CircularProgressIndicator(
@@ -331,11 +331,11 @@ class _Tab extends StatelessWidget {
         height: 42,
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: ShapeDecoration(
-          color: selected ? AppColors.ink : AppColors.white,
+          color: selected ? AppColors.inkSurface : AppColors.card,
           shape: StadiumBorder(
             side: selected
                 ? BorderSide.none
-                : const BorderSide(color: AppColors.line, width: 1.2),
+                : BorderSide(color: AppColors.line, width: 1.2),
           ),
         ),
         child: Center(
@@ -387,7 +387,7 @@ class _Note extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(text, style: AppTextStyles.subtitle.copyWith(fontSize: 15)),
@@ -419,7 +419,7 @@ class _CourseCard extends StatelessWidget {
       child: Ink(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(22),
         ),
         child: Row(
@@ -482,7 +482,7 @@ class _CourseCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
         ),
       ),
@@ -515,7 +515,7 @@ class _SearchResult extends StatelessWidget {
       child: Ink(
         padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -541,7 +541,7 @@ class _SearchResult extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
         ),
       ),

@@ -25,7 +25,7 @@ class BackCircleButton extends StatelessWidget {
       height: 44,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
+        color: AppColors.card,
         border: Border.all(color: AppColors.line, width: 1.2),
       ),
       child: IconButton(

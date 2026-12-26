@@ -13,7 +13,7 @@ class AvatarChoice {
 }
 
 /// The avatars a user can pick on Profile (no photo needed).
-const List<AvatarChoice> avatarChoices = [
+List<AvatarChoice> get avatarChoices => [
   AvatarChoice('lion', '🦁', AppColors.amberLight),
   AvatarChoice('tiger', '🐯', AppColors.amberLight),
   AvatarChoice('peacock', '🦚', AppColors.successLight),

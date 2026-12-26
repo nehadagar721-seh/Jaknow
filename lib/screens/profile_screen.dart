@@ -14,6 +14,7 @@ import '../data/study_levels.dart';
 import '../services/backend.dart';
 import '../services/boojho_voice.dart';
 import '../services/library_service.dart';
+import '../theme/appearance.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/back_circle_button.dart';
@@ -325,7 +326,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: AppColors.card,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: option == current
@@ -345,7 +346,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                         ),
                         if (option == current)
-                          const Icon(
+                          Icon(
                             Icons.check_circle_rounded,
                             color: AppColors.indigo,
                           ),
@@ -453,7 +454,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 if (_saving)
-                  const SizedBox.square(
+                  SizedBox.square(
                     dimension: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
@@ -495,11 +496,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: AppColors.white,
+                        color: AppColors.card,
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.cardBorder),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.edit_rounded,
                         size: 13,
                         color: AppColors.indigo,
@@ -655,7 +656,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   : tr(p.studentClass),
               onTap: () => _changeClass(p),
             ),
-            const Divider(height: 1, color: AppColors.track),
+            Divider(height: 1, color: AppColors.track),
             _SettingRow(
               icon: Icons.stairs_outlined,
               title: tr('Level'),
@@ -665,14 +666,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               onTap: () => _changeLevel(p),
             ),
-            const Divider(height: 1, color: AppColors.track),
+            Divider(height: 1, color: AppColors.track),
             _SettingRow(
               icon: Icons.flag_outlined,
               title: tr('Daily goal'),
               value: tr('{n} questions', {'n': p.dailyGoal}),
               onTap: () => _changeGoal(p),
             ),
-            const Divider(height: 1, color: AppColors.track),
+            Divider(height: 1, color: AppColors.track),
             _SettingRow(
               icon: Icons.translate_rounded,
               title: tr('Language'),
@@ -681,9 +682,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   .name,
               onTap: _changeLanguage,
             ),
-            const Divider(height: 1, color: AppColors.track),
+            Divider(height: 1, color: AppColors.track),
+            const _AppearanceRow(),
+            Divider(height: 1, color: AppColors.track),
             const _BoojhoTalksRow(),
-            const Divider(height: 1, color: AppColors.track),
+            Divider(height: 1, color: AppColors.track),
             const _BoojhoVoiceRow(),
           ],
         ),
@@ -719,7 +722,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ? tr('1 lesson done')
                       : tr('{n} lessons done', {'n': done}),
                 ),
-                const Divider(height: 1, color: AppColors.track),
+                Divider(height: 1, color: AppColors.track),
                 _InfoRow(
                   icon: Icons.bookmark_rounded,
                   text: saved.isEmpty
@@ -780,7 +783,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: OutlinedButton.icon(
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.error,
-            side: const BorderSide(color: AppColors.line, width: 1.2),
+            side: BorderSide(color: AppColors.line, width: 1.2),
             shape: const StadiumBorder(),
             textStyle: AppTextStyles.button.copyWith(fontSize: 16),
           ),
@@ -809,7 +812,7 @@ class _Card extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(22),
       ),
       child: child,
@@ -909,7 +912,7 @@ class _BadgeTile extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.card,
         title: Column(
           children: [
             Text(badge.emoji, style: const TextStyle(fontSize: 48)),
@@ -1068,8 +1071,105 @@ class _SettingRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Dark mode": follow the phone, always light or always dark.
+class _AppearanceRow extends StatelessWidget {
+  const _AppearanceRow();
+
+  static const _labels = {
+    'system': '📱 Same as phone',
+    'light': '☀️ Light',
+    'dark': '🌙 Dark',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: Appearance.changes,
+      builder: (context, _, _) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.dark_mode_outlined,
+                  color: AppColors.indigo,
+                  size: 22,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    tr('Dark mode'),
+                    style: AppTextStyles.cardTitle.copyWith(fontSize: 15),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.only(left: 38),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final choice in Appearance.choices)
+                    _AppearanceChip(
+                      key: Key('appearance-$choice'),
+                      label: tr(_labels[choice]!),
+                      selected: Appearance.choice == choice,
+                      onTap: () => Appearance.choose(choice),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AppearanceChip extends StatelessWidget {
+  const _AppearanceChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.indigo : AppColors.card,
+      shape: StadiumBorder(
+        side: BorderSide(color: selected ? AppColors.indigo : AppColors.line),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const StadiumBorder(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          child: Text(
+            label,
+            style: AppTextStyles.cardBody.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? AppColors.white : AppColors.ink,
+            ),
+          ),
         ),
       ),
     );
@@ -1097,7 +1197,7 @@ class _BoojhoTalksRow extends StatelessWidget {
           activeThumbColor: AppColors.white,
           activeTrackColor: AppColors.indigo,
           contentPadding: const EdgeInsets.fromLTRB(16, 2, 10, 2),
-          secondary: const Icon(
+          secondary: Icon(
             Icons.record_voice_over_outlined,
             color: AppColors.indigo,
             size: 22,
@@ -1187,7 +1287,7 @@ class _BoojhoVoicePickerState extends State<BoojhoVoicePicker> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: selected ? AppColors.indigo : AppColors.white,
+        color: selected ? AppColors.indigo : AppColors.card,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           key: key,
@@ -1228,10 +1328,7 @@ class _BoojhoVoicePickerState extends State<BoojhoVoicePicker> {
                   ),
                 ),
                 if (selected)
-                  const Icon(
-                    Icons.check_circle_rounded,
-                    color: AppColors.amber,
-                  ),
+                  Icon(Icons.check_circle_rounded, color: AppColors.amber),
               ],
             ),
           ),
@@ -1268,7 +1365,7 @@ class _BoojhoVoicePickerState extends State<BoojhoVoicePicker> {
                   future: _voices,
                   builder: (context, snap) {
                     if (!snap.hasData) {
-                      return const Padding(
+                      return Padding(
                         padding: EdgeInsets.all(24),
                         child: Center(
                           child: CircularProgressIndicator(
@@ -1354,7 +1451,7 @@ class _NotSignedIn extends StatelessWidget {
             height: 52,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.ink,
+                backgroundColor: AppColors.inkSurface,
                 foregroundColor: AppColors.white,
                 elevation: 0,
                 shape: const StadiumBorder(),

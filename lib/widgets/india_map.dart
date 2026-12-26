@@ -135,11 +135,13 @@ class _MapPainter extends CustomPainter {
     final fill = Paint()..style = PaintingStyle.fill;
     final border = Paint()
       ..style = PaintingStyle.stroke
-      ..color = AppColors.indigo.withValues(alpha: 0.55)
+      ..color = AppColors.isDark
+          ? AppColors.muted.withValues(alpha: 0.8)
+          : AppColors.indigo.withValues(alpha: 0.55)
       ..strokeWidth = 1.2 / scale
       ..strokeJoin = StrokeJoin.round;
     for (final entry in _paths.entries) {
-      fill.color = colours[entry.key] ?? AppColors.white;
+      fill.color = colours[entry.key] ?? AppColors.card;
       canvas.drawPath(entry.value, fill);
       canvas.drawPath(entry.value, border);
     }
@@ -155,7 +157,7 @@ class _MapPainter extends CustomPainter {
           style: AppTextStyles.label.copyWith(
             color: AppColors.ink,
             fontSize: 12,
-            backgroundColor: AppColors.white.withValues(alpha: 0.85),
+            backgroundColor: AppColors.card.withValues(alpha: 0.85),
           ),
         ),
         textDirection: TextDirection.ltr,

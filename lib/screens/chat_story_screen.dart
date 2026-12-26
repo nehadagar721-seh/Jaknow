@@ -150,7 +150,9 @@ class _ChatStoryScreenState extends State<ChatStoryScreen> {
   Widget build(BuildContext context) {
     final story = widget.story;
     return Scaffold(
-      backgroundColor: const Color(0xFFEFE7D4),
+      backgroundColor: AppColors.isDark
+          ? const Color(0xFF15161F)
+          : const Color(0xFFEFE7D4),
       body: Column(
         children: [
           _TopBar(story: story),
@@ -251,8 +253,8 @@ class _ChatStoryScreenState extends State<ChatStoryScreen> {
     if (child == null) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppColors.white,
+      decoration: BoxDecoration(
+        color: AppColors.card,
         border: Border(top: BorderSide(color: AppColors.cardBorder)),
       ),
       child: SafeArea(
@@ -294,7 +296,7 @@ class _TopBar extends StatelessWidget {
                 width: 42,
                 height: 42,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.amber,
                   shape: BoxShape.circle,
                 ),
@@ -346,7 +348,7 @@ class _DayChip extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 8),
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
         decoration: BoxDecoration(
-          color: AppColors.white.withValues(alpha: 0.6),
+          color: AppColors.card.withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
@@ -387,7 +389,11 @@ class _MessageBubble extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
-            color: fromMe ? const Color(0xFFFFE6A8) : AppColors.white,
+            color: fromMe
+                ? (AppColors.isDark
+                      ? const Color(0xFF4A3B12)
+                      : const Color(0xFFFFE6A8))
+                : AppColors.card,
             borderRadius: BorderRadius.only(
               topLeft: fromMe ? r : const Radius.circular(4),
               topRight: fromMe ? const Radius.circular(4) : r,
@@ -421,7 +427,7 @@ class _FactCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.indigo, width: 2),
       ),
@@ -462,7 +468,7 @@ class _FactCard extends StatelessWidget {
           IconButton(
             tooltip: tr('Read aloud'),
             onPressed: onListen,
-            icon: const Icon(
+            icon: Icon(
               Icons.volume_up_rounded,
               color: AppColors.indigo,
               size: 20,
@@ -488,7 +494,7 @@ class _TypingBubble extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(16),
           border: boojho
               ? Border.all(color: AppColors.indigo, width: 1.5)
@@ -515,10 +521,10 @@ class _ReplyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: AppColors.indigo, width: 2),
+        side: BorderSide(color: AppColors.indigo, width: 2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),

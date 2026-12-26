@@ -132,7 +132,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -202,7 +202,7 @@ class _SpeechBubble extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(24),
           ),
           child: Column(

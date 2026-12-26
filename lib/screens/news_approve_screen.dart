@@ -209,8 +209,8 @@ class _DayHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: ShapeDecoration(
-            color: enough ? AppColors.amber : AppColors.white,
-            shape: const StadiumBorder(
+            color: enough ? AppColors.amber : AppColors.card,
+            shape: StadiumBorder(
               side: BorderSide(color: AppColors.line, width: 1.2),
             ),
           ),
@@ -257,7 +257,7 @@ class _NewsCard extends StatelessWidget {
     final story = item.story;
     final picked = number != null;
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(
@@ -321,7 +321,7 @@ class _NewsCard extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: picked ? AppColors.indigo : AppColors.white,
+                  color: picked ? AppColors.indigo : AppColors.card,
                   border: picked
                       ? null
                       : Border.all(color: AppColors.line, width: 1.6),
@@ -334,11 +334,7 @@ class _NewsCard extends StatelessWidget {
                           fontSize: 15,
                         ),
                       )
-                    : const Icon(
-                        Icons.add_rounded,
-                        color: AppColors.muted,
-                        size: 20,
-                      ),
+                    : Icon(Icons.add_rounded, color: AppColors.muted, size: 20),
               ),
             ],
           ),

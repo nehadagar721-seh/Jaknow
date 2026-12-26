@@ -236,7 +236,7 @@ class _MapGameScreenState extends State<MapGameScreen>
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppColors.cardBorder, width: 1.2),
                 ),
@@ -299,7 +299,7 @@ class _MapGameScreenState extends State<MapGameScreen>
                   child: ElevatedButton(
                     key: const Key('map-next'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.ink,
+                      backgroundColor: AppColors.inkSurface,
                       foregroundColor: AppColors.white,
                       elevation: 0,
                       shape: const StadiumBorder(),
@@ -355,7 +355,7 @@ class _MapGameScreenState extends State<MapGameScreen>
                         width: 150,
                         height: 150,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.amber,
                           shape: BoxShape.circle,
                         ),
@@ -372,7 +372,7 @@ class _MapGameScreenState extends State<MapGameScreen>
                             Text(
                               tr('of {n} points', {'n': maxPoints}),
                               style: AppTextStyles.label.copyWith(
-                                color: AppColors.ink,
+                                color: AppColors.onAmber,
                                 fontSize: 12.5,
                               ),
                             ),
@@ -417,7 +417,7 @@ class _MapGameScreenState extends State<MapGameScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),

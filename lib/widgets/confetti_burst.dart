@@ -116,7 +116,7 @@ class _Piece {
     round: r.nextDouble() < 0.3,
   );
 
-  static const _colors = [
+  static List<Color> get _colors => [
     AppColors.amber,
     AppColors.indigo,
     AppColors.success,

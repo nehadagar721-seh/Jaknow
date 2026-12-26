@@ -236,7 +236,7 @@ class _FloatingDotsPainter extends CustomPainter {
   final double show;
 
   // Where each dot sits (as a share of the screen), its size and colour.
-  static const _dots = [
+  static List<(double, double, double, Color)> get _dots => [
     (0.12, 0.14, 7.0, AppColors.amber),
     (0.86, 0.10, 5.0, AppColors.indigo),
     (0.08, 0.46, 4.0, AppColors.indigo),

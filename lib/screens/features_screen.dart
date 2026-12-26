@@ -130,7 +130,7 @@ class _FeaturesScreenState extends State<FeaturesScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -156,10 +156,11 @@ class _Feature {
     required this.title,
     required this.description,
     this.icon,
-    this.tileColor = AppColors.amber,
-    this.iconColor = AppColors.ink,
+    Color? tileColor,
+    Color? iconColor,
     this.opens,
-  });
+  }) : _tileColor = tileColor,
+       _iconColor = iconColor;
 
   /// Which part of the app a tap opens ('Quiz', 'News', 'Learn',
   /// 'Boojho'); null = just Home.
@@ -170,8 +171,10 @@ class _Feature {
 
   /// The icon in the coloured square. null = show Boojho's face instead.
   final IconData? icon;
-  final Color tileColor;
-  final Color iconColor;
+  final Color? _tileColor;
+  final Color? _iconColor;
+  Color get tileColor => _tileColor ?? AppColors.amber;
+  Color get iconColor => _iconColor ?? AppColors.ink;
 }
 
 List<_Feature> _features = [
@@ -192,7 +195,7 @@ List<_Feature> _features = [
   ),
   _Feature(
     icon: Icons.feed_outlined,
-    tileColor: AppColors.ink,
+    tileColor: AppColors.inkSurface,
     iconColor: AppColors.amber,
     title: tr('Current affairs'),
     opens: 'News',
@@ -228,7 +231,7 @@ class _FeatureCard extends StatelessWidget {
     final icon = feature.icon;
     // Material + InkWell: the card shows a ripple when tapped.
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
@@ -261,7 +264,7 @@ class _FeatureCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+              Icon(Icons.chevron_right_rounded, color: AppColors.muted),
             ],
           ),
         ),
@@ -291,7 +294,7 @@ class _BoojhoCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(12, 11, 10, 12),
       decoration: BoxDecoration(
-        color: AppColors.ink,
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -362,9 +365,9 @@ class _PlayButton extends StatelessWidget {
             child: Center(
               child: isSpeaking
                   ? _MiniSoundBars(animation: animation)
-                  : const Icon(
+                  : Icon(
                       Icons.play_arrow_rounded,
-                      color: AppColors.ink,
+                      color: AppColors.onAmber,
                       size: 26,
                     ),
             ),
@@ -403,7 +406,7 @@ class _MiniSoundBars extends StatelessWidget {
                                 animation.value * 2 * math.pi * _speeds[i] + i,
                               )),
               decoration: BoxDecoration(
-                color: AppColors.ink,
+                color: AppColors.inkSurface,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

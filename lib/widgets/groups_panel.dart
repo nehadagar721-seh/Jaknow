@@ -68,7 +68,7 @@ class _GroupsPanelState extends State<GroupsPanel> {
     return showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.card,
         title: Text(title, style: AppTextStyles.cardTitle),
         content: TextField(
           key: fieldKey,
@@ -161,7 +161,7 @@ class _GroupsPanelState extends State<GroupsPanel> {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.card,
         title: Text(
           tr('Leave {name}?', {'name': group.name}),
           style: AppTextStyles.cardTitle,
@@ -180,10 +180,7 @@ class _GroupsPanelState extends State<GroupsPanel> {
           TextButton(
             key: const Key('group-leave-ok'),
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(
-              tr('Leave'),
-              style: const TextStyle(color: AppColors.error),
-            ),
+            child: Text(tr('Leave'), style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -207,7 +204,7 @@ class _GroupsPanelState extends State<GroupsPanel> {
       future: _groups,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(color: AppColors.indigo),
           );
         }
@@ -268,11 +265,11 @@ class _GroupsPanelState extends State<GroupsPanel> {
                       selected: g.id == _selectedId,
                       onSelected: (_) => _show(g.id),
                       selectedColor: AppColors.indigoLight,
-                      backgroundColor: AppColors.white,
+                      backgroundColor: AppColors.card,
                       labelStyle: AppTextStyles.cardTitle.copyWith(
                         fontSize: 14,
                       ),
-                      side: const BorderSide(color: AppColors.cardBorder),
+                      side: BorderSide(color: AppColors.cardBorder),
                     ),
                 ],
               ),
@@ -298,7 +295,7 @@ class _GroupsPanelState extends State<GroupsPanel> {
                 future: _board,
                 builder: (context, board) {
                   if (board.connectionState != ConnectionState.done) {
-                    return const Padding(
+                    return Padding(
                       padding: EdgeInsets.all(20),
                       child: Center(
                         child: CircularProgressIndicator(
@@ -351,7 +348,7 @@ class _Intro extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -397,11 +394,11 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colour = filled ? AppColors.white : AppColors.indigo;
     return Material(
-      color: filled ? AppColors.indigo : AppColors.white,
+      color: filled ? AppColors.indigo : AppColors.card,
       shape: StadiumBorder(
         side: filled
             ? BorderSide.none
-            : const BorderSide(color: AppColors.indigo, width: 1.4),
+            : BorderSide(color: AppColors.indigo, width: 1.4),
       ),
       child: InkWell(
         customBorder: const StadiumBorder(),
@@ -534,7 +531,7 @@ class _GroupCard extends StatelessWidget {
               IconButton.filled(
                 key: const Key('group-copy'),
                 style: IconButton.styleFrom(
-                  backgroundColor: AppColors.white,
+                  backgroundColor: AppColors.card,
                   foregroundColor: AppColors.indigo,
                 ),
                 tooltip: tr('Copy the invite'),

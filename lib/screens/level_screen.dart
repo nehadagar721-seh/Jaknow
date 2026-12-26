@@ -208,7 +208,7 @@ class _LevelScreenState extends State<LevelScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -288,7 +288,7 @@ class _LevelCard extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: selected ? AppColors.indigo : AppColors.line,
@@ -328,7 +328,7 @@ class _LevelCard extends StatelessWidget {
                               horizontal: 8,
                               vertical: 2,
                             ),
-                            decoration: const ShapeDecoration(
+                            decoration: ShapeDecoration(
                               color: AppColors.amberLight,
                               shape: StadiumBorder(),
                             ),
@@ -373,7 +373,7 @@ class _Tick extends StatelessWidget {
       height: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? AppColors.indigo : AppColors.white,
+        color: selected ? AppColors.indigo : AppColors.card,
         border: selected ? null : Border.all(color: AppColors.line, width: 1.2),
       ),
       child: selected
@@ -408,11 +408,11 @@ class _GoalPill extends StatelessWidget {
           height: 48,
           alignment: Alignment.center,
           decoration: ShapeDecoration(
-            color: selected ? AppColors.ink : AppColors.white,
+            color: selected ? AppColors.inkSurface : AppColors.card,
             shape: StadiumBorder(
               side: selected
                   ? BorderSide.none
-                  : const BorderSide(color: AppColors.line, width: 1.2),
+                  : BorderSide(color: AppColors.line, width: 1.2),
             ),
           ),
           child: FittedBox(

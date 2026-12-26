@@ -22,15 +22,15 @@ class StreakPill extends StatelessWidget {
           height: 41,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: ShapeDecoration(
-            color: AppColors.white,
-            shape: const StadiumBorder(
+            color: AppColors.card,
+            shape: StadiumBorder(
               side: BorderSide(color: AppColors.cardBorder, width: 1.2),
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.local_fire_department_rounded,
                 color: AppColors.amber,
                 size: 19,

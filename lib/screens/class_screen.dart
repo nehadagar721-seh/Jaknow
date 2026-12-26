@@ -164,7 +164,7 @@ class _ClassScreenState extends State<ClassScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     disabledBackgroundColor: AppColors.ink.withValues(
                       alpha: 0.25,
@@ -212,7 +212,7 @@ class _ChoiceButton extends StatelessWidget {
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 8),
           decoration: BoxDecoration(
-            color: selected ? AppColors.ink : AppColors.white,
+            color: selected ? AppColors.inkSurface : AppColors.card,
             borderRadius: BorderRadius.circular(18),
             border: selected
                 ? null

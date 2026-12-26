@@ -239,7 +239,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
             width: 150,
             height: 150,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.amber,
               shape: BoxShape.circle,
             ),
@@ -299,7 +299,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
                         width: double.infinity,
                         padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: AppColors.card,
                           borderRadius: BorderRadius.circular(26),
                         ),
                         child: Text(
@@ -376,7 +376,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
                         width: 150,
                         height: 150,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.amber,
                           shape: BoxShape.circle,
                         ),
@@ -394,7 +394,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
                                   ? tr('right answer')
                                   : tr('right answers'),
                               style: AppTextStyles.label.copyWith(
-                                color: AppColors.ink,
+                                color: AppColors.onAmber,
                                 fontSize: 12.5,
                               ),
                             ),
@@ -431,7 +431,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
                         builder: (context, speaking, _) => Container(
                           padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
                           decoration: BoxDecoration(
-                            color: AppColors.white,
+                            color: AppColors.card,
                             borderRadius: BorderRadius.circular(24),
                           ),
                           child: Row(
@@ -473,7 +473,7 @@ class _SpeedRoundScreenState extends State<SpeedRoundScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -593,7 +593,7 @@ class _FastAnswer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, border) = switch (state) {
-      _FastState.normal => (AppColors.white, AppColors.line),
+      _FastState.normal => (AppColors.card, AppColors.line),
       _FastState.right => (AppColors.successLight, AppColors.success),
       _FastState.wrong => (AppColors.errorLight, AppColors.error),
     };
@@ -645,7 +645,7 @@ class _ResultStat extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(

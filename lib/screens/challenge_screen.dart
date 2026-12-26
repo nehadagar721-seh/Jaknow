@@ -305,7 +305,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Text(text, style: AppTextStyles.speech.copyWith(fontSize: 15)),
@@ -369,7 +369,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           hintText: 'ABCD-EFGH-K',
           errorText: _codeError,
           filled: true,
-          fillColor: AppColors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         ),
         onSubmitted: (_) => _readCode(),
@@ -433,7 +433,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             value: (_index + 1) / _questions.length,
             minHeight: 6,
             color: AppColors.indigo,
-            backgroundColor: AppColors.white,
+            backgroundColor: AppColors.card,
           ),
         ),
         const SizedBox(height: 20),
@@ -532,7 +532,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           key: const Key('challenge-share'),
           onPressed: _share,
           style: _filled.copyWith(
-            backgroundColor: const WidgetStatePropertyAll(AppColors.whatsApp),
+            backgroundColor: WidgetStatePropertyAll(AppColors.whatsApp),
           ),
           icon: const Icon(Icons.chat_rounded, color: AppColors.white),
           label: Text(
@@ -599,12 +599,12 @@ class _BigButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = filled ? AppColors.white : AppColors.ink;
     return Material(
-      color: filled ? AppColors.indigo : AppColors.white,
+      color: filled ? AppColors.indigo : AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: filled
             ? BorderSide.none
-            : const BorderSide(color: AppColors.cardBorder, width: 1.2),
+            : BorderSide(color: AppColors.cardBorder, width: 1.2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -667,7 +667,7 @@ class _OptionButton extends StatelessWidget {
     final (background, border) = switch (state) {
       _OptionState.right => (AppColors.successLight, AppColors.success),
       _OptionState.wrong => (AppColors.errorLight, AppColors.error),
-      _OptionState.plain => (AppColors.white, AppColors.cardBorder),
+      _OptionState.plain => (AppColors.card, AppColors.cardBorder),
     };
     return Material(
       color: background,
@@ -722,7 +722,7 @@ class _ScoreBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       decoration: BoxDecoration(
-        color: highlight ? AppColors.indigo : AppColors.white,
+        color: highlight ? AppColors.indigo : AppColors.card,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(

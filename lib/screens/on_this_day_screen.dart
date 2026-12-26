@@ -94,7 +94,7 @@ class _OnThisDayScreenState extends State<OnThisDayScreen>
                 Container(
                   padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: AppColors.card,
                     borderRadius: BorderRadius.circular(26),
                     border: Border.all(color: AppColors.cardBorder, width: 1.2),
                   ),
@@ -313,8 +313,8 @@ class _YearButton extends StatelessWidget {
     final (background, border) = switch (look) {
       1 => (AppColors.successLight, AppColors.success),
       2 => (AppColors.errorLight, AppColors.error),
-      3 => (AppColors.white, AppColors.cardBorder),
-      _ => (AppColors.white, AppColors.line),
+      3 => (AppColors.card, AppColors.cardBorder),
+      _ => (AppColors.card, AppColors.line),
     };
     final tile = Material(
       color: background,
@@ -350,7 +350,7 @@ class _MoreRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.cardBorder, width: 1.2),
       ),

@@ -128,7 +128,7 @@ class _CourseScreenState extends State<CourseScreen> {
               height: 54,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.ink,
+                  backgroundColor: AppColors.inkSurface,
                   foregroundColor: AppColors.white,
                   elevation: 0,
                   shape: const StadiumBorder(),
@@ -207,7 +207,7 @@ class _LessonRow extends StatelessWidget {
       child: Ink(
         padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(20),
           border: isNext
               ? Border.all(color: AppColors.indigo, width: 1.6)
@@ -271,7 +271,7 @@ class _LessonRow extends StatelessWidget {
               ),
             ),
             if (progress?.bookmarked ?? false)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(right: 4),
                 child: Icon(
                   Icons.bookmark_rounded,
@@ -279,7 +279,7 @@ class _LessonRow extends StatelessWidget {
                   size: 20,
                 ),
               ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
         ),
       ),

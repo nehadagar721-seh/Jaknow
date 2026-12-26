@@ -10,15 +10,19 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData get light {
-    final base = ThemeData(useMaterial3: true);
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: AppColors.isDark ? Brightness.dark : Brightness.light,
+    );
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.cream,
       colorScheme: ColorScheme.fromSeed(
+        brightness: AppColors.isDark ? Brightness.dark : Brightness.light,
         seedColor: AppColors.indigo,
         primary: AppColors.indigo,
         secondary: AppColors.amber,
-        surface: AppColors.white,
+        surface: AppColors.card,
         onSurface: AppColors.ink,
       ),
       // Body font everywhere by default; headings switched to Fraunces.
@@ -29,14 +33,14 @@ class AppTheme {
         bodyLarge: AppTextStyles.body,
         bodyMedium: AppTextStyles.bodyMuted,
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.white,
+        color: AppColors.card,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -56,7 +60,7 @@ class AppTheme {
       // red when something is wrong.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.white,
+        fillColor: AppColors.card,
         hintStyle: AppTextStyles.fieldHint,
         errorStyle: AppTextStyles.bodyMuted.copyWith(
           color: AppColors.error,
@@ -71,9 +75,7 @@ class AppTheme {
         errorBorder: _pill(AppColors.error),
         focusedErrorBorder: _pill(AppColors.error, width: 1.6),
       ),
-      textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.indigo,
-      ),
+      textSelectionTheme: TextSelectionThemeData(cursorColor: AppColors.indigo),
     );
   }
 

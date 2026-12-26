@@ -36,7 +36,7 @@ class BoojhoSays extends StatelessWidget {
               alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(20),
               ),
               // AnimatedSwitcher fades between Boojho's lines.

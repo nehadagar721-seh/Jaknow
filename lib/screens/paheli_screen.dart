@@ -334,7 +334,7 @@ class _PaheliScreenState extends State<PaheliScreen>
               key: const Key('paheli-start'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.amber,
-                foregroundColor: AppColors.ink,
+                foregroundColor: AppColors.onAmber,
                 elevation: 0,
                 shape: const StadiumBorder(),
                 textStyle: AppTextStyles.button.copyWith(fontSize: 17),
@@ -455,7 +455,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                           onPressed: _showHint,
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.indigo,
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: AppColors.indigo,
                               width: 1.4,
                             ),
@@ -501,7 +501,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                       child: ElevatedButton(
                         key: const Key('paheli-next'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.ink,
+                          backgroundColor: AppColors.inkSurface,
                           foregroundColor: AppColors.white,
                           elevation: 0,
                           shape: const StadiumBorder(),
@@ -568,7 +568,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                         width: 150,
                         height: 150,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.amber,
                           shape: BoxShape.circle,
                         ),
@@ -585,7 +585,7 @@ class _PaheliScreenState extends State<PaheliScreen>
                             Text(
                               tr('of {n} points', {'n': total}),
                               style: AppTextStyles.label.copyWith(
-                                color: AppColors.ink,
+                                color: AppColors.onAmber,
                                 fontSize: 12.5,
                               ),
                             ),
@@ -693,7 +693,7 @@ class _StreakPill extends StatelessWidget {
       key: const Key('paheli-streak'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: light ? AppColors.amberLight : AppColors.white,
+        color: light ? AppColors.amberLight : AppColors.card,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -724,7 +724,7 @@ class _RiddleCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 14, 10, 18),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: AppColors.cardBorder, width: 1.2),
       ),
@@ -737,7 +737,7 @@ class _RiddleCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.amberLight,
                   shape: BoxShape.circle,
                 ),
@@ -760,10 +760,7 @@ class _RiddleCard extends StatelessWidget {
                 key: const Key('paheli-speak'),
                 tooltip: tr('Hear it'),
                 onPressed: onSpeak,
-                icon: const Icon(
-                  Icons.volume_up_rounded,
-                  color: AppColors.indigo,
-                ),
+                icon: Icon(Icons.volume_up_rounded, color: AppColors.indigo),
               ),
             ],
           ),
@@ -812,10 +809,10 @@ class _Choice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, border) = switch (state) {
-      _ChoiceState.normal => (AppColors.white, AppColors.line),
+      _ChoiceState.normal => (AppColors.card, AppColors.line),
       _ChoiceState.right => (AppColors.successLight, AppColors.success),
       _ChoiceState.wrong => (AppColors.errorLight, AppColors.error),
-      _ChoiceState.faded => (AppColors.white, AppColors.cardBorder),
+      _ChoiceState.faded => (AppColors.card, AppColors.cardBorder),
     };
     final tile = Material(
       color: background,
@@ -842,12 +839,9 @@ class _Choice extends StatelessWidget {
                 ),
               ),
               if (state == _ChoiceState.right)
-                const Icon(
-                  Icons.check_circle_rounded,
-                  color: AppColors.success,
-                ),
+                Icon(Icons.check_circle_rounded, color: AppColors.success),
               if (state == _ChoiceState.wrong)
-                const Icon(Icons.cancel_rounded, color: AppColors.error),
+                Icon(Icons.cancel_rounded, color: AppColors.error),
             ],
           ),
         ),

@@ -304,7 +304,7 @@ class _QuizResultsViewState extends State<QuizResultsView>
               height: 56,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.ink,
+                  backgroundColor: AppColors.inkSurface,
                   foregroundColor: AppColors.white,
                   elevation: 0,
                   shape: const StadiumBorder(),
@@ -349,7 +349,7 @@ class _Celebration extends StatelessWidget {
           child: Container(
             width: 120,
             height: 120,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.amber,
               shape: BoxShape.circle,
             ),
@@ -395,7 +395,7 @@ class _ConfettiPainter extends CustomPainter {
   final Animation<double> clock;
 
   // (x, y) as a share of the area, size, colour, is it a square?, turn.
-  static const _pieces = [
+  static List<(double, double, double, Color, bool, double)> get _pieces => [
     (0.17, 0.12, 7.0, AppColors.indigo, false, 0.0),
     (0.03, 0.40, 9.0, AppColors.amber, true, 0.5),
     (0.70, 0.17, 7.0, AppColors.ink, true, 0.1),
@@ -450,7 +450,7 @@ class _StatCard extends StatelessWidget {
       height: 68,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Column(
@@ -563,7 +563,7 @@ class _DayCheck extends StatelessWidget {
             color: done ? AppColors.amber : AppColors.track,
           ),
           child: done
-              ? const Icon(Icons.check_rounded, color: AppColors.ink, size: 18)
+              ? Icon(Icons.check_rounded, color: AppColors.ink, size: 18)
               : null,
         ),
         const SizedBox(height: 7),
@@ -595,7 +595,7 @@ class _BoojhoCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -753,7 +753,7 @@ class _ReviewItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(

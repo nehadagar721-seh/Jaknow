@@ -10,6 +10,7 @@ import 'services/backend.dart';
 import 'services/boojho_voice.dart';
 import 'services/reminders.dart';
 import 'theme/app_theme.dart';
+import 'theme/appearance.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +18,8 @@ Future<void> main() async {
   await Backend.setUp();
   // English or Hindi, as chosen before (English until the user picks).
   await Language.load();
+  // Light or dark look, as chosen before (follows the phone until then).
+  await Appearance.load();
   BoojhoVoice.instance.useLanguage(Language.current.value);
   Language.current.addListener(
     () => BoojhoVoice.instance.useLanguage(Language.current.value),
@@ -60,6 +63,12 @@ class _JaKnowAppState extends State<JaKnowApp> {
   void initState() {
     super.initState();
     _lifecycle; // starts listening
+    // Dark mode: redraw every screen in place when the look changes.
+    Appearance.changes.addListener(_redrawEverything);
+    WidgetsBinding.instance.platformDispatcher.onPlatformBrightnessChanged =
+        () => Appearance.phoneChanged(
+          WidgetsBinding.instance.platformDispatcher.platformBrightness,
+        );
     // A Google login that came back with an error: say so (on whichever
     // screen is open) instead of silently showing the start again.
     Backend.googleSignInFailed.addListener(_googleFailed);
@@ -84,8 +93,22 @@ class _JaKnowAppState extends State<JaKnowApp> {
     });
   }
 
+  /// Colours are read when a screen is drawn, so after a switch to (or
+  /// from) dark mode every screen is drawn again; open screens stay open.
+  void _redrawEverything() {
+    if (!mounted) return;
+    setState(() {}); // new theme for MaterialApp
+    void redraw(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(redraw);
+    }
+
+    (context as Element).visitChildren(redraw);
+  }
+
   @override
   void dispose() {
+    Appearance.changes.removeListener(_redrawEverything);
     Backend.googleSignInFailed.removeListener(_googleFailed);
     _lifecycle.dispose();
     super.dispose();
@@ -117,7 +140,8 @@ class _JaKnowAppState extends State<JaKnowApp> {
           scaffoldMessengerKey: appMessenger,
           title: 'JaKnow',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
+          theme: AppTheme.light, // follows dark mode (AppColors.isDark)
+          themeAnimationDuration: Duration.zero,
           // The animated opening (logo, then Boojho) comes first.
           home: playOpening ? SplashScreen(next: start) : start,
         );

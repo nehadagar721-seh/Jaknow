@@ -784,7 +784,7 @@ class _HomeScreenState extends State<HomeScreen>
                                   tr('Find the states'),
                                 ),
                                 colour: AppColors.amber,
-                                textColour: AppColors.ink,
+                                textColour: AppColors.onAmber,
                                 onTap: _openMapGame,
                               ),
                             ),
@@ -871,7 +871,7 @@ class _HomeScreenState extends State<HomeScreen>
 // ---------- A white card with a soft border (used several times) ----------
 
 BoxDecoration _cardDecoration({double radius = 24}) => BoxDecoration(
-  color: AppColors.white,
+  color: AppColors.card,
   borderRadius: BorderRadius.circular(radius),
   border: Border.all(color: AppColors.cardBorder, width: 1.2),
 );
@@ -952,9 +952,9 @@ class _StreakCard extends StatelessWidget {
                     color: AppColors.amber,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.local_fire_department_rounded,
-                    color: AppColors.ink,
+                    color: AppColors.onAmber,
                     size: 22,
                   ),
                 ),
@@ -992,7 +992,7 @@ class _DayDot extends StatelessWidget {
           // Done: amber. Today, not done yet: dashed indigo ring.
           // A missed past day: a plain grey circle.
           child: done
-              ? const DecoratedBox(
+              ? DecoratedBox(
                   decoration: BoxDecoration(
                     color: AppColors.amber,
                     shape: BoxShape.circle,
@@ -1000,7 +1000,7 @@ class _DayDot extends StatelessWidget {
                 )
               : label == 'Today'
               ? CustomPaint(painter: _DashedCirclePainter())
-              : const DecoratedBox(
+              : DecoratedBox(
                   decoration: BoxDecoration(
                     color: AppColors.track,
                     shape: BoxShape.circle,
@@ -1137,7 +1137,7 @@ class _AskField extends StatelessWidget {
         contentPadding: const EdgeInsets.fromLTRB(18, 14, 4, 14),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(26),
-          borderSide: const BorderSide(color: AppColors.cardBorder, width: 1.2),
+          borderSide: BorderSide(color: AppColors.cardBorder, width: 1.2),
         ),
         suffixIcon: Padding(
           padding: const EdgeInsets.all(4),
@@ -1147,11 +1147,11 @@ class _AskField extends StatelessWidget {
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: onAsk,
-              child: const SizedBox.square(
+              child: SizedBox.square(
                 dimension: 40,
                 child: Icon(
                   Icons.arrow_forward_rounded,
-                  color: AppColors.ink,
+                  color: AppColors.onAmber,
                   size: 20,
                 ),
               ),
@@ -1199,7 +1199,10 @@ class _QuizCard extends StatelessWidget {
                   children: [
                     Text(
                       tr('Take today’s quiz'),
-                      style: AppTextStyles.display.copyWith(fontSize: 21),
+                      style: AppTextStyles.display.copyWith(
+                        fontSize: 21,
+                        color: AppColors.onAmber,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -1209,7 +1212,7 @@ class _QuizCard extends StatelessWidget {
                         'n': goal,
                       }),
                       style: AppTextStyles.cardBody.copyWith(
-                        color: AppColors.ink,
+                        color: AppColors.onAmber,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1217,9 +1220,9 @@ class _QuizCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
-                color: AppColors.ink,
+                color: AppColors.onAmber,
                 size: 30,
               ),
             ],
@@ -1241,7 +1244,7 @@ class _SpeedRoundCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.ink,
+      color: AppColors.inkSurface,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
@@ -1254,7 +1257,7 @@ class _SpeedRoundCard extends StatelessWidget {
                 width: 42,
                 height: 42,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.amber,
                   shape: BoxShape.circle,
                 ),
@@ -1285,7 +1288,7 @@ class _SpeedRoundCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.amber,
                 size: 28,
@@ -1339,7 +1342,7 @@ class _PlayTile extends StatelessWidget {
                   height: 40,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.9),
+                    color: AppColors.card.withValues(alpha: 0.9),
                     shape: BoxShape.circle,
                   ),
                   child: Text(emoji, style: const TextStyle(fontSize: 21)),
@@ -1385,10 +1388,10 @@ class _OnThisDayCard extends StatelessWidget {
     final found = historyFor(indiaToday());
     final e = found.event;
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: AppColors.cardBorder, width: 1.2),
+        side: BorderSide(color: AppColors.cardBorder, width: 1.2),
       ),
       child: InkWell(
         key: const Key('on-this-day-card'),
@@ -1524,7 +1527,7 @@ class _StoryCircle extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: seen
                         ? null
-                        : const LinearGradient(
+                        : LinearGradient(
                             begin: Alignment.topRight,
                             end: Alignment.bottomLeft,
                             colors: [AppColors.amber, AppColors.indigo],
@@ -1532,9 +1535,9 @@ class _StoryCircle extends StatelessWidget {
                     color: seen ? AppColors.cardBorder : null,
                   ),
                   child: Container(
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.white,
+                      color: AppColors.card,
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -1560,7 +1563,7 @@ class _StoryCircle extends StatelessWidget {
                       child: Text(
                         tr('NEW'),
                         style: AppTextStyles.label.copyWith(
-                          color: AppColors.ink,
+                          color: AppColors.onAmber,
                           fontSize: 9.5,
                           letterSpacing: 0.6,
                         ),
@@ -1643,7 +1646,7 @@ class _FunFactCard extends StatelessWidget {
                       dimension: 36,
                       child: Icon(
                         Icons.volume_up_outlined,
-                        color: AppColors.ink,
+                        color: AppColors.onAmber,
                         size: 19,
                       ),
                     ),
@@ -1830,8 +1833,8 @@ class _TopicCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(20));
     return Material(
-      color: AppColors.white,
-      shape: const RoundedRectangleBorder(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
         borderRadius: radius,
         side: BorderSide(color: AppColors.cardBorder, width: 1.2),
       ),
@@ -1903,7 +1906,7 @@ class _ProfileButton extends StatelessWidget {
           width: 41,
           height: 41,
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.card,
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.cardBorder, width: 1.2),
           ),
@@ -1916,7 +1919,7 @@ class _ProfileButton extends StatelessWidget {
                     style: const TextStyle(fontSize: 21),
                   )
                 : initial == null
-                ? const Icon(
+                ? Icon(
                     Icons.person_outline_rounded,
                     color: AppColors.indigo,
                     size: 22,
@@ -1951,7 +1954,7 @@ class _MistakesStrip extends StatelessWidget {
       color: AppColors.amberLight,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppColors.amber, width: 1.2),
+        side: BorderSide(color: AppColors.amber, width: 1.2),
       ),
       child: InkWell(
         onTap: onTap,
@@ -1984,7 +1987,7 @@ class _MistakesStrip extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.ink),
+              Icon(Icons.chevron_right_rounded, color: AppColors.ink),
             ],
           ),
         ),
@@ -2037,7 +2040,7 @@ class _PaheliStrip extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.amber),
+              Icon(Icons.chevron_right_rounded, color: AppColors.amber),
             ],
           ),
         ),
@@ -2094,7 +2097,7 @@ class _LeaderboardCard extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: league == null
-                  ? const Icon(
+                  ? Icon(
                       Icons.emoji_events_rounded,
                       color: AppColors.amber,
                       size: 24,
@@ -2121,7 +2124,7 @@ class _LeaderboardCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_right_rounded, color: AppColors.muted),
           ],
         ),
       ),

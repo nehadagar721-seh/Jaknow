@@ -274,7 +274,7 @@ class _QuizMixScreenState extends State<QuizMixScreen>
                       child: ElevatedButton(
                         key: const Key('mix-next'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.ink,
+                          backgroundColor: AppColors.inkSurface,
                           foregroundColor: AppColors.white,
                           elevation: 0,
                           shape: const StadiumBorder(),
@@ -333,7 +333,7 @@ class _QuizMixScreenState extends State<QuizMixScreen>
                         width: 150,
                         height: 150,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.amber,
                           shape: BoxShape.circle,
                         ),
@@ -350,7 +350,7 @@ class _QuizMixScreenState extends State<QuizMixScreen>
                             Text(
                               tr('of {n} points', {'n': _maxPoints}),
                               style: AppTextStyles.label.copyWith(
-                                color: AppColors.ink,
+                                color: AppColors.onAmber,
                                 fontSize: 12.5,
                               ),
                             ),
@@ -387,7 +387,7 @@ class _QuizMixScreenState extends State<QuizMixScreen>
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ink,
+                    backgroundColor: AppColors.inkSurface,
                     foregroundColor: AppColors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
@@ -460,7 +460,7 @@ class _TrueFalseViewState extends State<_TrueFalseView> {
         Container(
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(26),
             border: Border.all(color: AppColors.cardBorder, width: 1.2),
           ),
@@ -895,11 +895,11 @@ enum _Look {
   faded;
 
   (Color, Color) get colours => switch (this) {
-    _Look.normal => (AppColors.white, AppColors.line),
+    _Look.normal => (AppColors.card, AppColors.line),
     _Look.selected => (AppColors.indigo, AppColors.indigo),
     _Look.right => (AppColors.successLight, AppColors.success),
     _Look.wrong => (AppColors.errorLight, AppColors.error),
-    _Look.faded => (AppColors.white, AppColors.cardBorder),
+    _Look.faded => (AppColors.card, AppColors.cardBorder),
   };
 }
 

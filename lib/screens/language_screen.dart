@@ -100,7 +100,7 @@ class _LanguageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ready = onTap != null;
     return Material(
-      color: ready ? AppColors.white : AppColors.cream,
+      color: ready ? AppColors.card : AppColors.cream,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(
@@ -123,7 +123,7 @@ class _LanguageCard extends StatelessWidget {
                       language.name,
                       style: AppTextStyles.cardTitle.copyWith(
                         fontSize: 20,
-                        color: ready ? AppColors.ink : AppColors.muted,
+                        color: ready ? AppColors.inkSurface : AppColors.muted,
                       ),
                     ),
                     if (language.name != language.englishName)
@@ -135,7 +135,7 @@ class _LanguageCard extends StatelessWidget {
                 ),
               ),
               if (ready)
-                const Icon(Icons.arrow_forward_rounded, color: AppColors.indigo)
+                Icon(Icons.arrow_forward_rounded, color: AppColors.indigo)
               else
                 Container(
                   padding: const EdgeInsets.symmetric(

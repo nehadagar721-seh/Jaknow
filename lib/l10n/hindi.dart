@@ -842,4 +842,8 @@ const Map<String, String> hindiWords = {
   'Mistakes practised!': 'ग़लतियों का अभ्यास हो गया!',
   'All your mistakes are fixed. Shabash!':
       'तुम्हारी सारी ग़लतियाँ सुधर गईं। शाबाश!',
+  'Dark mode': 'डार्क मोड',
+  '📱 Same as phone': '📱 फ़ोन जैसा',
+  '☀️ Light': '☀️ हल्का',
+  '🌙 Dark': '🌙 गहरा',
 };

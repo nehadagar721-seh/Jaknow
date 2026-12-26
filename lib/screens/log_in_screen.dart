@@ -139,7 +139,7 @@ class _LogInScreenState extends State<LogInScreen>
                         height: 51,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: AppColors.card,
                           borderRadius: BorderRadius.circular(26),
                           border: Border.all(color: AppColors.line, width: 1.2),
                         ),
@@ -227,7 +227,7 @@ class _LogInScreenState extends State<LogInScreen>
                     height: 56,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.ink,
+                        backgroundColor: AppColors.inkSurface,
                         foregroundColor: AppColors.white,
                         elevation: 0,
                         shape: const StadiumBorder(),
@@ -251,12 +251,9 @@ class _LogInScreenState extends State<LogInScreen>
                     height: 52,
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        backgroundColor: AppColors.white,
+                        backgroundColor: AppColors.card,
                         foregroundColor: AppColors.ink,
-                        side: const BorderSide(
-                          color: AppColors.line,
-                          width: 1.2,
-                        ),
+                        side: BorderSide(color: AppColors.line, width: 1.2),
                         shape: const StadiumBorder(),
                         textStyle: AppTextStyles.button.copyWith(fontSize: 17),
                       ),

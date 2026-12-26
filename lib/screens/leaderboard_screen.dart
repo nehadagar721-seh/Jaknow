@@ -107,7 +107,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                   const SizedBox(width: 14),
-                  const Icon(
+                  Icon(
                     Icons.emoji_events_rounded,
                     color: AppColors.amber,
                     size: 28,
@@ -179,7 +179,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       future: _rows,
                       builder: (context, snapshot) {
                         if (snapshot.connectionState != ConnectionState.done) {
-                          return const Center(
+                          return Center(
                             child: CircularProgressIndicator(
                               color: AppColors.indigo,
                             ),
@@ -388,11 +388,11 @@ class _Tab extends StatelessWidget {
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: ShapeDecoration(
-          color: selected ? AppColors.ink : AppColors.white,
+          color: selected ? AppColors.inkSurface : AppColors.card,
           shape: StadiumBorder(
             side: selected
                 ? BorderSide.none
-                : const BorderSide(color: AppColors.line, width: 1.2),
+                : BorderSide(color: AppColors.line, width: 1.2),
           ),
         ),
         child: Center(
@@ -490,7 +490,7 @@ class LeaderboardRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
       decoration: BoxDecoration(
-        color: me ? AppColors.indigo : AppColors.white,
+        color: me ? AppColors.indigo : AppColors.card,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -545,7 +545,7 @@ class LeaderboardRow extends StatelessWidget {
           ),
           // Streak
           if (entry.streak > 0) ...[
-            const Icon(
+            Icon(
               Icons.local_fire_department_rounded,
               color: AppColors.amber,
               size: 18,
@@ -554,7 +554,7 @@ class LeaderboardRow extends StatelessWidget {
               '${entry.streak}',
               style: AppTextStyles.cardTitle.copyWith(
                 fontSize: 13.5,
-                color: me ? AppColors.white : AppColors.ink,
+                color: me ? AppColors.white : AppColors.onAmber,
               ),
             ),
             const SizedBox(width: 12),

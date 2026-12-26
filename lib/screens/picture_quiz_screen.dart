@@ -106,10 +106,10 @@ class _SetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: AppColors.cardBorder),
+        side: BorderSide(color: AppColors.cardBorder),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -142,10 +142,7 @@ class _SetCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    color: AppColors.indigo,
-                  ),
+                  Icon(Icons.arrow_forward_rounded, color: AppColors.indigo),
                 ],
               ),
             ),

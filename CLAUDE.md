@@ -746,7 +746,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   2 "Delete my account", 3 app ID `in.jaknow.app` (the user's choice),
   4 signing key (made on the user's computer, never committed), 5 newer
   Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
-  8 dark mode, 9 animated Boojho, 10 home screen widget.
+  8 dark mode (done), 9 animated Boojho, 10 home screen widget.
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
   dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`
@@ -757,6 +757,20 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   under the quiz card, only while N > 0 (`MistakeBook.count`); tap =
   practice round of up to 10, oldest first, shuffled (`round()`), practice
   only (no XP). Tests call `MistakeBook.reset()`.
+- DARK MODE (new idea 8, done; the user's choice: 📱 Same as phone (default)
+  / ☀️ Light / 🌙 Dark, Profile → Study settings, keys appearance-system/
+  -light/-dark). `lib/theme/appearance.dart` `Appearance` (saved on the
+  phone as 'appearance', loaded in main; follows the phone's brightness)
+  sets `AppColors.isDark`; main.dart then redraws every element in place
+  (`_redrawEverything`, screens stay open). AppColors are now GETTERS (day
+  or night value), so they can't be used in `const` widgets. RULES for new
+  code: white CARDS/boxes = `AppColors.card`; `AppColors.white` is ALWAYS
+  white (text/icons on coloured backgrounds); `AppColors.ink` is the main
+  TEXT colour (light at night); a dark background that must stay dark
+  (Speed round card, picked chip, dark button) = `AppColors.inkSurface`;
+  text/icons ON AMBER = `AppColors.onAmber` (always dark). Hard-coded light
+  colours need a night version (`AppColors.isDark ? … : …`). Tests:
+  `Appearance.reset()`.
 - The design files are 390 px wide phone screens (screenshots at 2x).
 
 ## Design

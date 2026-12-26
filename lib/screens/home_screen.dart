@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../data/mistakes.dart';
 import '../data/daily_quiz.dart';
 import '../data/fun_fact.dart';
 import '../data/on_this_day.dart';
@@ -169,6 +170,7 @@ class _HomeScreenState extends State<HomeScreen>
     Reminders.instance.askPermissionOnce();
     // Fetch the newest pictures in the background for the daily quiz.
     PictureService.instance.load();
+    MistakeBook.load(); // how many "My mistakes" are waiting
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final tab = widget.openTab;
       if (tab != null) {
@@ -345,6 +347,28 @@ class _HomeScreenState extends State<HomeScreen>
         {'days': _daysText},
       ),
     );
+  }
+
+  /// The 📝 strip: practise the questions you got wrong. Each one answered
+  /// right leaves the list (the quiz tells [MistakeBook]).
+  Future<void> _openMistakes() async {
+    _voice.stop();
+    final questions = await MistakeBook.round();
+    if (!mounted || questions.isEmpty) return;
+    final profile = Backend.instance.currentProfile;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => QuizScreen(
+          questions: questions,
+          streakDays: profile?.currentStreak(DateTime.now()) ?? 0,
+          practiceTitle: tr('Mistakes practised!'),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (MistakeBook.count.value == 0) {
+      _boojhoSays(tr('All your mistakes are fixed. Shabash!'));
+    }
   }
 
   /// The 🧩 strip: everyday pahelis any time (more after each 7).
@@ -649,6 +673,15 @@ class _HomeScreenState extends State<HomeScreen>
                   label: quizLabel(_levelName),
                   goal: _dailyGoal,
                   onTap: _openQuiz,
+                ),
+                ValueListenableBuilder<int>(
+                  valueListenable: MistakeBook.count,
+                  builder: (context, n, _) => n == 0
+                      ? const SizedBox.shrink()
+                      : Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: _MistakesStrip(count: n, onTap: _openMistakes),
+                        ),
                 ),
                 const SizedBox(height: 22),
                 Text(
@@ -1884,6 +1917,62 @@ class _ProfileButton extends StatelessWidget {
 }
 
 /// A slim indigo strip under the 🏆 card: everyday pahelis, any time.
+/// The 📝 strip under the quiz card: "My mistakes · N to fix".
+class _MistakesStrip extends StatelessWidget {
+  const _MistakesStrip({required this.count, required this.onTap});
+
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      key: const Key('mistakes-strip'),
+      color: AppColors.amberLight,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppColors.amber, width: 1.2),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 11, 12, 11),
+          child: Row(
+            children: [
+              const Text('📝', style: TextStyle(fontSize: 20)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: tr('My mistakes'),
+                        style: AppTextStyles.cardTitle.copyWith(fontSize: 15),
+                      ),
+                      TextSpan(
+                        text:
+                            '  ·  ${count == 1 ? tr('1 to fix') : tr('{n} to fix', {'n': '$count'})}',
+                        style: AppTextStyles.cardBody.copyWith(
+                          color: AppColors.muted,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.ink),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _PaheliStrip extends StatelessWidget {
   const _PaheliStrip({required this.onTap});
 

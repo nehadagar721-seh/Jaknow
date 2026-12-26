@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/mistakes.dart';
 import '../data/quiz_questions.dart';
 import 'quiz_results_screen.dart';
 import '../services/boojho_voice.dart';
@@ -134,6 +135,8 @@ class _QuizScreenState extends State<QuizScreen>
         _inARow = 0;
       }
     });
+    // My mistakes: keep a wrong question to practise; a right one is fixed.
+    MistakeBook.answered(_question, right: right);
     // A small buzz: a bigger one for a right answer.
     right ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
     _voice.say(_spokenLine);

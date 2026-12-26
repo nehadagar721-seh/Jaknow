@@ -738,11 +738,22 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   Privacy Policy first. Must stay true: other users see only first name +
   last initial, class, streak, XP; AI providers Groq + Gemini get the
   question + recent chat; Supabase in Mumbai.
-- PLAN (the user's order): Play Store steps 1 Terms + Privacy (done),
+- PLAN (the user's order; NOW the user wants the new ideas 7-10 first,
+  then Play Store steps 2-6): Play Store steps 1 Terms + Privacy (done),
   2 "Delete my account", 3 app ID `in.jaknow.app` (the user's choice),
   4 signing key (made on the user's computer, never committed), 5 newer
-  Android build tools, 6 store listing; then new ideas 7 My mistakes,
+  Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
   8 dark mode, 9 animated Boojho, 10 home screen widget.
+- MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
+  (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
+  dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`
+  for EVERY quiz that uses QuizScreen (daily, lesson, picture, mistakes):
+  wrong = kept (moved to newest), right = removed. Same question = same
+  text + right answer + picture (answer order may differ). Home: amber
+  "📝 My mistakes · N to fix" strip (key mistakes-strip, `_MistakesStrip`)
+  under the quiz card, only while N > 0 (`MistakeBook.count`); tap =
+  practice round of up to 10, oldest first, shuffled (`round()`), practice
+  only (no XP). Tests call `MistakeBook.reset()`.
 - The design files are 390 px wide phone screens (screenshots at 2x).
 
 ## Design

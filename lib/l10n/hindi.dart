@@ -836,4 +836,10 @@ const Map<String, String> hindiWords = {
   'Stop listening': 'सुनना बंद करें',
   'Last updated: {date}': 'अंतिम बदलाव: {date}',
   'Terms of Use': 'उपयोग की शर्तें',
+  'My mistakes': 'मेरी ग़लतियाँ',
+  '1 to fix': '1 सुधारनी है',
+  '{n} to fix': '{n} सुधारनी हैं',
+  'Mistakes practised!': 'ग़लतियों का अभ्यास हो गया!',
+  'All your mistakes are fixed. Shabash!':
+      'तुम्हारी सारी ग़लतियाँ सुधर गईं। शाबाश!',
 };

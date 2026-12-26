@@ -328,6 +328,7 @@ class _HomeScreenState extends State<HomeScreen>
       await Navigator.of(context)
           .push(MaterialPageRoute(builder: (_) => const PaheliScreen()));
       if (!mounted) return;
+      _scrollToQuizCard(); // back where the quiz was, not the top of Home
     }
 
     // The results screen already told them the score.
@@ -347,6 +348,23 @@ class _HomeScreenState extends State<HomeScreen>
         {'days': _daysText},
       ),
     );
+  }
+
+  /// Finds the daily quiz card, so Home can scroll back to it.
+  final _quizCardKey = GlobalKey();
+
+  /// Scrolls Home so the quiz card (and My mistakes under it) is in view.
+  void _scrollToQuizCard() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _quizCardKey.currentContext;
+      if (card == null || !card.mounted) return;
+      Scrollable.ensureVisible(
+        card,
+        alignment: 0.1,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   /// The 📝 strip: practise the questions you got wrong. Each one answered
@@ -669,6 +687,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(height: 13),
                 _QuizCard(
+                  key: _quizCardKey,
                   level: _level,
                   label: quizLabel(_levelName),
                   goal: _dailyGoal,
@@ -1148,6 +1167,7 @@ class _AskField extends StatelessWidget {
 
 class _QuizCard extends StatelessWidget {
   const _QuizCard({
+    super.key,
     required this.level,
     required this.label,
     required this.goal,

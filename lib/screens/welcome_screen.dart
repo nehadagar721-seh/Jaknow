@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -42,10 +44,18 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     super.initState();
     // Boojho says hello as soon as the screen has appeared.
     WidgetsBinding.instance.addPostFrameCallback((_) => _voice.say(_message));
+    // 👋 He waves hello for the first few seconds.
+    _stopWaving = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _waving = false);
+    });
   }
+
+  bool _waving = true;
+  Timer? _stopWaving;
 
   @override
   void dispose() {
+    _stopWaving?.cancel();
     _voice.stop();
     _clock.dispose(); // stop the clock when the screen goes away
     super.dispose();
@@ -117,6 +127,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                             child: Boojho(
                               animation: _clock,
                               isSpeaking: speaking,
+                              mood: _waving
+                                  ? BoojhoMood.wave
+                                  : BoojhoMood.normal,
                             ),
                           ),
                         ),

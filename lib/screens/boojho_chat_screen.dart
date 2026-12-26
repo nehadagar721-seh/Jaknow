@@ -376,7 +376,12 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
     return Scaffold(
       body: Column(
         children: [
-          _Header(animation: _clock, onBack: () => Navigator.of(context).pop()),
+          _Header(
+            animation: _clock,
+            // Boojho thinks (a "…" bubble) while the answer is on its way.
+            thinking: _thinking,
+            onBack: () => Navigator.of(context).pop(),
+          ),
           Expanded(
             child: GestureDetector(
               onTap: () => FocusScope.of(context).unfocus(),
@@ -476,7 +481,13 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
 // ---------- Header ----------
 
 class _Header extends StatelessWidget {
-  const _Header({required this.animation, required this.onBack});
+  const _Header({
+    required this.animation,
+    required this.onBack,
+    this.thinking = false,
+  });
+
+  final bool thinking;
 
   final Animation<double> animation;
   final VoidCallback onBack;
@@ -502,6 +513,7 @@ class _Header extends StatelessWidget {
                 builder: (context, speaking, _) => BoojhoAvatar(
                   animation: animation,
                   isSpeaking: speaking,
+                  mood: thinking ? BoojhoMood.thinking : BoojhoMood.normal,
                   size: 48,
                 ),
               ),

@@ -345,6 +345,12 @@ class _QuizScreenState extends State<QuizScreen>
                               animation: _clock,
                               isSpeaking: speaking,
                               hop: gotItRight ? _cheers : 0,
+                              // Happy for a right answer, sad for a wrong one.
+                              mood: !_answered
+                                  ? BoojhoMood.normal
+                                  : gotItRight
+                                  ? BoojhoMood.happy
+                                  : BoojhoMood.sad,
                               onSpeaker: () => _voice.sayNow(_spokenLine),
                             ),
                           ),
@@ -604,7 +610,10 @@ class _BoojhoExplains extends StatelessWidget {
     required this.isSpeaking,
     required this.onSpeaker,
     this.hop = 0,
+    this.mood = BoojhoMood.normal,
   });
+
+  final BoojhoMood mood;
 
   final String label;
   final String text;
@@ -632,6 +641,7 @@ class _BoojhoExplains extends StatelessWidget {
             child: BoojhoAvatar(
               animation: animation,
               isSpeaking: isSpeaking,
+              mood: mood,
               size: 40,
             ),
           ),

@@ -272,6 +272,8 @@ class _QuizResultsViewState extends State<QuizResultsView>
                       valueListenable: _voice.isSpeaking,
                       builder: (context, speaking, _) => _BoojhoCard(
                         hop: _celebrate ? _showers : 0,
+                        // Happy (stars) when half or more were right.
+                        mood: _celebrate ? BoojhoMood.happy : BoojhoMood.normal,
                         message: _boojhoLine,
                         animation: _clock,
                         isSpeaking: speaking,
@@ -581,10 +583,12 @@ class _BoojhoCard extends StatelessWidget {
     required this.animation,
     required this.isSpeaking,
     this.hop = 0,
+    this.mood = BoojhoMood.normal,
   });
 
   /// Changes when there is something to celebrate: Boojho hops.
   final int hop;
+  final BoojhoMood mood;
 
   final String message;
   final Animation<double> animation;
@@ -605,6 +609,7 @@ class _BoojhoCard extends StatelessWidget {
             child: BoojhoAvatar(
               animation: animation,
               isSpeaking: isSpeaking,
+              mood: mood,
               size: 44,
             ),
           ),

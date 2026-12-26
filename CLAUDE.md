@@ -746,7 +746,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   2 "Delete my account", 3 app ID `in.jaknow.app` (the user's choice),
   4 signing key (made on the user's computer, never committed), 5 newer
   Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
-  8 dark mode (done), 9 animated Boojho, 10 home screen widget.
+  8 dark mode (done), 9 animated Boojho (done), 10 home screen widget.
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
   dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`
@@ -771,6 +771,22 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   text/icons ON AMBER = `AppColors.onAmber` (always dark). Hard-coded light
   colours need a night version (`AppColors.isDark ? … : …`). Tests:
   `Appearance.reset()`.
+- ANIMATED BOOJHO (new idea 9, done; the user's choice: FREE, in code, no
+  Masko package: masko_player 0.1.25 needs AGP built-in Kotlin, which our
+  android.builtInKotlin=false blocks, and the animations would have to be
+  made on masko.ai first). `BoojhoMood` in `widgets/boojho.dart`: normal,
+  happy (^ ^ eyes, two hops, twinkling stars), sad (worried eyebrows,
+  frown, sweat drop, droop), thinking (one eyebrow up, "hmm" mouth, "…"
+  thought bubble, tilt), sleepy (closed eyes, "o" mouth, floating z z z,
+  slow breathing), wave (👋 rocking by his head). `Boojho(mood:)` and
+  `BoojhoAvatar(mood:)`; `BoojhoFacePainter` paints the face, `_MoodExtras`
+  the things around him (avatar: outside the circle), `moodMove` the body
+  move, played once per mood change (`_MoodEntrance`, none with "reduce
+  motion"). The talking mouth wins while he speaks. Used in: Quiz (right =
+  happy, wrong = sad), chat header (thinking while `_thinking`), Home (wave
+  for 3 s on open; sleepy after `HomeScreen.dozeAfter` = 40 s with no
+  touch; a touch = wave then normal), Welcome (wave 4 s), quiz results
+  (happy if half or more right). Test: `test/boojho_moods_test.dart`.
 - The design files are 390 px wide phone screens (screenshots at 2x).
 
 ## Design

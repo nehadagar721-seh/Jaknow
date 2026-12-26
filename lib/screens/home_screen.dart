@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -84,6 +85,9 @@ void openAfterLogin(BuildContext context, Profile profile) {
 /// question, and he answers out loud (his bubble shows what he's saying).
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.name, this.dailyGoal = 5, this.openTab});
+
+  /// With no touch for this long, Boojho dozes off (😴 z z z).
+  static Duration dozeAfter = const Duration(seconds: 40);
 
   /// Open this part of the app ('Quiz', 'News', 'Learn', 'Boojho', …) as
   /// soon as Home appears (from the feature cards). null = just Home.
@@ -174,9 +178,16 @@ class _HomeScreenState extends State<HomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final tab = widget.openTab;
       if (tab != null) {
+        _setMood(BoojhoMood.normal); // starts his "doze off" clock
         _onTab(tab); // straight to what the user tapped, no greeting
         return;
       }
+      // 👋 Boojho waves hello, then stands normally.
+      _setMood(
+        BoojhoMood.wave,
+        then: const Duration(seconds: 3),
+        next: BoojhoMood.normal,
+      );
       // Spoken greeting is a little longer than the written one.
       final name = widget.name == null ? '' : ', ${widget.name}';
       _voice.say(
@@ -189,6 +200,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
+    _moodTimer?.cancel();
     _voice.stop();
     _clock.dispose();
     _askController.dispose();
@@ -348,6 +360,33 @@ class _HomeScreenState extends State<HomeScreen>
         {'days': _daysText},
       ),
     );
+  }
+
+  /// Boojho's mood on Home: he waves hello when Home opens, and dozes off
+  /// (😴 z z z) after [HomeScreen.dozeAfter] with no touch.
+  BoojhoMood _mood = BoojhoMood.normal;
+  Timer? _moodTimer;
+
+  void _setMood(BoojhoMood mood, {Duration? then, BoojhoMood? next}) {
+    if (!mounted) return;
+    setState(() => _mood = mood);
+    _moodTimer?.cancel();
+    _moodTimer = Timer(then ?? HomeScreen.dozeAfter, () {
+      _setMood(next ?? BoojhoMood.sleepy);
+    });
+  }
+
+  /// A touch: wake him up if he was dozing, and start the clock again.
+  void _wakeBoojho() {
+    if (_mood == BoojhoMood.sleepy) {
+      _setMood(
+        BoojhoMood.wave,
+        then: const Duration(seconds: 2),
+        next: BoojhoMood.normal,
+      );
+      return;
+    }
+    if (_mood == BoojhoMood.normal) _setMood(BoojhoMood.normal);
   }
 
   /// Finds the daily quiz card, so Home can scroll back to it.
@@ -625,241 +664,252 @@ class _HomeScreenState extends State<HomeScreen>
     return Scaffold(
       backgroundColor: AppColors.creamLight,
       bottomNavigationBar: AppBottomBar(selected: 'Home', onTap: _onTab),
-      body: SafeArea(
-        bottom: false,
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          behavior: HitTestBehavior.translucent,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const JaKnowLogo(size: 21),
-                    const Spacer(),
-                    _ProfileButton(
-                      initial: _profile?.firstName.characters.firstOrNull,
-                      avatar: _profile?.avatar ?? '',
-                      onTap: _openProfile,
-                    ),
-                    const SizedBox(width: 9),
-                    StreakPill(days: _streakDays, onTap: _onStreakTapped),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  _greeting,
-                  style: AppTextStyles.subtitle.copyWith(fontSize: 14.5),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  tr('Ready to sharpen your mind?'),
-                  style: AppTextStyles.display.copyWith(fontSize: 24.5),
-                ),
-                const SizedBox(height: 12),
-                FutureBuilder<Set<String>>(
-                  future: _seenStories,
-                  builder: (context, snapshot) => _StoriesRow(
-                    seen: snapshot.data ?? const {},
-                    onOpen: _openStory,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _StreakCard(
-                  days: _streakDays,
-                  goal: _dailyGoal,
-                  doneToday: _doneToday,
-                  onTap: _onStreakTapped,
-                ),
-                const SizedBox(height: 13),
-                ValueListenableBuilder<bool>(
-                  valueListenable: _voice.isSpeaking,
-                  builder: (context, speaking, _) => _BoojhoCard(
-                    line: _boojhoLine,
-                    animation: _clock,
-                    isSpeaking: speaking,
-                    askController: _askController,
-                    onBoojhoTap: _onBoojhoTapped,
-                    onAsk: _onAsk,
-                  ),
-                ),
-                const SizedBox(height: 13),
-                _QuizCard(
-                  key: _quizCardKey,
-                  level: _level,
-                  label: quizLabel(_levelName),
-                  goal: _dailyGoal,
-                  onTap: _openQuiz,
-                ),
-                ValueListenableBuilder<int>(
-                  valueListenable: MistakeBook.count,
-                  builder: (context, n, _) => n == 0
-                      ? const SizedBox.shrink()
-                      : Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: _MistakesStrip(count: n, onTap: _openMistakes),
-                        ),
-                ),
-                const SizedBox(height: 22),
-                Text(
-                  tr('🎮 PLAY'),
-                  key: const Key('play-section'),
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.muted,
-                    fontSize: 13,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                FutureBuilder<int>(
-                  future: _speedBest,
-                  builder: (context, snapshot) => _SpeedRoundCard(
-                    best: snapshot.data ?? 0,
-                    onTap: _openSpeedRound,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                FutureBuilder<List<int>>(
-                  future: Future.wait([_whoBest, _mixBest, _mapBest]),
-                  builder: (context, snapshot) {
-                    final best = snapshot.data ?? const [0, 0, 0];
-                    String bestOr(int n, String text) =>
-                        n > 0 ? tr('Best: {n}', {'n': n}) : text;
-                    return Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _PlayTile(
-                                key: const Key('who-am-i-card'),
-                                emoji: '🕵️',
-                                title: tr('Who am I?'),
-                                subtitle: bestOr(
-                                  best[0],
-                                  tr('Guess from clues'),
-                                ),
-                                colour: AppColors.indigo,
-                                onTap: _openWhoAmI,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: _PlayTile(
-                                key: const Key('quiz-mix-card'),
-                                emoji: '🎲',
-                                title: tr('Quiz mix'),
-                                subtitle: bestOr(
-                                  best[1],
-                                  tr('True/false and more'),
-                                ),
-                                colour: AppColors.success,
-                                onTap: _openQuizMix,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _PlayTile(
-                                key: const Key('challenge-card'),
-                                emoji: '⚔️',
-                                title: tr('Challenge a friend'),
-                                subtitle: tr('On WhatsApp'),
-                                colour: AppColors.whatsApp,
-                                onTap: _openChallenge,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: _PlayTile(
-                                key: const Key('map-game-card'),
-                                emoji: '🗺️',
-                                title: tr('Map game'),
-                                subtitle: bestOr(
-                                  best[2],
-                                  tr('Find the states'),
-                                ),
-                                colour: AppColors.amber,
-                                textColour: AppColors.onAmber,
-                                onTap: _openMapGame,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 10),
-                FutureBuilder<FunFact?>(
-                  future: _funFact,
-                  builder: (context, snapshot) {
-                    final fact = snapshot.data;
-                    if (fact == null) return const SizedBox.shrink();
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: _FunFactCard(
-                        fact: fact,
-                        onListen: () => _boojhoSays(
-                          '${tr('Did you know?')} ${fact.text}',
-                          asked: true,
-                        ),
-                        onRead: () => _openFactLesson(fact),
+      // Any touch wakes Boojho up (and restarts his "doze off" clock).
+      body: Listener(
+        onPointerDown: (_) => _wakeBoojho(),
+        child: SafeArea(
+          bottom: false,
+          child: GestureDetector(
+            onTap: () => FocusScope.of(context).unfocus(),
+            behavior: HitTestBehavior.translucent,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const JaKnowLogo(size: 21),
+                      const Spacer(),
+                      _ProfileButton(
+                        initial: _profile?.firstName.characters.firstOrNull,
+                        avatar: _profile?.avatar ?? '',
+                        onTap: _openProfile,
                       ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 12),
-                _OnThisDayCard(onTap: _openOnThisDay),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _SmallCard(
-                        icon: Icons.feed_outlined,
-                        title: tr('Current affairs'),
-                        subtitle: tr('5 updates today'),
-                        onTap: _openNews,
-                      ),
-                    ),
-                    const SizedBox(width: 13),
-                    Expanded(
-                      child: _SmallCard(
-                        icon: Icons.school_outlined,
-                        title: tr('Learn topics'),
-                        subtitle: tr('Guided by Boojho'),
-                        onTap: _openLessons,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                FutureBuilder<League?>(
-                  future: _myRank,
-                  builder: (context, snapshot) => _LeaderboardCard(
-                    league: snapshot.data,
-                    signedIn: _profile != null,
-                    onTap: _openLeaderboard,
+                      const SizedBox(width: 9),
+                      StreakPill(days: _streakDays, onTap: _onStreakTapped),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 10),
-                _PaheliStrip(onTap: _openPahelis),
-                const SizedBox(height: 22),
-                Text(
-                  tr('BROWSE TOPICS'),
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.muted,
-                    fontSize: 13,
-                    letterSpacing: 1.2,
+                  const SizedBox(height: 12),
+                  Text(
+                    _greeting,
+                    style: AppTextStyles.subtitle.copyWith(fontSize: 14.5),
                   ),
-                ),
-                const SizedBox(height: 12),
-                _TopicChips(onTap: _onTopicTapped),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    tr('Ready to sharpen your mind?'),
+                    style: AppTextStyles.display.copyWith(fontSize: 24.5),
+                  ),
+                  const SizedBox(height: 12),
+                  FutureBuilder<Set<String>>(
+                    future: _seenStories,
+                    builder: (context, snapshot) => _StoriesRow(
+                      seen: snapshot.data ?? const {},
+                      onOpen: _openStory,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _StreakCard(
+                    days: _streakDays,
+                    goal: _dailyGoal,
+                    doneToday: _doneToday,
+                    onTap: _onStreakTapped,
+                  ),
+                  const SizedBox(height: 13),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: _voice.isSpeaking,
+                    builder: (context, speaking, _) => _BoojhoCard(
+                      line: _boojhoLine,
+                      animation: _clock,
+                      isSpeaking: speaking,
+                      // While he talks his face stays awake.
+                      mood: speaking && _mood == BoojhoMood.sleepy
+                          ? BoojhoMood.normal
+                          : _mood,
+                      askController: _askController,
+                      onBoojhoTap: _onBoojhoTapped,
+                      onAsk: _onAsk,
+                    ),
+                  ),
+                  const SizedBox(height: 13),
+                  _QuizCard(
+                    key: _quizCardKey,
+                    level: _level,
+                    label: quizLabel(_levelName),
+                    goal: _dailyGoal,
+                    onTap: _openQuiz,
+                  ),
+                  ValueListenableBuilder<int>(
+                    valueListenable: MistakeBook.count,
+                    builder: (context, n, _) => n == 0
+                        ? const SizedBox.shrink()
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: _MistakesStrip(
+                              count: n,
+                              onTap: _openMistakes,
+                            ),
+                          ),
+                  ),
+                  const SizedBox(height: 22),
+                  Text(
+                    tr('🎮 PLAY'),
+                    key: const Key('play-section'),
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.muted,
+                      fontSize: 13,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FutureBuilder<int>(
+                    future: _speedBest,
+                    builder: (context, snapshot) => _SpeedRoundCard(
+                      best: snapshot.data ?? 0,
+                      onTap: _openSpeedRound,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FutureBuilder<List<int>>(
+                    future: Future.wait([_whoBest, _mixBest, _mapBest]),
+                    builder: (context, snapshot) {
+                      final best = snapshot.data ?? const [0, 0, 0];
+                      String bestOr(int n, String text) =>
+                          n > 0 ? tr('Best: {n}', {'n': n}) : text;
+                      return Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _PlayTile(
+                                  key: const Key('who-am-i-card'),
+                                  emoji: '🕵️',
+                                  title: tr('Who am I?'),
+                                  subtitle: bestOr(
+                                    best[0],
+                                    tr('Guess from clues'),
+                                  ),
+                                  colour: AppColors.indigo,
+                                  onTap: _openWhoAmI,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _PlayTile(
+                                  key: const Key('quiz-mix-card'),
+                                  emoji: '🎲',
+                                  title: tr('Quiz mix'),
+                                  subtitle: bestOr(
+                                    best[1],
+                                    tr('True/false and more'),
+                                  ),
+                                  colour: AppColors.success,
+                                  onTap: _openQuizMix,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _PlayTile(
+                                  key: const Key('challenge-card'),
+                                  emoji: '⚔️',
+                                  title: tr('Challenge a friend'),
+                                  subtitle: tr('On WhatsApp'),
+                                  colour: AppColors.whatsApp,
+                                  onTap: _openChallenge,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _PlayTile(
+                                  key: const Key('map-game-card'),
+                                  emoji: '🗺️',
+                                  title: tr('Map game'),
+                                  subtitle: bestOr(
+                                    best[2],
+                                    tr('Find the states'),
+                                  ),
+                                  colour: AppColors.amber,
+                                  textColour: AppColors.onAmber,
+                                  onTap: _openMapGame,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  FutureBuilder<FunFact?>(
+                    future: _funFact,
+                    builder: (context, snapshot) {
+                      final fact = snapshot.data;
+                      if (fact == null) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: _FunFactCard(
+                          fact: fact,
+                          onListen: () => _boojhoSays(
+                            '${tr('Did you know?')} ${fact.text}',
+                            asked: true,
+                          ),
+                          onRead: () => _openFactLesson(fact),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  _OnThisDayCard(onTap: _openOnThisDay),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _SmallCard(
+                          icon: Icons.feed_outlined,
+                          title: tr('Current affairs'),
+                          subtitle: tr('5 updates today'),
+                          onTap: _openNews,
+                        ),
+                      ),
+                      const SizedBox(width: 13),
+                      Expanded(
+                        child: _SmallCard(
+                          icon: Icons.school_outlined,
+                          title: tr('Learn topics'),
+                          subtitle: tr('Guided by Boojho'),
+                          onTap: _openLessons,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  FutureBuilder<League?>(
+                    future: _myRank,
+                    builder: (context, snapshot) => _LeaderboardCard(
+                      league: snapshot.data,
+                      signedIn: _profile != null,
+                      onTap: _openLeaderboard,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  _PaheliStrip(onTap: _openPahelis),
+                  const SizedBox(height: 22),
+                  Text(
+                    tr('BROWSE TOPICS'),
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.muted,
+                      fontSize: 13,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _TopicChips(onTap: _onTopicTapped),
+                ],
+              ),
             ),
           ),
         ),
@@ -1051,8 +1101,11 @@ class _BoojhoCard extends StatelessWidget {
     required this.askController,
     required this.onBoojhoTap,
     required this.onAsk,
+    this.mood = BoojhoMood.normal,
   });
 
+  /// Waving hello, dozing off when the phone is left alone…
+  final BoojhoMood mood;
   final String line;
   final Animation<double> animation;
   final bool isSpeaking;
@@ -1079,6 +1132,7 @@ class _BoojhoCard extends StatelessWidget {
                   animation: animation,
                   isSpeaking: isSpeaking,
                   background: false,
+                  mood: mood,
                 ),
               ),
             ),

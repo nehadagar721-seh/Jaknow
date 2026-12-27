@@ -15,7 +15,7 @@ class JaKnowWidget {
   JaKnowWidget._();
 
   static const androidName = 'JaKnowWidgetProvider';
-  static const qualifiedName = 'com.example.jaknow.JaKnowWidgetProvider';
+  static const qualifiedName = 'in.jaknow.app.JaKnowWidgetProvider';
 
   /// Tests (and web/iPhone) skip it.
   static bool get _supported =>

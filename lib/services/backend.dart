@@ -551,6 +551,8 @@ class SupabaseBackend implements Backend {
 
   /// Where Google sends people back to: the same web page, or the app
   /// itself on phones (see AndroidManifest.xml and Info.plist).
+  // Only the return link after Google login. It is NOT the app ID (that is
+  // in.jaknow.app); kept as it is so Supabase's saved redirect still works.
   static const String appRedirect = 'com.example.jaknow://login-callback';
 
   @override

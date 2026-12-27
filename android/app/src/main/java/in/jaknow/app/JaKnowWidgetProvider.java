@@ -1,4 +1,4 @@
-package com.example.jaknow;
+package in.jaknow.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

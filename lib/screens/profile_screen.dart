@@ -435,6 +435,77 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  bool _deleting = false;
+
+  /// "Delete my account": asks first, then removes the account and
+  /// everything saved with it on the server, and goes back to Welcome.
+  Future<void> _deleteAccount() async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('delete-account-dialog'),
+        backgroundColor: AppColors.card,
+        title: Text(
+          tr('Delete your account?'),
+          style: AppTextStyles.headingSmall,
+        ),
+        content: Text(
+          tr(
+            'This deletes your account and everything saved with it: your '
+            'profile and photo, streak, XP, lesson progress, saved lessons '
+            'and news, league and group places. It can’t be undone.',
+          ),
+          style: AppTextStyles.body,
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('delete-account-cancel'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(tr('Cancel')),
+          ),
+          TextButton(
+            key: const ValueKey('delete-account-confirm'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(tr('Delete forever')),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() {
+      _deleting = true;
+    });
+    try {
+      await _backend.deleteAccount();
+    } on BackendException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _deleting = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            tr('Couldn’t delete your account: {error}', {
+              'error': error.message,
+            }),
+          ),
+        ),
+      );
+      return;
+    }
+    BoojhoVoice.instance.stop();
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const WelcomeScreen()),
+      (route) => false,
+    );
+    messenger.showSnackBar(
+      SnackBar(content: Text(tr('Your account has been deleted.'))),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = _backend.currentProfile;
@@ -790,6 +861,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           onPressed: _logOut,
           icon: const Icon(Icons.logout_rounded, size: 20),
           label: Text(tr('Log out')),
+        ),
+      ),
+      const SizedBox(height: 4),
+      Center(
+        child: TextButton(
+          key: const ValueKey('delete-account'),
+          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          onPressed: _deleting ? null : _deleteAccount,
+          child: Text(
+            _deleting ? tr('Deleting…') : tr('Delete my account'),
+            style: AppTextStyles.body.copyWith(
+              fontSize: 14,
+              color: AppColors.error,
+              decoration: TextDecoration.underline,
+              decorationColor: AppColors.error,
+            ),
+          ),
         ),
       ),
       const SizedBox(height: 8),

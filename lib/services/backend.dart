@@ -379,6 +379,10 @@ abstract class Backend {
 
   Future<void> logOut();
 
+  /// Deletes the logged-in account and everything saved with it on the
+  /// server (supabase/delete_account.sql), then logs out. Can't be undone.
+  Future<void> deleteAccount();
+
   /// Starts "Continue with Google": opens Google's sign-in page.
   /// On the web the page reloads afterwards (main.dart picks up the login);
   /// on phones, [profileChanges] gets the new profile when the user is back.
@@ -623,6 +627,25 @@ class SupabaseBackend implements Backend {
   @override
   Future<void> logOut() async {
     await _guard(() => _client.auth.signOut());
+    _profile = null;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    final me = _requireProfile();
+    // The photo first: storage files can't be deleted from SQL.
+    try {
+      await _client.storage.from('avatars').remove([_photoPath(me.id)]);
+    } catch (_) {
+      // No photo, or it's already gone: carry on.
+    }
+    await _guard(() => _client.rpc('delete_my_account'));
+    try {
+      await _client.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {
+      // The login no longer exists on the server; local sign-out is enough.
+    }
+    _photos.clear();
     _profile = null;
   }
 
@@ -1293,6 +1316,17 @@ class MemoryBackend implements Backend {
 
   @override
   Future<void> logOut() async => _profile = null;
+
+  @override
+  Future<void> deleteAccount() async {
+    final me = _requireProfile();
+    _accounts.remove(me.mobile);
+    for (final g in _groups.values) {
+      g.$4.remove(me.mobile);
+    }
+    _groups.removeWhere((_, g) => g.$4.isEmpty);
+    _profile = null;
+  }
 
   @override
   Future<Profile> saveChoices(Profile profile) async => _store(profile);

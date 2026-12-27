@@ -852,4 +852,12 @@ const Map<String, String> hindiWords = {
   '✅ Today’s quiz done': '✅ आज की क्विज़ हो गई',
   'Today’s quiz is waiting!': 'आज की क्विज़ तुम्हारा इंतज़ार कर रही है!',
   '💡 DID YOU KNOW?': '💡 क्या तुम जानते हो?',
+  'Delete your account?': 'अपना खाता मिटाना है?',
+  'This deletes your account and everything saved with it: your profile and photo, streak, XP, lesson progress, saved lessons and news, league and group places. It can’t be undone.': 'इससे तुम्हारा खाता और उसके साथ सहेजी हर चीज़ मिट जाएगी: प्रोफ़ाइल और फ़ोटो, स्ट्रीक, XP, पाठों की प्रगति, सहेजे पाठ और ख़बरें, लीग और ग्रुप में जगह। यह वापस नहीं हो सकता।',
+  'Delete forever': 'हमेशा के लिए मिटाओ',
+  'Couldn’t delete your account: {error}':
+      'तुम्हारा खाता नहीं मिट सका: {error}',
+  'Your account has been deleted.': 'तुम्हारा खाता मिटा दिया गया है।',
+  'Deleting…': 'मिटा रहे हैं…',
+  'Delete my account': 'मेरा खाता मिटाओ',
 };

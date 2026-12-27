@@ -746,9 +746,22 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   Privacy Policy first. Must stay true: other users see only first name +
   last initial, class, streak, XP; AI providers Groq + Gemini get the
   question + recent chat; Supabase in Mumbai.
+- DELETE MY ACCOUNT (Play Store step 2, done): Profile → "Delete my
+  account" (red link under Log out, key delete-account) → "Delete your
+  account?" box (keys delete-account-cancel / -confirm, "Delete forever")
+  → `Backend.deleteAccount()`: removes the photo from the `avatars` bucket
+  (storage can't be deleted from SQL), then `delete_my_account()`
+  (`supabase/delete_account.sql`, applied; security definer, logged-in
+  users only): leaves every group (empty groups deleted), deletes the
+  auth.users row, and every user table goes with it by ON DELETE CASCADE
+  (a NEW user table must reference auth.users ON DELETE CASCADE too).
+  Then Welcome + "Your account has been deleted." Phone-only data
+  (mistakes, best scores) stays until uninstall, as the policy says.
+  The Play Console also asks for a WEB link for deletion requests: needed
+  at step 6 (store listing). Test: `test/delete_account_test.dart`.
 - PLAN (the user's order; NOW the user wants the new ideas 7-10 first,
   then Play Store steps 2-6): Play Store steps 1 Terms + Privacy (done),
-  2 "Delete my account", 3 app ID `in.jaknow.app` (the user's choice),
+  2 "Delete my account" (done), 3 app ID `in.jaknow.app` (the user's choice),
   4 signing key (made on the user's computer, never committed), 5 newer
   Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
   8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).

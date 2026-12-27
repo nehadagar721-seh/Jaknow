@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -263,8 +265,10 @@ class _NewsScreenState extends State<NewsScreen>
   }
 
   Future<void> _quizMe(NewsStory story) async {
-    final question = story.quiz;
-    if (question == null) return;
+    final quiz = story.quiz;
+    if (quiz == null) return;
+    // Answers mixed up, so the right one isn't always A.
+    final question = shuffleAnswers(quiz, Random());
     _voice.stop();
     await showModalBottomSheet<void>(
       context: context,

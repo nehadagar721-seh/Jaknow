@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
+import '../data/daily_quiz.dart' show shuffleAnswers;
 import '../data/quiz_questions.dart';
 import '../services/backend.dart';
 import '../services/boojho_brain.dart';
@@ -291,9 +294,13 @@ class _BoojhoChatScreenState extends State<BoojhoChatScreen>
         : const <QuizQuestion>[];
     _reply(
       _Message.quiz(
-        lessonQuiz.isNotEmpty
-            ? (lessonQuiz.toList()..shuffle()).first
-            : _topic?.quiz ?? _brain.randomQuiz(),
+        // Answers mixed up, so the right one isn't always A.
+        shuffleAnswers(
+          lessonQuiz.isNotEmpty
+              ? (lessonQuiz.toList()..shuffle()).first
+              : _topic?.quiz ?? _brain.randomQuiz(),
+          Random(),
+        ),
       ),
     );
   }

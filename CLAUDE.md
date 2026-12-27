@@ -166,7 +166,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   border/armed police forces, police and intelligence, disaster response,
   joining up and defence days. Eleven Bharat Ko Jano courses so far. Each has 10 lessons in 5 units of 2
   (a test checks it). In the older courses the right answer is almost
-  always option A (no shuffling); new courses spread it over A–D. The Explore
+  always option A in the DATA; the app MIXES the answers when showing them
+  (the user's choice, Dec 2026): QuizScreen shuffles every question's
+  answers each time it opens (`_questions`, `shuffleAnswers` from
+  daily_quiz.dart), and so do chat "Quiz me" and the sample news quiz
+  (speed round, challenge and pictures already did). Test:
+  `test/answer_mix_test.dart`. New courses spread it over A–D anyway. The Explore
   list is long now: widget tests scroll to a course with `scrollTo`.
   Content is written in our own words: never copy textbook text (NCERT,
   Lucent, Bharat Ko Jano are copyrighted); cover their topics instead.

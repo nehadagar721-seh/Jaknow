@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/daily_quiz.dart' show shuffleAnswers;
 import '../data/mistakes.dart';
 import '../data/quiz_questions.dart';
 import 'quiz_results_screen.dart';
@@ -90,9 +92,16 @@ class _QuizScreenState extends State<QuizScreen>
     'Wah!',
   ];
 
-  QuizQuestion get _question => widget.questions[_index];
+  QuizQuestion get _question => _questions[_index];
+
+  /// The questions with their answers MIXED UP (A–D) each time the quiz
+  /// opens: in many lessons the right answer was always written first.
+  late final List<QuizQuestion> _questions = [
+    for (final q in widget.questions) shuffleAnswers(q, Random()),
+  ];
+
   bool get _answered => _picked != null;
-  bool get _isLast => _index == widget.questions.length - 1;
+  bool get _isLast => _index == _questions.length - 1;
 
   /// What Boojho says out loud for the current moment.
   String get _spokenLine {
@@ -208,7 +217,7 @@ class _QuizScreenState extends State<QuizScreen>
         },
         child: Scaffold(
           body: QuizResultsView(
-            questions: widget.questions,
+            questions: _questions,
             picks: _picks,
             streakDays: widget.streakDays + 1, // today counts now
             level: widget.level,
@@ -251,7 +260,7 @@ class _QuizScreenState extends State<QuizScreen>
                               Expanded(
                                 child: _Progress(
                                   current: _index + 1,
-                                  total: widget.questions.length,
+                                  total: _questions.length,
                                 ),
                               ),
                               const SizedBox(width: 12),

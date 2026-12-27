@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4 x 2 cells by default; can be made wider or taller.
+     It is redrawn by the app, and once an hour (to notice a new day). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="90dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="3600000"
+    android:initialLayout="@layout/jaknow_widget"
+    android:previewImage="@drawable/widget_boojho"
+    android:description="@string/widget_description"
+    android:widgetCategory="home_screen" />

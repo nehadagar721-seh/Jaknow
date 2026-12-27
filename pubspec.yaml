@@ -44,6 +44,8 @@ dependencies:
   image_picker: ^1.2.4
   speech_to_text: 7.4.0 # NOT 7.5+: those need builtInKotlin=true and break the Android build
   just_audio: ^0.10.6
+  # The home screen widget (Android). Applies kotlin-android itself.
+  home_widget: ^0.11.0
 
 dev_dependencies:
   flutter_test:

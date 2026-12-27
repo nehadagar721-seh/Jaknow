@@ -746,7 +746,7 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   2 "Delete my account", 3 app ID `in.jaknow.app` (the user's choice),
   4 signing key (made on the user's computer, never committed), 5 newer
   Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
-  8 dark mode (done), 9 animated Boojho (done), 10 home screen widget.
+  8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
   dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`
@@ -787,6 +787,23 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   for 3 s on open; sleepy after `HomeScreen.dozeAfter` = 40 s with no
   touch; a touch = wave then normal), Welcome (wave 4 s), quiz results
   (happy if half or more right). Test: `test/boojho_moods_test.dart`.
+- HOME SCREEN WIDGET (new idea 10, done; ANDROID ONLY: an iPhone widget
+  needs Xcode on a Mac, the user works on Windows). Package `home_widget`
+  0.11.0 (applies kotlin-android itself when builtInKotlin=false).
+  `lib/services/home_widget_sync.dart` `JaKnowWidget.update(streak,
+  doneToday, fact)` saves the words in the app's language ('streak_text',
+  'no_streak_text', 'done_text', 'todo_text', 'fact_title', 'fact',
+  'last_done_day' = India date of the last daily quiz) and redraws it;
+  Home calls it when today's fun fact loads and after a daily quiz
+  (`_updateWidget`). Android side: `android/app/src/main/java/com/example/
+  jaknow/JaKnowWidgetProvider.java` (Java, reads SharedPreferences
+  'HomeWidgetPreferences'; works out the India date itself, so after
+  midnight it shows "quiz is waiting" and a lapsed streak without the
+  app), `res/layout/jaknow_widget.xml` (indigo card: Boojho's face
+  `drawable-nodpi/widget_boojho.png`, streak, quiz line, 💡 fact),
+  `res/xml/jaknow_widget_info.xml` (4x2, resizable, hourly refresh),
+  receiver in AndroidManifest. Tap = open the app.
+  Test: `test/home_widget_test.dart`.
 - The design files are 390 px wide phone screens (screenshots at 2x).
 
 ## Design

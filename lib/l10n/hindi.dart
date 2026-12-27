@@ -846,4 +846,10 @@ const Map<String, String> hindiWords = {
   '📱 Same as phone': '📱 फ़ोन जैसा',
   '☀️ Light': '☀️ हल्का',
   '🌙 Dark': '🌙 गहरा',
+  '🔥 1 day streak': '🔥 1 दिन की स्ट्रीक',
+  '🔥 {n} day streak': '🔥 {n} दिन की स्ट्रीक',
+  '🔥 Start your streak today!': '🔥 आज से अपनी स्ट्रीक शुरू करो!',
+  '✅ Today’s quiz done': '✅ आज की क्विज़ हो गई',
+  'Today’s quiz is waiting!': 'आज की क्विज़ तुम्हारा इंतज़ार कर रही है!',
+  '💡 DID YOU KNOW?': '💡 क्या तुम जानते हो?',
 };

@@ -10,6 +10,7 @@ import '../data/on_this_day.dart';
 import '../data/hindi/hindi_content.dart';
 import '../data/library.dart';
 import '../data/study_levels.dart';
+import '../services/home_widget_sync.dart';
 import '../services/backend.dart';
 import '../services/library_service.dart';
 import '../services/picture_service.dart';
@@ -332,6 +333,7 @@ class _HomeScreenState extends State<HomeScreen>
     }
     if (!mounted) return;
     setState(() {}); // redraw with the new streak
+    _updateWidget(); // the home screen widget too
     _refreshRank();
 
     // 🧩 Paheli time pops up after the first daily quiz of the day.
@@ -580,8 +582,20 @@ class _HomeScreenState extends State<HomeScreen>
     } catch (_) {
       courses = coursesInLanguage(builtInCourses);
     }
-    return funFactFor(courses: courses);
+    final fact = funFactFor(courses: courses);
+    _todaysFact = fact?.text;
+    _updateWidget();
+    return fact;
   }
+
+  String? _todaysFact;
+
+  /// The home screen widget shows the streak, today's quiz and the fact.
+  void _updateWidget() => JaKnowWidget.update(
+    streak: _streakDays,
+    doneToday: _doneToday,
+    fact: _todaysFact,
+  );
 
   /// Opens the lesson that today's fun fact comes from.
   Future<void> _openFactLesson(FunFact fact) async {

@@ -816,8 +816,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   'no_streak_text', 'done_text', 'todo_text', 'fact_title', 'fact',
   'last_done_day' = India date of the last daily quiz) and redraws it;
   Home calls it when today's fun fact loads and after a daily quiz
-  (`_updateWidget`). Android side: `android/app/src/main/java/com/example/
-  jaknow/JaKnowWidgetProvider.java` (Java, reads SharedPreferences
+  (`_updateWidget`). Android side: `android/app/src/main/java/in/jaknow/
+  app/JaKnowWidgetProvider.java` (Java, reads SharedPreferences
   'HomeWidgetPreferences'; works out the India date itself, so after
   midnight it shows "quiz is waiting" and a lapsed streak without the
   app), `res/layout/jaknow_widget.xml` (indigo card: Boojho's face

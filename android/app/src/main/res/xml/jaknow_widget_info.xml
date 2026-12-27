@@ -11,6 +11,7 @@
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="3600000"
     android:initialLayout="@layout/jaknow_widget"
-    android:previewImage="@drawable/widget_boojho"
+    android:previewImage="@drawable/widget_preview"
+    android:previewLayout="@layout/jaknow_widget"
     android:description="@string/widget_description"
     android:widgetCategory="home_screen" />

@@ -99,11 +99,13 @@ LegalDoc get privacyPolicy => LegalDoc(
           'settings; the rest of the app still works.',
     ),
     const LegalSection(
-      'Children',
-      'JaKnow is made for students, including children. If you are under '
-          '18, please use JaKnow with the permission of a parent or '
-          'guardian. Parents and guardians can ask us to see or delete their '
-          'child\'s information at any time (see "Contact us").',
+      'Users under 18',
+      'JaKnow is for everyone who wants to improve their general '
+          'knowledge: students, people preparing for exams, and anyone '
+          'curious. If you are under 18, please use JaKnow with the '
+          'permission of a parent or guardian. Parents and guardians can ask '
+          'us to see or delete their child\'s information at any time (see '
+          '"Contact us").',
     ),
     const LegalSection(
       'Keeping and deleting your information',
@@ -133,9 +135,10 @@ LegalDoc get termsOfUse => LegalDoc(
   sections: [
     const LegalSection(
       'Welcome to JaKnow',
-      'By using JaKnow you agree to these terms. Please read them; they are '
-          'short. If you are under 18, please read them with a parent or '
-          'guardian, who agrees to them for you.',
+      'JaKnow is for everyone who wants to improve their general '
+          'knowledge. By using JaKnow you agree to these terms. Please read '
+          'them; they are short. If you are under 18, please read them with '
+          'a parent or guardian, who agrees to them for you.',
     ),
     const LegalSection(
       'Your account',

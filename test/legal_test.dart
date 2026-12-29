@@ -17,7 +17,7 @@ void main() {
       expect(headings.toSet().length, headings.length, reason: doc.title);
     }
     final privacy = privacyPolicy.sections.map((s) => s.heading);
-    expect(privacy, containsAll(['Children', 'Phone permissions']));
+    expect(privacy, containsAll(['Users under 18', 'Phone permissions']));
     // The email, once filled in, must look like an email.
     if (supportEmail.isNotEmpty) {
       expect(supportEmail, matches(RegExp(r'^[^@\s]+@[^@\s]+\.[a-z]+$')));

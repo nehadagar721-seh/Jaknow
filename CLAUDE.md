@@ -743,7 +743,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   (`LegalScreen.open`, `LegalLinks` at the end of Profile; Sign up's
   links). Publisher name: "JaKnow" (the user works alone; a personal Play
   account). English only. If the app collects something new, update the
-  Privacy Policy first. Must stay true: other users see only first name +
+  Privacy Policy first. JaKnow is for EVERYONE who wants better GK, not
+  child-centred (the user's choice); the under-18 parent/guardian line stays
+  (India's DPDP Act). Must stay true: other users see only first name +
   last initial, class, streak, XP; AI providers Groq + Gemini get the
   question + recent chat; Supabase in Mumbai.
 - DELETE MY ACCOUNT (Play Store step 2, done): Profile → "Delete my

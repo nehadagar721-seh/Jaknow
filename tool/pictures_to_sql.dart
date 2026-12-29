@@ -14,7 +14,9 @@ import 'package:jaknow/data/picture_quiz.dart';
 
 void main() {
   final out = StringBuffer()
-    ..writeln('-- Built-in picture questions. MADE BY tool/pictures_to_sql.dart:')
+    ..writeln(
+      '-- Built-in picture questions. MADE BY tool/pictures_to_sql.dart:',
+    )
     ..writeln('-- do not edit by hand.')
     ..writeln('begin;');
   for (var s = 0; s < pictureSets.length; s++) {

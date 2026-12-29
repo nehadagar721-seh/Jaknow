@@ -30,7 +30,6 @@ void main(List<String> args) {
         },
     ],
   };
-  File(args[1]).writeAsStringSync(
-    const JsonEncoder.withIndent(' ').convert(out),
-  );
+  File(args[1])
+      .writeAsStringSync(const JsonEncoder.withIndent(' ').convert(out));
 }

@@ -8,7 +8,7 @@ library;
 /// While it is empty, the pages point to the app's Play Store page.
 const supportEmail = '';
 
-const legalUpdated = '24 December 2026';
+const legalUpdated = '29 December 2026';
 
 class LegalSection {
   const LegalSection(this.heading, this.body);

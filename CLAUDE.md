@@ -765,7 +765,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   MainActivity/widget in `in/jaknow/app/` (Kotlin writes it `` `in`.jaknow.app ``),
   iOS bundle id; the Google login link stays `com.example.jaknow://login-callback`
   on purpose, it is only a return link, so Supabase/Google settings didn't change),
-  4 signing key (made on the user's computer, never committed), 5 newer
+  4 signing key (done in code: `android/app/build.gradle.kts` reads
+  `android/key.properties` if it exists, else signs with the debug key; the
+  user makes the key on their PC, steps in `PLAY_STORE.md`; key.properties
+  and *.jks are git-ignored, never committed or asked for in chat), 5 newer
   Android build tools, 6 store listing; then new ideas 7 My mistakes (done),
   8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`

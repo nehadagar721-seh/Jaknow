@@ -76,3 +76,13 @@ Start your streak today. चलो जानें कुछ नया!
 - Contact email: your support email (shown publicly on the store page)
 - Website: the GitHub Pages address from step 6b (optional)
 - Privacy policy URL: from step 6b (required)
+
+## Pictures (step 6c)
+
+Upload from the `store/` folder:
+
+- **App icon** (512 × 512): `store/icon-512.png`
+- **Feature graphic** (1024 × 500): `store/feature-graphic.png`
+- **Phone screenshots** (2–8): `store/screenshots/` (taken on a phone, then
+  framed to 1080 × 1920 with a caption, because Play rejects pictures more
+  than twice as tall as they are wide)

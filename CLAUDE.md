@@ -779,7 +779,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   home, privacy/, terms/, delete-account/, MADE from lib/data/legal.dart by
   `dart run tool/legal_to_web.dart` (rerun after any legal change or after
   filling supportEmail; test/legal_web_test.dart fails if out of date),
-  6c icon/banner/screenshots, 6d Data safety / content rating / target age
+  6c pictures in `store/` (icon-512.png from assets/icon/app_icon.png;
+  feature-graphic.png 1024x500 drawn in HTML: logo, tagline, Boojho on an
+  amber circle; screenshots = the user's phone shots framed to 1080x1920
+  with a caption, Play rejects > 2:1), 6d Data safety / content rating / target age
   answers, 6e developer account + upload + closed test of 12 testers for 14 days); then new ideas 7 My mistakes (done),
   8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`

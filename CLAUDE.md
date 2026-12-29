@@ -782,8 +782,9 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   6c pictures in `store/` (icon-512.png from assets/icon/app_icon.png;
   feature-graphic.png 1024x500 drawn in HTML: logo, tagline, Boojho on an
   amber circle; screenshots = the user's phone shots framed to 1080x1920
-  with a caption, Play rejects > 2:1), 6d Data safety / content rating / target age
-  answers, 6e developer account + upload + closed test of 12 testers for 14 days); then new ideas 7 My mistakes (done),
+  with a caption, Play rejects > 2:1), 6d Play Console form answers (done) in `PLAY_FORMS.md`: App access
+  test account (the user makes it), no ads, IARC, target age 13+ (Families
+  policy avoided; AI chat would need changes for under-13), Data safety, 6e developer account + upload + closed test of 12 testers for 14 days); then new ideas 7 My mistakes (done),
   8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest

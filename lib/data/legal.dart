@@ -57,8 +57,7 @@ LegalDoc get privacyPolicy => LegalDoc(
       'What we do not do',
       'We do not sell your information. We do not show advertisements. '
           'We do not collect your location, your contacts, or your phone\'s '
-          'files. Using the app without an account is possible; then '
-          'nothing is saved on our server.',
+          'files.',
     ),
     const LegalSection(
       'Why we use it',

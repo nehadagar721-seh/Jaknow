@@ -6,7 +6,7 @@ library;
 
 /// The email people can write to. Fill this in before publishing.
 /// While it is empty, the pages point to the app's Play Store page.
-const supportEmail = '';
+const supportEmail = 'jaknow60@gmail.com';
 
 const legalUpdated = '29 December 2026';
 

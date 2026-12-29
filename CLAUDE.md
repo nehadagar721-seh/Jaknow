@@ -738,8 +738,8 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   "See full leaderboard →". `LeaderboardRow` is the shared row widget. Learn opens at the next
   unfinished lesson; Profile lists lessons done and saved.
 - LEGAL (Play Store step 1): `lib/data/legal.dart` (`privacyPolicy`,
-  `termsOfUse`, `legalUpdated`, `supportEmail` = '' until the user makes a
-  support email; then fill it in) shown by `legal_screen.dart`
+  `termsOfUse`, `legalUpdated`, `supportEmail` = 'jaknow60@gmail.com', the
+  user's public support address; after changing it rerun legal_to_web) shown by `legal_screen.dart`
   (`LegalScreen.open`, `LegalLinks` at the end of Profile; Sign up's
   links). Publisher name: "JaKnow" (the user works alone; a personal Play
   account). English only. If the app collects something new, update the

@@ -35,7 +35,7 @@ Keep this account. Don't delete it, or the review fails.
 
 ## 4. Content rating (IARC questionnaire)
 
-- Email: your support email
+- Email: jaknow60@gmail.com
 - Category: **Reference, News, or Educational**
 - Violence, blood, fear: **No** to everything
 - Sexuality, nudity: **No**

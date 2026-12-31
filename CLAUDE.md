@@ -776,7 +776,11 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   warning is left on purpose, changing it breaks plugins; the user built a
   signed .aab on their PC), 6 store listing (in parts: 6a listing text done in `PLAY_LISTING.md`,
   6b public pages (done): `docs/` on GitHub Pages (main branch, /docs) =
-  home, privacy/, terms/, delete-account/, MADE from lib/data/legal.dart by
+  home (a full landing page: hero with Boojho, stats, features, the store
+  screenshots, who it's for, FAQ; `playStoreLive` in the tool turns the
+  "Coming soon on Google Play" buttons into store links once live; pictures
+  in docs/img made from store/ and assets/boojho), privacy/, terms/,
+  delete-account/, MADE from lib/data/legal.dart by
   `dart run tool/legal_to_web.dart` (rerun after any legal change or after
   filling supportEmail; test/legal_web_test.dart fails if out of date),
   6c pictures in `store/` (icon-512.png from assets/icon/app_icon.png;

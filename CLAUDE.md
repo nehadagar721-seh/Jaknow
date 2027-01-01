@@ -775,7 +775,10 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   updates the SDK command-line tools in Android Studio; the KGP/builtInKotlin
   warning is left on purpose, changing it breaks plugins; the user built a
   signed .aab on their PC), 6 store listing (in parts: 6a listing text done in `PLAY_LISTING.md`,
-  6b public pages (done): `docs/` on GitHub Pages (main branch, /docs) =
+  6b public pages (done): `docs/` on GitHub Pages (main branch, /docs),
+  LIVE at https://nehadagar721-seh.github.io/Jaknow/ (CAPITAL J: the repo is
+  named "Jaknow" now and Pages paths are case-sensitive; the user's choice
+  after a rename back to lowercase didn't stick) =
   home (a full landing page: hero with Boojho, stats, features, the store
   screenshots, who it's for, FAQ; `playStoreLive` in the tool turns the
   "Coming soon on Google Play" buttons into store links once live; pictures

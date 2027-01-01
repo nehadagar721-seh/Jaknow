@@ -9,7 +9,7 @@ both.
 
 ## 1. Privacy policy
 
-    https://nehadagar721-seh.github.io/jaknow/privacy/
+    https://nehadagar721-seh.github.io/Jaknow/privacy/
 
 ## 2. App access
 
@@ -84,7 +84,7 @@ mainly a news app.
 - Which account creation methods? **Username and password** + **OAuth**
   (Google)
 - Delete account URL:
-  `https://nehadagar721-seh.github.io/jaknow/delete-account/`
+  `https://nehadagar721-seh.github.io/Jaknow/delete-account/`
 - Can users ask for some data to be deleted without deleting the
   account? **No**
 

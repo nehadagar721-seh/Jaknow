@@ -793,6 +793,13 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   test account (the user makes it), no ads, IARC, target age 13+ (Families
   policy avoided; AI chat would need changes for under-13), Data safety, 6e developer account + upload + closed test of 12 testers for 14 days); then new ideas 7 My mistakes (done),
   8 dark mode (done), 9 animated Boojho (done), 10 home screen widget (done, Android).
+- PROMOTION (the user's choice, Jan 2027; stages: 1 tester campaign, 2 daily
+  GK posts, 3 launch + optional paid ads, which only work once the app is
+  live). Stage 1 done in `promo/testers/`: `whatsapp-status.png` (1080x1920),
+  `poster.png` (A4, QR = mailto jaknow60@gmail.com "I want to test JaKnow"),
+  `MESSAGES.md` (ask / join-link / day-7 messages, English + Hindi). Made as
+  HTML pages with Google Fonts and screenshotted with Playwright. Claude
+  never posts or messages people for the user.
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
   dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`

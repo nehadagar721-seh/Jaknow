@@ -800,6 +800,12 @@ JaKnow is a daily general knowledge and current affairs app for Android and iOS,
   `MESSAGES.md` (ask / join-link / day-7 messages, English + Hindi). Made as
   HTML pages with Google Fonts and screenshotted with Playwright. Claude
   never posts or messages people for the user.
+  Stage 2 done in `promo/daily/`: 30 days of GK posts (1080x1080 jpg,
+  `en/` + `hi/`, `day-NN-question` / `day-NN-answer`), `POSTING.md`
+  (how to post, reel ideas, captions per day). Made by
+  `flutter test tool/gk_posts_export.dart` (picks short, self-contained
+  questions from GK + BKJ courses in both languages → `questions.json`)
+  then `node tool/gk_posts_draw.js` (answers shuffled by a fixed seed).
 - MY MISTAKES (new idea 7, done): `lib/data/mistakes.dart` `MistakeBook`
   (on the phone, 'my_mistakes', whole questions as JSON, max 100, oldest
   dropped). QuizScreen's `_pick` calls `MistakeBook.answered(q, right:)`

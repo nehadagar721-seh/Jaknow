@@ -1,0 +1,782 @@
+[
+ {
+  "course": "World Sports",
+  "topic": "Sports",
+  "en": [
+   "Usain Bolt’s 100 m world record is…",
+   [
+    "9.69 seconds",
+    "9.79 seconds",
+    "10.49 seconds",
+    "9.58 seconds"
+   ],
+   3,
+   "9.58 seconds, in 2009."
+  ],
+  "hi": [
+   "उसेन बोल्ट का 100 मीटर विश्व रिकॉर्ड कितना है?",
+   [
+    "9.69 सेकंड",
+    "9.79 सेकंड",
+    "10.49 सेकंड",
+    "9.58 सेकंड"
+   ],
+   3,
+   "9.58 सेकंड, 2009 में।"
+  ]
+ },
+ {
+  "course": "Defence and Security of India",
+  "topic": "Politics",
+  "en": [
+   "The Beating Retreat ceremony takes place on…",
+   [
+    "26 January",
+    "29 January",
+    "15 August",
+    "16 December"
+   ],
+   1,
+   "It is on 29 January."
+  ],
+  "hi": [
+   "बीटिंग रिट्रीट समारोह कब होता है?",
+   [
+    "26 जनवरी",
+    "29 जनवरी",
+    "15 अगस्त",
+    "16 दिसंबर"
+   ],
+   1,
+   "यह 29 जनवरी को होता है।"
+  ]
+ },
+ {
+  "course": "India’s Knowledge and Science",
+  "topic": "Science",
+  "en": [
+   "Which mission helped find water molecules on the Moon?",
+   [
+    "Chandrayaan-1",
+    "Mangalyaan",
+    "Aditya-L1",
+    "Chandrayaan-2"
+   ],
+   0,
+   "Chandrayaan-1, launched in 2008, helped find them."
+  ],
+  "hi": [
+   "किस मिशन ने चंद्रमा पर पानी के अणु खोजने में मदद की?",
+   [
+    "चंद्रयान-1",
+    "मंगलयान",
+    "आदित्य-एल1",
+    "चंद्रयान-2"
+   ],
+   0,
+   "2008 में छोड़े गए चंद्रयान-1 ने इन्हें खोजने में मदद की।"
+  ]
+ },
+ {
+  "course": "Environment and Wildlife of India",
+  "topic": "Geography",
+  "en": [
+   "BS-VI vehicle rules are about…",
+   [
+    "speed limits",
+    "road tax",
+    "parking",
+    "cleaner fuel and engines"
+   ],
+   3,
+   "BS-VI rules cut vehicle pollution."
+  ],
+  "hi": [
+   "बीएस-VI वाहन नियम किसके बारे में हैं?",
+   [
+    "गति सीमा",
+    "सड़क कर",
+    "पार्किंग",
+    "स्वच्छ ईंधन और इंजन"
+   ],
+   3,
+   "बीएस-VI नियम वाहनों का प्रदूषण घटाते हैं।"
+  ]
+ },
+ {
+  "course": "Great Indians",
+  "topic": "History",
+  "en": [
+   "Ishwar Chandra Vidyasagar worked for…",
+   [
+    "widow remarriage",
+    "the ban on cow slaughter",
+    "the Khilafat movement",
+    "space research"
+   ],
+   0,
+   "His efforts led to the 1856 Widow Remarriage Act."
+  ],
+  "hi": [
+   "ईश्वरचंद्र विद्यासागर ने किसके लिए काम किया?",
+   [
+    "विधवा पुनर्विवाह",
+    "गोहत्या पर रोक",
+    "ख़िलाफ़त आंदोलन",
+    "अंतरिक्ष अनुसंधान"
+   ],
+   0,
+   "उनके प्रयासों से 1856 का विधवा पुनर्विवाह अधिनियम बना।"
+  ]
+ },
+ {
+  "course": "Indian Economy",
+  "topic": "Economy",
+  "en": [
+   "The HDI measures health, education and…",
+   [
+    "income",
+    "population",
+    "rainfall",
+    "army size"
+   ],
+   0,
+   "It measures health, education and income."
+  ],
+  "hi": [
+   "एचडीआई स्वास्थ्य, शिक्षा और … को नापता है।",
+   [
+    "आय",
+    "जनसंख्या",
+    "वर्षा",
+    "सेना का आकार"
+   ],
+   0,
+   "यह स्वास्थ्य, शिक्षा और आय को नापता है।"
+  ]
+ },
+ {
+  "course": "Medieval India",
+  "topic": "History",
+  "en": [
+   "Mahmud of Ghazni attacked the Somnath temple in…",
+   [
+    "1025",
+    "1192",
+    "1526",
+    "998"
+   ],
+   0,
+   "He attacked it in 1025."
+  ],
+  "hi": [
+   "महमूद ग़ज़नवी ने सोमनाथ मंदिर पर हमला कब किया?",
+   [
+    "1025",
+    "1192",
+    "1526",
+    "998"
+   ],
+   0,
+   "उसने 1025 में इस पर हमला किया।"
+  ]
+ },
+ {
+  "course": "Indian Geography",
+  "topic": "Geography",
+  "en": [
+   "The Brahmaputra enters India in…",
+   [
+    "Arunachal Pradesh",
+    "Sikkim",
+    "Assam",
+    "Ladakh"
+   ],
+   0,
+   "It enters India in Arunachal Pradesh."
+  ],
+  "hi": [
+   "ब्रह्मपुत्र भारत में कहाँ प्रवेश करती है?",
+   [
+    "अरुणाचल प्रदेश",
+    "सिक्किम",
+    "असम",
+    "लद्दाख"
+   ],
+   0,
+   "यह अरुणाचल प्रदेश में भारत में प्रवेश करती है।"
+  ]
+ },
+ {
+  "course": "Modern India",
+  "topic": "History",
+  "en": [
+   "Why was the Simon Commission opposed?",
+   [
+    "It had no Indian member",
+    "It wanted to free India",
+    "It was led by Gandhi",
+    "It met in secret in Delhi"
+   ],
+   0,
+   "It had no Indian member, so people said “Simon, go back!”"
+  ],
+  "hi": [
+   "साइमन कमीशन का विरोध क्यों हुआ?",
+   [
+    "इसमें कोई भारतीय सदस्य नहीं था",
+    "यह भारत को आज़ाद करना चाहता था",
+    "इसका नेतृत्व गांधी कर रहे थे",
+    "यह दिल्ली में गुप्त बैठक करता था"
+   ],
+   0,
+   "इसमें कोई भारतीय सदस्य नहीं था, इसलिए लोगों ने कहा “साइमन, वापस जाओ!”"
+  ]
+ },
+ {
+  "course": "Indian Polity",
+  "topic": "Politics",
+  "en": [
+   "The Supreme Court began work on…",
+   [
+    "28 January 1950",
+    "26 January 1950",
+    "15 August 1947",
+    "1 April 1935"
+   ],
+   0,
+   "It began on 28 January 1950."
+  ],
+  "hi": [
+   "सर्वोच्च न्यायालय ने काम कब शुरू किया?",
+   [
+    "28 जनवरी 1950",
+    "26 जनवरी 1950",
+    "15 अगस्त 1947",
+    "1 अप्रैल 1935"
+   ],
+   0,
+   "इसने 28 जनवरी 1950 को काम शुरू किया।"
+  ]
+ },
+ {
+  "course": "World Geography",
+  "topic": "Geography",
+  "en": [
+   "What are the Earth’s three main layers?",
+   [
+    "Crust, mantle and core",
+    "Air, water and land",
+    "Crust, ozone and core",
+    "Mantle, sky and sea"
+   ],
+   0,
+   "The layers are the crust, the mantle and the core."
+  ],
+  "hi": [
+   "पृथ्वी की तीन मुख्य परतें कौन-सी हैं?",
+   [
+    "भूपर्पटी, मेंटल और क्रोड",
+    "हवा, पानी और ज़मीन",
+    "भूपर्पटी, ओज़ोन और क्रोड",
+    "मेंटल, आकाश और समुद्र"
+   ],
+   0,
+   "परतें हैं भूपर्पटी, मेंटल और क्रोड।"
+  ]
+ },
+ {
+  "course": "Languages, Literature and Media",
+  "topic": "History",
+  "en": [
+   "Padmavat was written by…",
+   [
+    "Amir Khusrau",
+    "Malik Muhammad Jayasi",
+    "Abul Fazl",
+    "Rahim"
+   ],
+   1,
+   "Jayasi wrote it in 1540."
+  ],
+  "hi": [
+   "पद्मावत किसने लिखा?",
+   [
+    "अमीर ख़ुसरो",
+    "मलिक मुहम्मद जायसी",
+    "अबुल फ़ज़ल",
+    "रहीम"
+   ],
+   1,
+   "जायसी ने इसे 1540 में लिखा।"
+  ]
+ },
+ {
+  "course": "Sports of India",
+  "topic": "Sports",
+  "en": [
+   "Who became the youngest undisputed world chess champion in 2024?",
+   [
+    "D. Gukesh",
+    "R. Praggnanandhaa",
+    "Arjun Erigaisi",
+    "Viswanathan Anand"
+   ],
+   0,
+   "Gukesh won at the age of eighteen."
+  ],
+  "hi": [
+   "2024 में सबसे कम उम्र के निर्विवाद विश्व शतरंज चैंपियन कौन बने?",
+   [
+    "डी. गुकेश",
+    "आर. प्रज्ञानानंद",
+    "अर्जुन एरिगैसी",
+    "विश्वनाथन आनंद"
+   ],
+   0,
+   "गुकेश अठारह साल की उम्र में जीते।"
+  ]
+ },
+ {
+  "course": "Constitution and Democracy in Action",
+  "topic": "Politics",
+  "en": [
+   "Who is remembered as independent India’s first voter?",
+   [
+    "Shyam Saran Negi",
+    "Sukumar Sen",
+    "Jawaharlal Nehru",
+    "Rajendra Prasad"
+   ],
+   0,
+   "He was a teacher from Kinnaur."
+  ],
+  "hi": [
+   "आज़ाद भारत के पहले मतदाता के रूप में किसे याद किया जाता है?",
+   [
+    "श्याम सरन नेगी",
+    "सुकुमार सेन",
+    "जवाहरलाल नेहरू",
+    "राजेंद्र प्रसाद"
+   ],
+   0,
+   "वे किन्नौर के एक शिक्षक थे।"
+  ]
+ },
+ {
+  "course": "Our States and Symbols",
+  "topic": "Geography",
+  "en": [
+   "Port Blair was renamed…",
+   [
+    "Sri Vijaya Puram",
+    "Swaraj Dweep",
+    "Shaheed Dweep",
+    "Netaji Nagar"
+   ],
+   0,
+   "It was renamed Sri Vijaya Puram in 2024."
+  ],
+  "hi": [
+   "पोर्ट ब्लेयर का नया नाम क्या रखा गया?",
+   [
+    "श्री विजय पुरम",
+    "स्वराज द्वीप",
+    "शहीद द्वीप",
+    "नेताजी नगर"
+   ],
+   0,
+   "2024 में इसका नाम श्री विजय पुरम रखा गया।"
+  ]
+ },
+ {
+  "course": "Culture and Heritage",
+  "topic": "History",
+  "en": [
+   "Rongali Bihu is celebrated in…",
+   [
+    "Assam",
+    "Odisha",
+    "Punjab",
+    "Tamil Nadu"
+   ],
+   0,
+   "Bihu is the festival of Assam."
+  ],
+  "hi": [
+   "रोंगाली बिहू कहाँ मनाया जाता है?",
+   [
+    "असम",
+    "ओडिशा",
+    "पंजाब",
+    "तमिलनाडु"
+   ],
+   0,
+   "बिहू असम का त्योहार है।"
+  ]
+ },
+ {
+  "course": "Indian Economy and Agriculture",
+  "topic": "Economy",
+  "en": [
+   "Which state grows the most tea?",
+   [
+    "Assam",
+    "Kerala",
+    "Karnataka",
+    "West Bengal"
+   ],
+   0,
+   "Assam grows the most tea."
+  ],
+  "hi": [
+   "कौन-सा राज्य सबसे ज़्यादा चाय उगाता है?",
+   [
+    "असम",
+    "केरल",
+    "कर्नाटक",
+    "पश्चिम बंगाल"
+   ],
+   0,
+   "असम सबसे ज़्यादा चाय उगाता है।"
+  ]
+ },
+ {
+  "course": "India and the World",
+  "topic": "Politics",
+  "en": [
+   "Money sent home by workers abroad is called…",
+   [
+    "remittances",
+    "taxes",
+    "subsidies",
+    "loans"
+   ],
+   0,
+   "Such money is called remittances."
+  ],
+  "hi": [
+   "विदेश में काम करने वालों द्वारा घर भेजे गए पैसे को क्या कहते हैं?",
+   [
+    "प्रेषण (रेमिटेंस)",
+    "कर",
+    "सब्सिडी",
+    "क़र्ज़"
+   ],
+   0,
+   "ऐसे पैसे को प्रेषण कहते हैं।"
+  ]
+ },
+ {
+  "course": "World Sports",
+  "topic": "Sports",
+  "en": [
+   "The Santosh Trophy is associated with…",
+   [
+    "cricket",
+    "hockey",
+    "badminton",
+    "football"
+   ],
+   3,
+   "India’s national football championship."
+  ],
+  "hi": [
+   "संतोष ट्रॉफ़ी किस खेल से जुड़ी है?",
+   [
+    "क्रिकेट",
+    "हॉकी",
+    "बैडमिंटन",
+    "फ़ुटबॉल"
+   ],
+   3,
+   "भारत की राष्ट्रीय फ़ुटबॉल चैंपियनशिप।"
+  ]
+ },
+ {
+  "course": "Defence and Security of India",
+  "topic": "Politics",
+  "en": [
+   "Navy Day is celebrated on…",
+   [
+    "4 December",
+    "15 January",
+    "8 October",
+    "1 February"
+   ],
+   0,
+   "It marks Operation Trident, 1971."
+  ],
+  "hi": [
+   "नौसेना दिवस कब मनाया जाता है?",
+   [
+    "4 दिसंबर",
+    "15 जनवरी",
+    "8 अक्टूबर",
+    "1 फ़रवरी"
+   ],
+   0,
+   "यह 1971 के ऑपरेशन ट्राइडेंट की याद में है।"
+  ]
+ },
+ {
+  "course": "India’s Knowledge and Science",
+  "topic": "Science",
+  "en": [
+   "Who wrote the Brihat Samhita?",
+   [
+    "Varahamihira",
+    "Aryabhata",
+    "Kalidasa",
+    "Brahmagupta"
+   ],
+   0,
+   "Varahamihira wrote it."
+  ],
+  "hi": [
+   "बृहत्संहिता किसने लिखी?",
+   [
+    "वराहमिहिर",
+    "आर्यभट",
+    "कालिदास",
+    "ब्रह्मगुप्त"
+   ],
+   0,
+   "वराहमिहिर ने इसे लिखा।"
+  ]
+ },
+ {
+  "course": "Environment and Wildlife of India",
+  "topic": "Geography",
+  "en": [
+   "The Wild Life (Protection) Act was passed in…",
+   [
+    "1986",
+    "1972",
+    "1980",
+    "2002"
+   ],
+   1,
+   "It was passed in 1972."
+  ],
+  "hi": [
+   "वन्यजीव (संरक्षण) अधिनियम कब पारित हुआ?",
+   [
+    "1986",
+    "1972",
+    "1980",
+    "2002"
+   ],
+   1,
+   "यह 1972 में पारित हुआ।"
+  ]
+ },
+ {
+  "course": "Great Indians",
+  "topic": "History",
+  "en": [
+   "The Bhoodan movement was started by…",
+   [
+    "Vinoba Bhave",
+    "Baba Amte",
+    "Gandhi",
+    "Nehru"
+   ],
+   0,
+   "Vinoba Bhave began it in 1951."
+  ],
+  "hi": [
+   "भूदान आंदोलन किसने शुरू किया?",
+   [
+    "विनोबा भावे",
+    "बाबा आमटे",
+    "गांधी",
+    "नेहरू"
+   ],
+   0,
+   "विनोबा भावे ने इसे 1951 में शुरू किया।"
+  ]
+ },
+ {
+  "course": "Indian Economy",
+  "topic": "Economy",
+  "en": [
+   "The WTO began on…",
+   [
+    "1 January 1995",
+    "1 April 1935",
+    "1 July 2017",
+    "26 January 1950"
+   ],
+   0,
+   "It began on 1 January 1995."
+  ],
+  "hi": [
+   "डब्ल्यूटीओ कब शुरू हुआ?",
+   [
+    "1 जनवरी 1995",
+    "1 अप्रैल 1935",
+    "1 जुलाई 2017",
+    "26 जनवरी 1950"
+   ],
+   0,
+   "यह 1 जनवरी 1995 को शुरू हुआ।"
+  ]
+ },
+ {
+  "course": "Medieval India",
+  "topic": "History",
+  "en": [
+   "Who wrote the Ramcharitmanas?",
+   [
+    "Kabir",
+    "Surdas",
+    "Tulsidas",
+    "Tukaram"
+   ],
+   2,
+   "Tulsidas wrote the Ramcharitmanas in Awadhi."
+  ],
+  "hi": [
+   "रामचरितमानस किसने लिखा?",
+   [
+    "कबीर",
+    "सूरदास",
+    "तुलसीदास",
+    "तुकाराम"
+   ],
+   2,
+   "तुलसीदास ने अवधी में रामचरितमानस लिखा।"
+  ]
+ },
+ {
+  "course": "Indian Geography",
+  "topic": "Geography",
+  "en": [
+   "Which river is called the “Dakshin Ganga”?",
+   [
+    "Krishna",
+    "Kaveri",
+    "Godavari",
+    "Narmada"
+   ],
+   2,
+   "The Godavari, the longest peninsular river."
+  ],
+  "hi": [
+   "किस नदी को “दक्षिण गंगा” कहते हैं?",
+   [
+    "कृष्णा",
+    "कावेरी",
+    "गोदावरी",
+    "नर्मदा"
+   ],
+   2,
+   "गोदावरी, सबसे लंबी प्रायद्वीपीय नदी।"
+  ]
+ },
+ {
+  "course": "Modern India",
+  "topic": "History",
+  "en": [
+   "Who wrote Satyarth Prakash?",
+   [
+    "Swami Dayananda Saraswati",
+    "Ishwar Chandra Vidyasagar",
+    "Swami Vivekananda",
+    "Sir Syed Ahmad Khan"
+   ],
+   0,
+   "Swami Dayananda Saraswati, founder of the Arya Samaj."
+  ],
+  "hi": [
+   "सत्यार्थ प्रकाश किसने लिखा?",
+   [
+    "स्वामी दयानंद सरस्वती",
+    "ईश्वरचंद्र विद्यासागर",
+    "स्वामी विवेकानंद",
+    "सर सैयद अहमद ख़ान"
+   ],
+   0,
+   "आर्य समाज के संस्थापक स्वामी दयानंद सरस्वती ने।"
+  ]
+ },
+ {
+  "course": "Indian Polity",
+  "topic": "Politics",
+  "en": [
+   "The Supreme Court issues writs under Article…",
+   [
+    "32",
+    "226",
+    "21",
+    "14"
+   ],
+   0,
+   "It issues writs under Article 32."
+  ],
+  "hi": [
+   "सर्वोच्च न्यायालय किस अनुच्छेद के तहत रिट जारी करता है?",
+   [
+    "32",
+    "226",
+    "21",
+    "14"
+   ],
+   0,
+   "यह अनुच्छेद 32 के तहत रिट जारी करता है।"
+  ]
+ },
+ {
+  "course": "World Geography",
+  "topic": "Geography",
+  "en": [
+   "In which year did India become the most populous country?",
+   [
+    "2023",
+    "2011",
+    "2001",
+    "2030"
+   ],
+   0,
+   "India passed China in 2023."
+  ],
+  "hi": [
+   "भारत किस वर्ष सबसे ज़्यादा आबादी वाला देश बना?",
+   [
+    "2023",
+    "2011",
+    "2001",
+    "2030"
+   ],
+   0,
+   "भारत 2023 में चीन से आगे निकला।"
+  ]
+ },
+ {
+  "course": "Languages, Literature and Media",
+  "topic": "History",
+  "en": [
+   "Which script has not yet been read?",
+   [
+    "Brahmi",
+    "Kharosthi",
+    "The Indus Valley script",
+    "Grantha"
+   ],
+   2,
+   "The Indus script is still a mystery."
+  ],
+  "hi": [
+   "कौन-सी लिपि अब तक पढ़ी नहीं जा सकी है?",
+   [
+    "ब्राह्मी",
+    "खरोष्ठी",
+    "सिंधु घाटी की लिपि",
+    "ग्रंथ"
+   ],
+   2,
+   "सिंधु लिपि अब भी एक रहस्य है।"
+  ]
+ }
+]
